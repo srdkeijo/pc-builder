@@ -46,7 +46,7 @@ async function exportGLB(object, filename) {
   });
 }
 
-// ==================== 模型1: Gabinete panorâmico ATX ====================
+// ==================== Modelo 1: Gabinete panorâmico ATX ====================
 function buildCase() {
   const group = new THREE.Group(); group.name = 'ATX_FishTank_Case';
   const cw=2.5,ch=5.2,cd=4.8,ft=.07;
@@ -71,7 +71,7 @@ function buildCase() {
   return group;
 }
 
-// ==================== 模型2: Placa de vídeo com duas ventoinhas ====================
+// ==================== Modelo 2: Placa de vídeo com duas ventoinhas ====================
 function buildGPUDual() {
   const g = new THREE.Group(); g.name = 'GPU_DualFan';
   const sz=[.1,.45,2.4];
@@ -91,7 +91,7 @@ function buildGPUDual() {
   return g;
 }
 
-// ==================== 模型3: Placa de vídeo com três ventoinhas ====================
+// ==================== Modelo 3: Placa de vídeo com três ventoinhas ====================
 function buildGPUTriple() {
   const g = new THREE.Group(); g.name = 'GPU_TripleFan';
   // PCB
@@ -130,7 +130,7 @@ function buildGPUFlagship() {
   return g;
 }
 
-// ==================== 模型5: Placa-mãe ATX ====================
+// ==================== Modelo 5: Placa-mãe ATX ====================
 function buildMotherboard() {
   const g = new THREE.Group(); g.name = 'Motherboard_ATX';
   // PCB
