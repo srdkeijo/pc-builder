@@ -4,7 +4,7 @@
 const STORAGE_KEY = 'pcBuilder_tickets';
 
 const TYPE_NAMES = {
-  repair: '硬件故障', clean: '清灰保养', upgrade: '配置升级', other: '其他问题'
+  repair: '硬件故障', clean: '清灰保养', upgrade: '配置升级', other: 'Outro问题'
 };
 const TYPE_ICONS = {
   repair: 'wrench', clean: 'spray-can', upgrade: 'arrow-up', other: 'layout-template'
@@ -126,18 +126,18 @@ function renderTicketList() {
         <span>${new Date(t.createdAt).toLocaleDateString('zh-CN')}</span>
       </div>
       <div class="tc-actions">
-        ${t.status === '已提交' ? `<button class="tc-cancel" onclick="cancelTicket('${t.id}')">取消工单</button>` : ''}
+        ${t.status === '已提交' ? `<button class="tc-cancel" onclick="cancelTicket('${t.id}')">Cancelar工单</button>` : ''}
       </div>
     </div>
   `).join('');
 }
 
 function cancelTicket(id) {
-  if (!confirm('确定要取消这个工单吗？')) return;
+  if (!confirm('确定要Cancelar这个工单吗？')) return;
   let tickets = [];
   try { tickets = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) {}
   const idx = tickets.findIndex(t => t.id === id);
-  if (idx !== -1) tickets[idx].status = '已取消';
+  if (idx !== -1) tickets[idx].status = '已Cancelar';
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
   renderTicketList();
 }
