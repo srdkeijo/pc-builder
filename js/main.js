@@ -1,5 +1,5 @@
 // ============================================================
-// PC Builder v4 — 自主选配 + 3D实时Pré-visualizar
+// PC Builder v4 — seleção personalizada de componentes com pré-visualização 3D em tempo real
 // ============================================================
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
@@ -8,11 +8,11 @@ import { PriceCalc } from './price-calc.js';
 import { saveConfig } from './config-manager.js';
 import { showToast, showError } from './error-banner.js';
 
-// GLTFLoader懒加载
+// Carregamento sob demanda do GLTFLoader
 let _GLTFLoader=null,_gltfLdr=null;
 async function _ldr(){if(!_GLTFLoader){const m=await import('./lib/GLTFLoader.js');_GLTFLoader=m.GLTFLoader;_gltfLdr=new _GLTFLoader();}return _gltfLdr;}
 
-// ===================== 全局状态 =====================
+// ===================== Estado global =====================
 const selectedBuild={};
 const LS_KEY_BUILD='pcBuilder_currentBuild';
 
@@ -29,77 +29,77 @@ let currentTab='intro',activeComponentKey=null,prevTotalPrice=0;
 let scene,camera,renderer,controls;
 let caseGroup,defaultCamPos,defaultTarget;
 const componentGroups={};     // key→Group
-const compSlots={};           // key→槽位配置
-const compWorldPos={};        // key→标签锚点
+const compSlots={};           // chave → configuração do compartimento
+const compWorldPos={};        // chave → ponto de ancoragem do rótulo
 const allFanMeshes=[];
 const emissiveObjects=[];
 const labelEls={};
 let hoveredPart=null,selectedPart=null;
 let raycaster,mouse;
 
-// 配色
+// Temas de cores
 let colorTheme=0;
-const colorThemes=[{name:'银灰',frame:0x8a8a8a,tray:0x505050,accent:0x888888},{name:'暗黑',frame:0x4a4a4a,tray:0x333333,accent:0x666666},{name:'钛金',frame:0x999988,tray:0x5a5a55,accent:0xaaaa99}];
+const colorThemes=[{name:'Prata',frame:0x8a8a8a,tray:0x505050,accent:0x888888},{name:'Preto',frame:0x4a4a4a,tray:0x333333,accent:0x666666},{name:'Titânio',frame:0x999988,tray:0x5a5a55,accent:0xaaaa99}];
 let glassOpacity=0.2;
 
-// ===================== 选配数据库 =====================
+// ===================== Catálogo de componentes =====================
 const PART_OPTIONS = {
   case: [
-    {id:'case-default',name:'ATX海景房',icon:'monitor',color:0x8a8a8a,preview:'银灰铝合金+钢化玻璃'},
+    {id:'case-default',name:'Gabinete panorâmico ATX',icon:'monitor',color:0x8a8a8a,preview:'Alumínio prata e vidro temperado'},
   ],
   gpu: [
-    {id:'gpu-dual',name:'双风扇显卡',icon:'gamepad-2',color:0x555555,preview:'中端双风扇·30cm级',size:[.1,.45,2.4]},
-    {id:'gpu-triple',name:'三风扇显卡',icon:'gamepad-2',color:0x5a5a5a,preview:'高端三风扇·33cm级',size:[.1,.45,3.1]},
-    {id:'gpu-flagship',name:'旗舰显卡',icon:'zap',color:0x4a4a4a,preview:'三槽旗舰·35cm级',size:[.14,.48,3.3]},
+    {id:'gpu-dual',name:'Placa de vídeo com duas ventoinhas',icon:'gamepad-2',color:0x555555,preview:'Modelo intermediário, cerca de 30 cm',size:[.1,.45,2.4]},
+    {id:'gpu-triple',name:'Placa de vídeo com três ventoinhas',icon:'gamepad-2',color:0x5a5a5a,preview:'Modelo avançado, cerca de 33 cm',size:[.1,.45,3.1]},
+    {id:'gpu-flagship',name:'Placa de vídeo topo de linha',icon:'zap',color:0x4a4a4a,preview:'Modelo topo de linha, três slots e cerca de 35 cm',size:[.14,.48,3.3]},
   ],
   motherboard: [
-    {id:'mb-default',name:'ATX主板(黑)',icon:'layout-template',color:0x1a3a1a,preview:'标准ATX·黑色PCB'},
-    {id:'mb-white',name:'ATX主板(白)',icon:'layout-template',color:0xcccccc,preview:'标准ATX·白色PCB',colorOverride:0xcccccc},
+    {id:'mb-default',name:'Placa-mãe ATX (preta)',icon:'layout-template',color:0x1a3a1a,preview:'ATX padrão, PCB preto'},
+    {id:'mb-white',name:'Placa-mãe ATX (branca)',icon:'layout-template',color:0xcccccc,preview:'ATX padrão, PCB branco',colorOverride:0xcccccc},
   ],
   fan: [
-    {id:'fan-blue',name:'RGB风扇(蓝)',icon:'wind',emissive:0x3366ff,preview:'12cm·蓝色灯效'},
-    {id:'fan-purple',name:'RGB风扇(紫)',icon:'wind',emissive:0x9933ff,preview:'12cm·紫色灯效'},
-    {id:'fan-red',name:'RGB风扇(红)',icon:'wind',emissive:0xff3366,preview:'12cm·红色灯效'},
-    {id:'fan-rainbow',name:'RGB风扇(彩虹)',icon:'palette',emissive:'rainbow',preview:'12cm·彩虹渐变'},
+    {id:'fan-blue',name:'Ventoinha RGB (azul)',icon:'wind',emissive:0x3366ff,preview:'12 cm, iluminação azul'},
+    {id:'fan-purple',name:'Ventoinha RGB (roxa)',icon:'wind',emissive:0x9933ff,preview:'12 cm, iluminação roxa'},
+    {id:'fan-red',name:'Ventoinha RGB (vermelha)',icon:'wind',emissive:0xff3366,preview:'12 cm, iluminação vermelha'},
+    {id:'fan-rainbow',name:'Ventoinha RGB (arco-íris)',icon:'palette',emissive:'rainbow',preview:'12 cm, efeito arco-íris'},
   ],
   cpu: [
     {id:'cpu-intel',name:'Intel CPU',icon:'cpu',color:0x555555,preview:'LGA1700'},
     {id:'cpu-amd',name:'AMD CPU',icon:'cpu',color:0x888888,preview:'AM5'},
   ],
   cooler: [
-    {id:'cooler-air',name:'双塔风冷',icon:'fan',color:0x606060,preview:'双塔6热管'},
-    {id:'cooler-aio',name:'240水冷',icon:'droplets',color:0x444444,preview:'240mm一体水冷'},
+    {id:'cooler-air',name:'Cooler a ar de torre dupla',icon:'fan',color:0x606060,preview:'Duas torres e seis heatpipes'},
+    {id:'cooler-aio',name:'Water cooler de 240 mm',icon:'droplets',color:0x444444,preview:'Water cooler AIO de 240 mm'},
   ],
   ram: [
-    {id:'ram-black',name:'DDR5内存(黑)',icon:'memory-stick',color:0x333333,preview:'16GB×2 无灯'},
-    {id:'ram-rgb',name:'DDR5内存(RGB)',icon:'memory-stick',color:0x444444,preview:'16GB×2 RGB',rgb:true},
+    {id:'ram-black',name:'Memória DDR5 (preta)',icon:'memory-stick',color:0x333333,preview:'2 × 16 GB, sem iluminação'},
+    {id:'ram-rgb',name:'Memória DDR5 (RGB)',icon:'memory-stick',color:0x444444,preview:'2 × 16 GB, RGB',rgb:true},
   ],
   storage: [
     {id:'ssd-default',name:'NVMe SSD',icon:'hard-drive',color:0x505050,preview:'M.2 2280'},
   ],
   psu: [
-    {id:'psu-default',name:'ATX电源',icon:'plug-zap',color:0x5a5a5a,preview:'750W金牌全模组'},
+    {id:'psu-default',name:'Fonte ATX',icon:'plug-zap',color:0x5a5a5a,preview:'750 W, 80 Plus Gold, totalmente modular'},
   ],
 };
 
-// 当前部件选择
+// Seleção atual de componentes
 const currentPicks = {
   case:'case-default', gpu:'gpu-dual', motherboard:'mb-default',
   fan:'fan-blue', cpu:'cpu-intel', cooler:'cooler-air',
   ram:'ram-black', storage:'ssd-default', psu:'psu-default',
 };
 
-// ===================== PBR材质工厂 =====================
+// ===================== Fábrica de materiais PBR =====================
 const mBrushed=(h)=>new THREE.MeshStandardMaterial({color:h,roughness:.25,metalness:.85});
 const mGlass=(o)=>new THREE.MeshPhysicalMaterial({color:0xcccccc,roughness:0,metalness:.05,transparent:true,opacity:o,envMapIntensity:.8,clearcoat:.15,clearcoatRoughness:0});
 const mGun=(h)=>new THREE.MeshStandardMaterial({color:h,roughness:.4,metalness:.7});
 const mFan=(e,s)=>new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.3,metalness:.25,emissive:e,emissiveIntensity:s});
 const mGhost=(h,o)=>new THREE.MeshStandardMaterial({color:h,roughness:.5,metalness:.15,transparent:true,opacity:o});
 
-// ===================== 粒子背景 =====================
+// ===================== Fundo com partículas =====================
 function initParticles(){const cv=document.getElementById('particleCanvas');if(!cv)return;const ctx=cv.getContext('2d'),pts=[];for(let i=0;i<35;i++)pts.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,s:Math.random()*1.2+.3,v:Math.random()*.25+.05,o:Math.random()*.25+.05});function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;}rs();window.addEventListener('resize',rs);(function a(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.y-=p.v;if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width;}ctx.fillStyle=`rgba(255,255,255,${p.o})`;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fill();});requestAnimationFrame(a);})();}
 
-// ===================== 场景初始化 =====================
+// ===================== Inicialização da cena =====================
 function init3DScene(){const ct=document.getElementById('case3D');if(!ct)return;const ld=ct.querySelector('.case-loading');try{_doInit(ct,ld);}catch(e){console.error(e);if(ld){ld.innerHTML='Failed: '+e.message;ld.style.color='#f44';}}}
 function _doInit(ct,ld){
   scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0a12);scene.fog=new THREE.Fog(0x0a0a12,14,32);
@@ -115,14 +115,14 @@ function _doInit(ct,ld){
   if(ld)ld.style.display='none';_animate();
 }
 
-// ===================== 灯光+底座 =====================
+// ===================== Iluminação e base =====================
 function _setupLights(){scene.add(new THREE.AmbientLight(0x8899bb,2.0));scene.add(new THREE.HemisphereLight(0xaaccff,0x223344,1.2));const key=new THREE.DirectionalLight(0xfffff0,6);key.position.set(8,14,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.near=.5;key.shadow.camera.far=60;key.shadow.camera.left=-15;key.shadow.camera.right=15;key.shadow.camera.top=15;key.shadow.camera.bottom=-15;key.shadow.bias=-.00008;key.shadow.normalBias=.02;key.shadow.radius=1.5;scene.add(key);const f=new THREE.DirectionalLight(0xaaccff,2.5);f.position.set(-5,4,-3);scene.add(f);const r=new THREE.DirectionalLight(0xffffff,2);r.position.set(0,3,6);scene.add(r);const b=new THREE.DirectionalLight(0x8899bb,1);b.position.set(0,-1,0);scene.add(b);}
 function _buildBase(){const bs=new THREE.Mesh(new THREE.CylinderGeometry(2,2.1,.08,48),new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.25,metalness:.7}));bs.position.y=-.04;bs.receiveShadow=true;scene.add(bs);const rg=new THREE.Mesh(new THREE.TorusGeometry(2.05,.015,16,80),new THREE.MeshBasicMaterial({color:0x999999,transparent:true,opacity:.5}));rg.rotation.x=-Math.PI/2;rg.position.y=.005;rg.name='glowRing';scene.add(rg);const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x111,roughness:.9,metalness:0}));fl.rotation.x=-Math.PI/2;fl.position.y=-.08;fl.receiveShadow=true;scene.add(fl);}
 
-// ===================== 机箱外壳 =====================
+// ===================== Estrutura externa do gabinete =====================
 function _buildCase(){const cw=2.5,ch=5.2,cd=4.8,ft=.06,th=colorThemes[colorTheme];const fm=mBrushed(th.frame),tm=mGun(th.tray),gm=mGlass(glassOpacity);const B=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),fm);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;m.name='case-frame';caseGroup.add(m);};B(ft,ch,ft,-cw/2,ch/2,-cd/2);B(ft,ch,ft,cw/2,ch/2,-cd/2);B(ft,ch,ft,-cw/2,ch/2,cd/2);B(ft,ch,ft,cw/2,ch/2,cd/2);[ch,0].forEach(y=>{B(cw,ft,ft,0,y,-cd/2);B(cw,ft,ft,0,y,cd/2);B(ft,ft,cd,-cw/2,y,0);B(ft,ft,cd,cw/2,y,0);});B(cw-.1,.02,cd-.1,0,1.15,0);const tp=new THREE.Mesh(new THREE.PlaneGeometry(cd-.1,ch-.15),tm);tp.position.set(cw/2-.01,ch/2,0);tp.rotation.y=Math.PI/2;tp.receiveShadow=true;tp.name='case-frame';caseGroup.add(tp);const G=(w,h,x,y,z,ry)=>{const g=new THREE.Mesh(new THREE.PlaneGeometry(w,h),gm);g.position.set(x,y,z);g.rotation.y=ry||0;g.name='case-glass';caseGroup.add(g);};G(cw-.08,ch-.12,0,ch/2,-cd/2+.005,0);G(cd-.08,ch-.12,-cw/2+.005,ch/2,0,Math.PI/2);caseGroup.userData={cw,ch,cd};const hitBox=new THREE.Mesh(new THREE.BoxGeometry(cw+.3,ch+.2,cd+.3),new THREE.MeshBasicMaterial({visible:false,transparent:true,opacity:0,depthTest:false}));hitBox.name='case-glass';hitBox.position.set(0,ch/2,0);caseGroup.add(hitBox);const sh=new THREE.Group();sh.name='case';[...caseGroup.children].forEach(c=>{if(!componentGroups[c.name]&&!c.name?.startsWith('fan-'))sh.add(c);});caseGroup.add(sh);componentGroups['case']=sh;compWorldPos['case']=new THREE.Vector3(0,ch+.3,-cd/2);}
 
-// ===================== 构建所有部件（程序化占位+GLB异步加载） =====================
+// ===================== Montagem dos componentes (modelos provisórios e carregamento GLB) =====================
 function _makeGroup(key,slot,detailFn){
   const g=new THREE.Group();g.name=key;const[sx,sy,sz]=slot.size;
   const main=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz,1,1,1),mGhost(slot.color));main.castShadow=main.receiveShadow=true;g.add(main);
@@ -143,15 +143,15 @@ function _buildAllComponents(){const{cw,ch,cd}=caseGroup.userData;const slots={m
 function _buildFans(cw,ch,cd){const fc=[0x3366ff,0x9933ff,0xff3366];for(let j=0;j<3;j++){const g=new THREE.Group();g.name='fan-front-'+j;const ff=new THREE.Mesh(new THREE.TorusGeometry(.33,.03,8,24),mGun(0x444444));ff.rotation.x=Math.PI/2;g.add(ff);const b=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.04,16),mFan(fc[j],.9));b.rotation.x=Math.PI/2;b.name='fan-blade';g.add(b);emissiveObjects.push(b);allFanMeshes.push(b);g.position.set(0,ch*.42+j*.9,-cd/2+.04);g.userData={rotSpeed:.8+j*.2};caseGroup.add(g);const fk='fan-front-'+j;componentGroups[fk]=g;compWorldPos[fk]=new THREE.Vector3(0,ch*.42+j*.9,-cd/2);}const rg=new THREE.Group();rg.name='fan-rear';const rf=new THREE.Mesh(new THREE.TorusGeometry(.33,.03,8,24),mGun(0x444444));rf.rotation.x=Math.PI/2;rg.add(rf);const rb=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.04,16),mFan(0x3366ff,.7));rb.rotation.x=Math.PI/2;rb.name='fan-blade';rg.add(rb);emissiveObjects.push(rb);allFanMeshes.push(rb);rg.position.set(0,ch*.88,cd/2-.04);rg.userData={rotSpeed:1};caseGroup.add(rg);componentGroups['fan-rear']=rg;compWorldPos['fan-rear']=new THREE.Vector3(0,ch*.88,cd/2);}
 function _buildCables(cw,ch){const m=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.7,metalness:.05});for(let i=0;i<5;i++){const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(cw/2-.2,ch*.52+i*.06,1.5),new THREE.Vector3(cw/2-.3,ch*.48+i*.06,1.2),new THREE.Vector3(cw/2-.35,ch*.42,.8)]);caseGroup.add(new THREE.Mesh(new THREE.TubeGeometry(cv,12,.02,8,false),m)).castShadow=true;}}
 
-// ===================== 选配面板 UI =====================
+// ===================== Painel de seleção de componentes =====================
 function _applyPick(cat,id){
   currentPicks[cat]=id;const opt=PART_OPTIONS[cat].find(o=>o.id===id);if(!opt)return;
-  // 更新3D场景
+  // Atualiza a cena 3D
   if(cat==='case'){_rebuildCase();return;}
   if(cat==='fan'){_updateFanColors(opt);return;}
   if(cat==='gpu'){_replaceComponent('gpu',opt,compSlots['gpu']);return;}
   if(cat==='motherboard'){_replaceComponent('motherboard',opt,compSlots['motherboard']);return;}
-  // 其他部件用GLB加载
+  // Os demais componentes são carregados em GLB
   const slot=compSlots[cat];if(slot&&opt.glb){_replaceComponent(cat,opt,slot);}
 }
 window._applyPick=_applyPick;
@@ -159,9 +159,9 @@ window.currentPicks=currentPicks;
 
 function _replaceComponent(key,opt,slot){
   const old=componentGroups[key];if(old){caseGroup.remove(old);_dispose(old);}
-  // 尝试加载GLB
+  // Tenta carregar o arquivo GLB
   if(opt.glb){_tryLoadGLB(opt.glb,key,slot,opt);return;}
-  // 回退程序化
+  // Usa a geometria procedural como alternativa
   const g=new THREE.Group();g.name=key;const[sx,sy,sz]=slot.size;
   const color=opt.colorOverride||opt.color||slot.color;
   const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz,1,1,1),mGhost(color));m.castShadow=m.receiveShadow=true;g.add(m);
@@ -181,27 +181,27 @@ function _updateFanColors(opt){
 }
 function _loadAllGLBs(){for(const[cat,id]of Object.entries(currentPicks)){if(cat==='case'||cat==='fan')continue;const opt=PART_OPTIONS[cat]?.find(o=>o.id===id);const slot=compSlots[cat];if(opt?.glb&&slot)_tryLoadGLB(opt.glb,cat,slot,opt);}}
 
-// ===================== 交互事件 =====================
+// ===================== Eventos de interação =====================
 function _onPointerMove(e){if(!renderer||!raycaster||!mouse)return;const r=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(caseGroup.children,true);if(hits.length>0){const part=_findPart(hits[0].object);if(part&&componentGroups[part]){hoveredPart=part;renderer.domElement.style.cursor='pointer';return;}}hoveredPart=null;renderer.domElement.style.cursor='grab';}
 function _onDblClick(e){if(!renderer||!raycaster||!mouse)return;const r=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(caseGroup.children,true);if(hits.length>0){const part=_findPart(hits[0].object);if(part&&componentGroups[part]){_focusOnObject(part);return;}}if(selectedPart)_resetView();}
 function _onClick(e){if(!selectedPart||!renderer||!raycaster||!mouse)return;const r=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(caseGroup.children,true);if(hits.length===0||!_findPart(hits[0].object))_resetView();}
 function _findPart(obj){let c=obj;while(c){if(c.name&&componentGroups[c.name])return c.name;if(c.name?.startsWith('case-frame')||c.name?.startsWith('case-glass'))return'case';c=c.parent;}return null;}
 
-// ===================== 聚焦系统 =====================
+// ===================== Sistema de foco =====================
 function _focusOnObject(key){let grpKey=key;if(key==='fan'&&componentGroups['fan-front-0'])grpKey='fan-front-0';const group=componentGroups[grpKey];if(!group)return;for(const[k,g]of Object.entries(componentGroups)){const match=(k===grpKey||(key==='fan'&&k.startsWith('fan-')));_setGroupStyle(g,match?'real':'deep-ghost');}selectedPart=key;_updateLabels();const bb=new THREE.Box3().setFromObject(group);const center=new THREE.Vector3();bb.getCenter(center);const sT=controls.target.clone(),sC=camera.position.clone();const dir=sC.clone().sub(sT).normalize();const sz=new THREE.Vector3();bb.getSize(sz);const dist=Math.max(Math.max(sz.x,sz.y,sz.z)*1.5,4);const eT=center.clone(),eC=center.clone().add(dir.multiplyScalar(dist));const t0=performance.now();function anim(now){const t=Math.min((now-t0)/600,1),e=1-Math.pow(1-t,3);controls.target.lerpVectors(sT,eT,e);camera.position.lerpVectors(sC,eC,e);controls.update();if(t<1)requestAnimationFrame(anim);}requestAnimationFrame(anim);const lookupKey=(key.startsWith('fan-')||key==='fan')?'fan':key;if(pcComponents[lookupKey])_showDetail(lookupKey);else _showGeneric(key);if(document.getElementById('tabBuy')){currentTab='buy';document.getElementById('tabBuy').classList.add('active');document.getElementById('tabIntro')?.classList.remove('active');_renderTabContent();if(typeof lucide!=='undefined')lucide.createIcons();}document.getElementById('btnResetView')?.classList.add('visible');}
 function _resetView(){for(const g of Object.values(componentGroups))_setGroupStyle(g,'ghost');selectedPart=null;_updateLabels();const sT=controls.target.clone(),sC=camera.position.clone();const t0=performance.now();function a(now){const t=Math.min((now-t0)/600,1),e=1-Math.pow(1-t,3);controls.target.lerpVectors(sT,defaultTarget,e);camera.position.lerpVectors(sC,defaultCamPos,e);if(t<1)requestAnimationFrame(a);}requestAnimationFrame(a);document.getElementById('btnResetView')?.classList.remove('visible');}
 function _setGroupStyle(group,mode){if(!group)return;group.traverse(c=>{if(!c.material?.isMeshStandardMaterial)return;if(c.name?.includes('fan-blade')||c.name?.includes('led'))return;if(mode==='ghost'){c.material.transparent=true;c.material.opacity=.45;c.material.emissiveIntensity=0;c.material.roughness=.5;c.material.metalness=.15;}else if(mode==='deep-ghost'){c.material.transparent=true;c.material.opacity=.1;c.material.emissiveIntensity=0;c.material.roughness=.7;c.material.metalness=.05;}else{c.material.transparent=false;c.material.opacity=1;c.material.emissive?.set(0xffffff);c.material.emissiveIntensity=.25;c.material.roughness=.1;c.material.metalness=.8;c.material.color.set(0xeeeeee);}});}
 
-// ===================== 标签 + 键盘 =====================
+// ===================== Rótulos e teclado =====================
 function _createLabels(){const ct=document.getElementById('compLabels');if(!ct)return;const names={cpu:'CPU',gpu:'Placa de vídeo',motherboard:'Placa-mãe',ram:'Memória RAM',storage:'Armazenamento',psu:'Fonte de alimentação',cooler:'Refrigeração',case:'Gabinete','fan-front-0':'Ventoinha 1','fan-front-1':'Ventoinha 2','fan-front-2':'Ventoinha 3','fan-rear':'Ventoinha traseira'};ct.innerHTML='';for(const[k,n]of Object.entries(names)){const el=document.createElement('div');el.className='comp-label';el.innerHTML=`<span class="comp-label-dot"></span><span class="comp-label-text">${n}</span>`;if(k==='case'){el.classList.add('comp-label-case');el.style.opacity='1';}el.addEventListener('click',()=>{if(componentGroups[k])_focusOnObject(k);});ct.appendChild(el);labelEls[k]=el;}}
 function _updateLabels(){if(!camera)return;const rect=renderer.domElement.getBoundingClientRect();for(const[k,el]of Object.entries(labelEls)){const p=compWorldPos[k];if(!p){el.style.display='none';continue;}const wp=p.clone();caseGroup.localToWorld(wp);const sp=wp.project(camera);const x=(sp.x*.5+.5)*rect.width,y=(-sp.y*.5+.5)*rect.height;el.style.opacity=(sp.z>1||x<-40||x>rect.width+40||y<-40||y>rect.height+40)?'0':(selectedPart===k||k==='case'?'1':'.5');el.style.left=x+'px';el.style.top=y+'px';el.classList.toggle('selected',selectedPart===k);}}
 function _setupKeybinds(){window.addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C'){colorTheme=(colorTheme+1)%colorThemes.length;_rebuildCase();}if(e.key==='g'||e.key==='G'){glassOpacity=glassOpacity>=.35?.1:glassOpacity+.08;_rebuildCase();}});renderer.domElement.addEventListener('contextmenu',e=>{e.preventDefault();glassOpacity=glassOpacity>=.35?.1:glassOpacity+.08;_rebuildCase();});}
 function _rebuildCase(){while(caseGroup.children.length>0)caseGroup.remove(caseGroup.children[0]);allFanMeshes.length=0;emissiveObjects.length=0;for(const k of Object.keys(componentGroups))delete componentGroups[k];for(const k of Object.keys(compWorldPos))delete compWorldPos[k];_buildCase();_buildAllComponents();_createLabels();if(selectedPart&&componentGroups[selectedPart])_setGroupStyle(componentGroups[selectedPart],'real');}
 
-// ===================== 详情面板 =====================
+// ===================== Painel de detalhes =====================
 function _showDetail(key){activeComponentKey=key;currentTab='intro';const comp=pcComponents[key],pan=document.getElementById('detailPanel'),ph=document.getElementById('panelPlaceholder');if(ph)ph.style.display='none';pan.innerHTML=_buildDetailHTML(comp,key);_renderTabContent();if(typeof lucide!=='undefined')lucide.createIcons();}
 function _showGeneric(key){const info={case:{icon:'monitor',name:'Estrutura do gabinete',desc:'Gabinete panorâmico com painéis de vidro.'},'fan-front-0':{icon:'wind',name:'Ventoinha RGB frontal nº 1',desc:'Ventoinha de entrada de ar.'},'fan-front-1':{icon:'wind',name:'Ventoinha RGB frontal nº 2',desc:'Ventoinha de entrada de ar.'},'fan-front-2':{icon:'wind',name:'Ventoinha RGB frontal nº 3',desc:'Ventoinha de entrada de ar.'},'fan-rear':{icon:'wind',name:'Ventoinha de exaustão traseira',desc:'Ventoinha de exaustão.'}};const item=info[key]||{icon:'wrench',name:key,desc:'Componente de hardware'};activeComponentKey=key;const pan=document.getElementById('detailPanel'),ph=document.getElementById('panelPlaceholder');if(ph)ph.style.display='none';pan.innerHTML=`<div class="detail-content"><div class="detail-header"><span class="part-icon-big"><i data-lucide="${item.icon}" class="icon-2xl"></i></span><h2>${item.name}</h2></div><div class="detail-intro"><p>${item.desc}</p></div></div>`;if(typeof lucide!=='undefined')lucide.createIcons();}
-function _buildDetailHTML(comp,key){return`<div class="detail-content"><div class="detail-header"><span class="part-icon-big"><i data-lucide="${comp.icon}" class="icon-2xl"></i></span><h2>${comp.name}</h2></div><div class="detail-tabs"><button class="detail-tab active" id="tabIntro" onclick="window.switchTab('intro')"><i data-lucide="book-open" class="icon-sm"></i> 介绍</button><button class="detail-tab" id="tabBuy" onclick="window.switchTab('buy')"><i data-lucide="store" class="icon-sm"></i> 在售</button></div><div id="tabContent"></div></div>`;}
+function _buildDetailHTML(comp,key){return`<div class="detail-content"><div class="detail-header"><span class="part-icon-big"><i data-lucide="${comp.icon}" class="icon-2xl"></i></span><h2>${comp.name}</h2></div><div class="detail-tabs"><button class="detail-tab active" id="tabIntro" onclick="window.switchTab('intro')"><i data-lucide="book-open" class="icon-sm"></i > Visão geral</button><button class="detail-tab" id="tabBuy" onclick="window.switchTab('buy')"><i data-lucide="store" class="icon-sm"></i > Opções disponíveis</button></div><div id="tabContent"></div></div>`;}
 function switchTab(tab){currentTab=tab;document.getElementById('tabIntro')?.classList.toggle('active',tab==='intro');document.getElementById('tabBuy')?.classList.toggle('active',tab==='buy');_renderTabContent();if(typeof lucide!=='undefined')lucide.createIcons();}window.switchTab=switchTab;
 function _partBrandStyle(cat,optName){
   const map={
@@ -250,11 +250,11 @@ function _partBrandStyle(cat,optName){
 
 let _sortOrder='asc';
 window._setSort=function(order){_sortOrder=order;_renderTabContent();if(typeof lucide!=='undefined')lucide.createIcons();};
-function _renderTabContent(){const comp=pcComponents[activeComponentKey],c=document.getElementById('tabContent');if(!c)return;const chosen=selectedBuild[activeComponentKey]||null;if(currentTab==='intro'){c.innerHTML=`<div class="detail-tab-content"><div class="detail-intro"><p>${comp.description}</p></div>${(comp.knowledge||[]).map(k=>`<div class="knowledge-card"><div class="kc-title">${k.title}</div><div class="kc-text">${k.text}</div>${k.example?`<div class="kc-example">${k.example}</div>`:''}</div>`).join('')}${comp.specs?`<div class="knowledge-card"><div class="kc-title"><i data-lucide="layout-template" class="icon-sm"></i> 关键参数</div><table class="spec-table">${comp.specs.map(s=>`<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join('')}</table></div>`:''}</div>`;}else{c.innerHTML=`<div class="detail-tab-content"><div class="options-title"><i data-lucide="store" class="icon-sm"></i> 在售Modelo <span class="options-count">${comp.options.length} 款</span><span class="sort-btns"><button class="sort-btn${_sortOrder==='asc'?' active':''}" onclick="window._setSort('asc')">价格↑</button><button class="sort-btn${_sortOrder==='desc'?' active':''}" onclick="window._setSort('desc')">价格↓</button></span></div>${[...comp.options].sort((a,b)=>_sortOrder==='asc'?a.price-b.price:_sortOrder==='desc'?b.price-a.price:0).map(opt=>{const is=chosen===opt.name;var bs=_partBrandStyle(activeComponentKey,opt.name);return`<div class="option-card${is?' chosen':''}" onclick="window.pickOption('${activeComponentKey}','${_escape(opt.name)}')">${is?'<span class="choose-badge">✓ 已选</span>':''}<div class="opt-icon-placeholder" style="background:linear-gradient(135deg,${bs.bg},${bs.bg}dd);box-shadow:0 0 24px ${bs.fg}18;border:1px solid ${bs.fg}22;"><i data-lucide="${comp.icon}" style="width:32px;height:32px;color:${bs.fg};opacity:0.9;"></i><span class="opt-brand-tag" style="color:${bs.fg};opacity:0.7;">${bs.brand}</span></div><div class="option-info"><h4>${opt.name}</h4><div class="option-specs">${opt.specs}</div><span class="option-tier">${opt.tier}</span><button class="cart-add-btn" onclick="event.stopPropagation();cartAdd('${_escape(opt.name)}',${opt.price},'${comp.icon}','${comp.shortName||comp.name}')" title="加入Carrinho"><i data-lucide=\"plus-circle\" class=\"icon-sm\"></i> Carrinho</button><div class="buy-links"><a href="https://search.jd.com/Search?keyword=${encodeURIComponent(opt.name)}&enc=utf-8" target="_blank" class="buy-link jd" onclick="event.stopPropagation()">京东</a><a href="https://s.taobao.com/search?q=${encodeURIComponent(opt.name)}" target="_blank" class="buy-link tb" onclick="event.stopPropagation()">淘宝</a><a href="https://mobile.yangkeduo.com/search_result.html?search_key=${encodeURIComponent(opt.name)}" target="_blank" class="buy-link pdd" onclick="event.stopPropagation()">拼多多</a></div></div><div class="option-price">¥${opt.price.toLocaleString()}</div></div>`}).join('')}</div>`;}}
+function _renderTabContent(){const comp=pcComponents[activeComponentKey],c=document.getElementById('tabContent');if(!c)return;const chosen=selectedBuild[activeComponentKey]||null;if(currentTab==='intro'){c.innerHTML=`<div class="detail-tab-content"><div class="detail-intro"><p>${comp.description}</p></div>${(comp.knowledge||[]).map(k=>`<div class="knowledge-card"><div class="kc-title">${k.title}</div><div class="kc-text">${k.text}</div>${k.example?`<div class="kc-example">${k.example}</div>`:''}</div>`).join('')}${comp.specs?`<div class="knowledge-card"><div class="kc-title"><i data-lucide="layout-template" class="icon-sm"></i> Especificações principais</div><table class="spec-table">${comp.specs.map(s=>`<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join('')}</table></div>`:''}</div>`;}else{c.innerHTML=`<div class="detail-tab-content"><div class="options-title"><i data-lucide="store" class="icon-sm"></i> Opções disponíveis <span class="options-count">${comp.options.length} opções</span><span class="sort-btns"><button class="sort-btn${_sortOrder==='asc'?' active':''}" onclick="window._setSort('asc')">Preço ↑</button><button class="sort-btn${_sortOrder==='desc'?' active':''}" onclick="window._setSort('desc')">Preço ↓</button></span></div>${[...comp.options].sort((a,b)=>_sortOrder==='asc'?a.price-b.price:_sortOrder==='desc'?b.price-a.price:0).map(opt=>{const is=chosen===opt.name;var bs=_partBrandStyle(activeComponentKey,opt.name);return`<div class="option-card${is?' chosen':''}" onclick="window.pickOption('${activeComponentKey}','${_escape(opt.name)}')">${is?'<span class="choose-badge">✓ Selecionado</span>':''}<div class="opt-icon-placeholder" style="background:linear-gradient(135deg,${bs.bg},${bs.bg}dd);box-shadow:0 0 24px ${bs.fg}18;border:1px solid ${bs.fg}22;"><i data-lucide="${comp.icon}" style="width:32px;height:32px;color:${bs.fg};opacity:0.9;"></i><span class="opt-brand-tag" style="color:${bs.fg};opacity:0.7;">${bs.brand}</span></div><div class="option-info"><h4>${opt.name}</h4><div class="option-specs">${opt.specs}</div><span class="option-tier">${opt.tier}</span><button class="cart-add-btn" onclick="event.stopPropagation();cartAdd('${_escape(opt.name)}',${opt.price},'${comp.icon}','${comp.shortName||comp.name}')" title="加入Carrinho"><i data-lucide=\"plus-circle\" class=\"icon-sm\"></i> Carrinho</button><div class="buy-links"><a href="https://search.jd.com/Search?keyword=${encodeURIComponent(opt.name)}&enc=utf-8" target="_blank" class="buy-link jd" onclick="event.stopPropagation()">JD</a><a href="https://s.taobao.com/search?q=${encodeURIComponent(opt.name)}" target="_blank" class="buy-link tb" onclick="event.stopPropagation()">Taobao</a><a href="https://mobile.yangkeduo.com/search_result.html?search_key=${encodeURIComponent(opt.name)}" target="_blank" class="buy-link pdd" onclick="event.stopPropagation()">Pinduoduo</a></div></div><div class="option-price">¥${opt.price.toLocaleString()}</div></div>`}).join('')}</div>`;}}
 function pickOption(key,name){if(selectedBuild[key]===name)delete selectedBuild[key];else selectedBuild[key]=name;if(key==='fan'){const fanOpt=PART_OPTIONS['fan']?.find(o=>o.name===name);if(fanOpt)_updateFanColors(fanOpt);}if(selectedBuild[key])_focusOnObject(key);_saveBuildToLS();_renderSummary();_renderTabContent();_updateLabels();}window.pickOption=pickOption;
 function _escape(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 
-// ===================== 底部总览+跑分 =====================
+// ===================== Resumo da configuração e pontuação =====================
 function _focusOnComponent(key){
   if(componentGroups[key])_focusOnObject(key);
   else if(pcComponents[key])_showDetail(key);
@@ -270,7 +270,7 @@ function _focusOnComponent(key){
 }
 window._focusOnComponent=_focusOnComponent;
 
-function _renderSummary(){const sp=document.getElementById('summaryParts'),st=document.getElementById('summaryTotal'),nt=document.getElementById('navTotal'),bs=document.getElementById('btnScore');let total=0,cnt=0;sp.innerHTML=componentOrder.map(key=>{const comp=pcComponents[key];if(selectedBuild[key]){const opt=comp.options.find(o=>o.name===selectedBuild[key]);total+=opt?opt.price:0;cnt++;return`<button class="summary-part filled" onclick="_focusOnComponent('${key}')"><i data-lucide="${comp.icon}" class="icon-sm"></i> ${_short(key,selectedBuild[key])}</button>`;}return`<button class="summary-part empty" onclick="_focusOnComponent('${key}')"><i data-lucide="${comp.icon}" class="icon-sm"></i> 未选</button>`;}).join('');_animPrice(st,prevTotalPrice,total);_animPrice(nt,prevTotalPrice,total);prevTotalPrice=total;const shareBtn=document.getElementById('btnShare');bs.disabled=cnt<8;bs.textContent=cnt===8?'Ver pontuação estimada do Master Lu!':`Pontuação estimada do Master Lu（已选${cnt}/8）`;bs.classList.toggle('ready',cnt===8);bs.onclick=_showScore;if(shareBtn){shareBtn.style.display=cnt>=9?'inline-flex':'none';shareBtn.onclick=_openShareModal;}_runCompatCheck();if(typeof lucide!=='undefined')lucide.createIcons();}
+function _renderSummary(){const sp=document.getElementById('summaryParts'),st=document.getElementById('summaryTotal'),nt=document.getElementById('navTotal'),bs=document.getElementById('btnScore');let total=0,cnt=0;sp.innerHTML=componentOrder.map(key=>{const comp=pcComponents[key];if(selectedBuild[key]){const opt=comp.options.find(o=>o.name===selectedBuild[key]);total+=opt?opt.price:0;cnt++;return`<button class="summary-part filled" onclick="_focusOnComponent('${key}')"><i data-lucide="${comp.icon}" class="icon-sm"></i> ${_short(key,selectedBuild[key])}</button>`;}return`<button class="summary-part empty" onclick="_focusOnComponent('${key}')"><i data-lucide="${comp.icon}" class="icon-sm"></i> Não selecionado</button>`;}).join('');_animPrice(st,prevTotalPrice,total);_animPrice(nt,prevTotalPrice,total);prevTotalPrice=total;const shareBtn=document.getElementById('btnShare');bs.disabled=cnt<8;bs.textContent=cnt===8?'Ver pontuação estimada do Master Lu!':`Pontuação estimada do Master Lu(${cnt}/8 selecionados)`;bs.classList.toggle('ready',cnt===8);bs.onclick=_showScore;if(shareBtn){shareBtn.style.display=cnt>=9?'inline-flex':'none';shareBtn.onclick=_openShareModal;}_runCompatCheck();if(typeof lucide!=='undefined')lucide.createIcons();}
 
 function _runCompatCheck() {
   const parts = {};
@@ -309,11 +309,11 @@ function _updateCompatIndicator(report) {
     text.style.color = '#66ff99';
   } else if (summary.status === 'warning') {
     dot.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ffcc66;box-shadow:0 0 8px rgba(255,204,102,0.4);';
-    text.textContent = `${summary.warns} 个注意项`;
+    text.textContent = `${summary.warns} aviso(s)`;
     text.style.color = '#ffcc66';
   } else {
     dot.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ff6666;box-shadow:0 0 8px rgba(255,102,102,0.4);animation:pulse-red 2s infinite;';
-    text.textContent = `${summary.blocks} 个冲突`;
+    text.textContent = `${summary.blocks} conflito(s)`;
     text.style.color = '#ff6666';
   }
 
@@ -328,13 +328,13 @@ compatStyle.textContent = '@keyframes pulse-red { 0%,100%{box-shadow:0 0 8px rgb
 document.head.appendChild(compatStyle);
 
 function _animPrice(el,from,to){if(from===to){el.textContent='¥'+to.toLocaleString();return;}const t0=performance.now();function s(n){const t=Math.min((n-t0)/400,1);el.textContent='¥'+Math.round(from+(to-from)*(1-Math.pow(1-t,3))).toLocaleString();if(t<1)requestAnimationFrame(s);}requestAnimationFrame(s);}
-function _showScore(){const sc=estimateLudashiScore(selectedBuild),m=document.getElementById('scoreModal');document.getElementById('scoreLevel').textContent=sc.level;document.getElementById('scoreComment').textContent=sc.comment;document.getElementById('scoreBreakdown').innerHTML=`<div class="score-bar-row"><span class="bar-label">处理器</span><div class="bar-track"><div class="bar-fill" id="barCpu" style="background:var(--text);"></div></div><span id="txtCpu">0万</span></div><div class="score-bar-row"><span class="bar-label">显卡</span><div class="bar-track"><div class="bar-fill" id="barGpu" style="background:var(--accent-dim);"></div></div><span id="txtGpu">0万</span></div><div class="score-bar-row"><span class="bar-label">内存</span><div class="bar-track"><div class="bar-fill" id="barRam" style="background:var(--text-muted);"></div></div><span id="txtRam">0万</span></div><div class="score-bar-row"><span class="bar-label">硬盘</span><div class="bar-track"><div class="bar-fill" id="barDisk" style="background:var(--text);"></div></div><span id="txtDisk">0万</span></div><div class="score-bar-row"><span class="bar-label">其他</span><div class="bar-track"><div class="bar-fill" id="barOther" style="background:var(--accent-dim);"></div></div><span id="txtOther">0万</span></div>`;m.style.display='flex';requestAnimationFrame(()=>{_an('scoreNum',0,sc.totalWan,1200);_ab('barCpu','txtCpu',sc.cpuWan,400);_ab('barGpu','txtGpu',sc.gpuWan,550);_ab('barRam','txtRam',sc.ramWan,700);_ab('barDisk','txtDisk',sc.diskWan,850);_ab('barOther','txtOther',sc.otherWan,1000);});}
+function _showScore(){const sc=estimateLudashiScore(selectedBuild),m=document.getElementById('scoreModal');document.getElementById('scoreLevel').textContent=sc.level;document.getElementById('scoreComment').textContent=sc.comment;document.getElementById('scoreBreakdown').innerHTML=`<div class="score-bar-row"><span class="bar-label">Processador</span><div class="bar-track"><div class="bar-fill" id="barCpu" style="background:var(--text);"></div></div><span id="txtCpu">0万</span></div><div class="score-bar-row"><span class="bar-label">Placa de vídeo</span><div class="bar-track"><div class="bar-fill" id="barGpu" style="background:var(--accent-dim);"></div></div><span id="txtGpu">0万</span></div><div class="score-bar-row"><span class="bar-label">Memória RAM</span><div class="bar-track"><div class="bar-fill" id="barRam" style="background:var(--text-muted);"></div></div><span id="txtRam">0万</span></div><div class="score-bar-row"><span class="bar-label">Armazenamento</span><div class="bar-track"><div class="bar-fill" id="barDisk" style="background:var(--text);"></div></div><span id="txtDisk">0万</span></div><div class="score-bar-row"><span class="bar-label">Outros</span><div class="bar-track"><div class="bar-fill" id="barOther" style="background:var(--accent-dim);"></div></div><span id="txtOther">0万</span></div>`;m.style.display='flex';requestAnimationFrame(()=>{_an('scoreNum',0,sc.totalWan,1200);_ab('barCpu','txtCpu',sc.cpuWan,400);_ab('barGpu','txtGpu',sc.gpuWan,550);_ab('barRam','txtRam',sc.ramWan,700);_ab('barDisk','txtDisk',sc.diskWan,850);_ab('barOther','txtOther',sc.otherWan,1000);});}
 function _an(id,f,t,d){const el=document.getElementById(id);if(!el)return;const s=performance.now();function step(n){const p=Math.min((n-s)/d,1);el.textContent=Math.round(f+(t-f)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
 function _ab(bid,tid,v,del){setTimeout(()=>{const b=document.getElementById(bid),t=document.getElementById(tid);if(b)b.style.width=Math.min(v/2,100)+'%';if(t){const s=performance.now();function step(n){const p=Math.min((n-s)/600,1);t.textContent=Math.round(v*(1-Math.pow(1-p,3)))+'万';if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}},del);}
 document.getElementById('scoreModal')?.addEventListener('click',function(e){if(e.target===this)this.style.display='none';});
 document.getElementById('shareModal')?.addEventListener('click',function(e){if(e.target===this)this.style.display='none';});
 
-// ===================== 配置单分享 =====================
+// ===================== Compartilhamento da configuração =====================
 function _openShareModal(){
   const id=Math.random().toString(36).substring(2,8).toUpperCase();
   _generateShareCard(id);
@@ -349,20 +349,20 @@ function _generateShareCard(id){
   const ctx=canvas.getContext('2d');
   const W=800,H=600;
 
-  // 背景
+  // Fundo
   ctx.fillStyle='#0d0d0d';ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='#2a2a2a';ctx.lineWidth=2;
   ctx.beginPath();ctx.roundRect(10,10,W-20,H-20,12);ctx.stroke();
 
-  // 标题
+  // Título
   ctx.fillStyle='#f0f0f0';ctx.font='bold 28px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.textAlign='center';ctx.fillText('PC Builder · 配置单',W/2,56);
+  ctx.textAlign='center';ctx.fillText('PC Builder · Configuração do PC',W/2,56);
 
-  // 分割线
+  // Linha divisória
   ctx.strokeStyle='#2a2a2a';ctx.lineWidth=1;
   ctx.beginPath();ctx.moveTo(60,72);ctx.lineTo(W-60,72);ctx.stroke();
 
-  // 计算总价e跑分
+  // Calcula o preço total e a pontuação
   let total=0;
   for(const key of componentOrder){
     if(selectedBuild[key]){
@@ -372,7 +372,7 @@ function _generateShareCard(id){
   }
   const score=estimateLudashiScore(selectedBuild);
 
-  // 配件网格 3列×3行
+  // Grade de componentes: 3 colunas × 3 linhas
   const cols=3,startX=50,startY=95,cellW=230,cellH=130,gapX=10,gapY=8;
   const cats=componentOrder.slice(0,9);
   for(let i=0;i<cats.length;i++){
@@ -380,21 +380,21 @@ function _generateShareCard(id){
     const x=startX+col*(cellW+gapX),y=startY+row*(cellH+gapY);
     const name=selectedBuild[key];
 
-    // 卡片背景
+    // Fundo dos cartões
     ctx.fillStyle='#161616';ctx.strokeStyle='#2a2a2a';ctx.lineWidth=1;
     ctx.beginPath();ctx.roundRect(x,y,cellW,cellH,8);ctx.fill();ctx.stroke();
 
-    // 图标
+    // Ícone
     const comp=pcComponents[key];
     ctx.fillStyle='#888888';ctx.font='12px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText(comp?.shortName||key,x+12,y+26);
 
-    // Modelo（截断）
+    // Modelo (texto truncado)
     ctx.fillStyle='#f0f0f0';ctx.font='bold 13px "PingFang SC","Microsoft YaHei",sans-serif';
     const shortName=name?name.replace(/NVIDIA |AMD |Intel |利民 |九州风神 |酷冷至尊 |追风者 |联力 |恩杰 |猫头鹰 |ARCTIC /g,'').substring(0,16)+(name.length>16?'…':''):'Não selecionado';
     ctx.fillText(shortName,x+12,y+56);
 
-    // 价格
+    // Preço
     if(name){
       const opt=comp?.options?.find(o=>o.name===name);
       if(opt){
@@ -404,17 +404,17 @@ function _generateShareCard(id){
     }
   }
 
-  // 底部信息
+  // Informações do rodapé
   const bottomY=startY+3*(cellH+gapY)+30;
   ctx.fillStyle='#f0f0f0';ctx.font='bold 18px "PingFang SC","Microsoft YaHei",sans-serif';
   ctx.textAlign='center';
-  ctx.fillText(`Total: ¥${total.toLocaleString()}  |  鲁大师 ${score.totalWan}10 mil pontos  |  ${score.level}`,W/2,bottomY);
+  ctx.fillText(`Total: ¥${total.toLocaleString()}  |  Master Lu ${score.totalWan}10 mil pontos  |  ${score.level}`,W/2,bottomY);
 
   ctx.fillStyle='#888888';ctx.font='12px "PingFang SC","Microsoft YaHei",sans-serif';
   const today=new Date().toLocaleDateString('zh-CN');
-  ctx.fillText(`生成日期：${today}  |  配置编号：${id}`,W/2,bottomY+26);
+  ctx.fillText(`Data de geração: ${today}  |  Código da configuração: ${id}`,W/2,bottomY+26);
 
-  // 水印
+  // Marca d'água
   ctx.fillStyle='rgba(255,255,255,0.03)';ctx.font='11px sans-serif';ctx.textAlign='right';
   ctx.fillText('miao0-o.github.io/pc-builder',W-40,H-20);
 }
@@ -443,14 +443,14 @@ async function _saveConfigV2(id) {
 
   try {
     const result = await saveConfig({
-      name: '我的配置 ' + id,
+      name: 'Minha configuração ' + id,
       partsSnapshot,
       totalPrice: total,
       benchmark: { totalWan: benchmark.totalWan, level: benchmark.level, comment: benchmark.comment },
       platform,
       isPublic: false,
     });
-    showToast('配置已Salvar' + (result.share_code ? '，分享码: ' + result.share_code : ''), 'success');
+    showToast('Configuração salva' + (result.share_code ? '. Código de compartilhamento: ' + result.share_code : ''), 'success');
   } catch (err) {
     showError(err);
   }
@@ -461,7 +461,7 @@ function _renderSavedConfigs(){
   if(!el)return;
   let saved=[];
   try{saved=JSON.parse(localStorage.getItem('pcBuilder_savedConfigs')||'[]');}catch(e){}
-  if(saved.length===0){el.innerHTML='<div style="color:var(--text-muted);text-align:center;padding:16px;">暂无Salvar的配置</div>';return;}
+  if(saved.length===0){el.innerHTML='<div style="color:var(--text-muted);text-align:center;padding:16px;">Nenhuma configuração salva ainda</div>';return;}
   el.innerHTML=saved.map(s=>`<div class="saved-config-mini">
     <span class="scm-date">${new Date(s.createdAt).toLocaleDateString('zh-CN')}</span>
     <span class="scm-total">¥${s.totalPrice.toLocaleString()}</span>
@@ -475,7 +475,7 @@ document.getElementById('btnDownload')?.addEventListener('click',()=>{
   if(!canvas)return;
   canvas.toBlob(blob=>{
     const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download='装机配置单.png';
+    const a=document.createElement('a');a.href=url;a.download='configuracao-pc.png';
     a.click();URL.revokeObjectURL(url);
   },'image/png');
 });
@@ -483,17 +483,17 @@ document.getElementById('btnDownload')?.addEventListener('click',()=>{
 document.getElementById('btnCopyLink')?.addEventListener('click',async()=>{
   const saved=[];
   try{saved=JSON.parse(localStorage.getItem('pcBuilder_savedConfigs')||'[]');}catch(e){}
-  if(saved.length===0){alert('请先生成配置单');return;}
+  if(saved.length===0){alert('Gere uma configuração primeiro');return;}
   const id=saved[0].id;
   const url=window.location.origin+window.location.pathname+'#config/'+id;
-  try{await navigator.clipboard.writeText(url);alert('链接已复制！\n'+url);}catch(e){prompt('复制此链接分享：',url);}
+  try{await navigator.clipboard.writeText(url);alert('Link copiado!\n'+url);}catch(e){prompt('Copie este link para compartilhar:',url);}
 });
 
-// ===================== 渲染循环 =====================
+// ===================== Loop de renderização =====================
 function _animate(){requestAnimationFrame(_animate);controls.update();_updateLabels();const t=performance.now()*.001;caseGroup.traverse(c=>{if(c.name==='fan-blade'){c.rotation.z+=(c.parent?.userData?.rotSpeed||1)*.03;}});const ring=scene.getObjectByName('glowRing');if(ring)ring.material.opacity=.35+Math.sin(t*1.5)*.2;emissiveObjects.forEach((o,i)=>{if(!o.material?.emissive)return;if(o.userData?.rainbow){o.material.emissive.setHSL((t*.12+i*.25)%1,.85,.55);}});renderer.render(scene,camera);}
 function _onResize(){const c=document.getElementById('case3D');if(!c)return;camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix();renderer.setSize(c.clientWidth,c.clientHeight);}
 
-// ===================== 工具 =====================
+// ===================== Utilitários =====================
 function _dispose(g){g.traverse(c=>{if(c.geometry)c.geometry.dispose();if(c.material){[c.material].flat().forEach(m=>{Object.values(m).forEach(v=>{if(v?.isTexture)v.dispose();});m.dispose();});}});}
 function _short(k,f){const o=pcComponents[k].options.find(o=>o.name===f);if(!o)return f;const p=f.split(' ');return p.length>=3?p.slice(0,3).join(' '):f.slice(0,16)+'...';}
 function _loadPreselected(){try{const d=localStorage.getItem('pcBuilderPreselect');if(d){const cfg=JSON.parse(d);for(const[k,n]of Object.entries(cfg)){if(pcComponents[k]){selectedBuild[k]=n;}}localStorage.removeItem('pcBuilderPreselect');_renderSummary();if(componentGroups['cpu'])_focusOnObject('cpu');return;}if(window.location.hash){const m=window.location.hash.match(/^#config\/([A-Z0-9]{6})$/);if(m){const sd=localStorage.getItem('pcBuilder_sharedConfig_'+m[1]);if(sd){const sc=JSON.parse(sd);for(const[k,n]of Object.entries(sc.config)){if(pcComponents[k])selectedBuild[k]=n;}_renderSummary();}}}}catch(e){}}
