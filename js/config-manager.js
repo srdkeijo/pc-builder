@@ -182,7 +182,7 @@ export async function mergeLocalToCloud() {
   if (merged > 0) {
     localStorage.removeItem(LS_KEY_SAVED);
     localStorage.removeItem(LS_KEY_PENDING);
-    showToast(`已将 ${merged} 条本地配置同步到云端`, 'success');
+    showToast(`${merged} configurações locais sincronizadas com a nuvem`, 'success');
   }
 }
 
