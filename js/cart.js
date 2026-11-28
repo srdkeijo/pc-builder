@@ -60,7 +60,7 @@
     countEl.textContent = cart.length;
     countEl.style.display = cart.length > 0 ? 'flex' : 'none';
     if (cart.length === 0) {
-      itemsEl.innerHTML = '<div class="cart-empty">Carrinho是空的<br><span style="font-size:12px;color:#555;">在配件详情中点 + 加入Carrinho</span></div>';
+      itemsEl.innerHTML = '<div class="cart-empty">O carrinho está vazio<br><span style="font-size:12px;color:#555;">Clique em + nos detalhes do componente para adicioná-lo ao carrinho</span></div>';
       totalEl.textContent = '¥0'; return;
     }
     var total = 0, html = '';
