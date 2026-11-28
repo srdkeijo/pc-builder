@@ -218,12 +218,12 @@ function matHighlighted(hex = 0xeeeeee) {
 // ==================== ═══════════════════════════════ ====================
 
 function init() {
-  // --- 场景 ---
+  // --- Cena ---
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0d0d14);  // Fundo escuro para destacar os reflexos do vidro
   scene.fog = new THREE.Fog(0x0d0d14, 12, 30);   // Névoa ao fundo para aumentar a sensação de profundidade
 
-  // --- 相机 ---
+  // --- Câmera ---
   const aspect = container.clientWidth / container.clientHeight;
   camera = new THREE.PerspectiveCamera(
     38,     // FOV — campo de visão (quanto menor, mais próximo do efeito de uma lente teleobjetiva)
@@ -235,7 +235,7 @@ function init() {
   camera.position.set(0, 2.8, -7.5);
   camera.lookAt(0, 2.5, 0);
 
-  // --- 渲染器 ---
+  // --- Renderizador ---
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Limita a proporção de pixels para preservar o desempenho
@@ -246,7 +246,7 @@ function init() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;   // Espaço de cores sRGB
   container.appendChild(renderer.domElement);
 
-  // --- OrbitControls - 旋转/缩放/平移 ---
+  // --- OrbitControls — rotação, zoom e deslocamento ---
   controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 2.5, 0);        // Ponto de foco: centro geométrico do gabinete
   controls.enableDamping = true;
@@ -260,7 +260,7 @@ function init() {
   controls.minPolarAngle = Math.PI * 0.15; // Ângulo polar mínimo
   controls.update();
 
-  // Salvar默认视角（用于"Voltar à visão geral"）
+  // Salva a visualização padrão (usada para "Voltar à visão geral")
   defaultCamPos = camera.position.clone();
   defaultTarget = controls.target.clone();
 
@@ -276,12 +276,12 @@ function init() {
   createLabels();    // Rótulos 3D
   buildPartChips();  // Botões dos componentes na parte inferior
 
-  // --- 事件 ---
+  // --- Eventos ---
   renderer.domElement.addEventListener('pointermove', onPointerMove);
   renderer.domElement.addEventListener('click', onClick);
   window.addEventListener('resize', onResize);
 
-  // --- 启动 ---
+  // --- Inicialização ---
   if (loading) loading.style.display = 'none';
   animate();
 }
@@ -327,7 +327,7 @@ function setupLights() {
 }
 
 // ==================== ═══════════════════════════════ ====================
-//  🏠 地面/底座
+// 🏠 Piso e base
 // ==================== ═══════════════════════════════ ====================
 
 function buildFloor() {
@@ -371,23 +371,23 @@ function buildFloor() {
 }
 
 // ==================== ═══════════════════════════════ ====================
-//  🖥️ 机箱外壳 - estilo panorâmico moderno (vidro amplo e estrutura metálica)
-//  * 改尺寸：修改 cw(宽) ch(高) cd(深) 三个变量
-//  * 改颜色：修改 matBrushedMetal() / matGlass() 的参数
+// 🖥️ Estrutura externa do gabinete — estilo panorâmico moderno (vidro amplo e estrutura metálica)
+//  * Para alterar o tamanho, modifique as variáveis cw (largura), ch (altura) e cd (profundidade)
+//  * Para alterar as cores, modifique os parâmetros de matBrushedMetal() e matGlass()
 // ==================== ═══════════════════════════════ ====================
 
 function buildCase() {
-  // ══ 尺寸参数（改机箱大小改这里） ══
-  const cw = 2.5;   // Largura (eixo X) - 标准ATX约2.3-2.5
-  const ch = 5.2;   // Altura (eixo Y) - 中塔约4.8-5.2
-  const cd = 4.8;   // Profundidade (eixo Z) - 标准ATX约4.5-5.0
+  // ══ Parâmetros dimensionais (altere aqui o tamanho do gabinete) ══
+  const cw = 2.5;   // Largura (eixo X) - ATX padrão: aproximadamente 2,3 a 2,5
+  const ch = 5.2;   // Altura (eixo Y) - gabinete mid-tower: aproximadamente 4,8 a 5,2
+  const cd = 4.8;   // Profundidade (eixo Z) - ATX padrão: aproximadamente 4,5 a 5,0
   const ft = 0.06;  // Espessura da estrutura
 
   const frameMat = matBrushedMetal(0x8a8a8a);   // Estrutura de alumínio escovado em tom prata
   const trayMat  = matGunmetal(0x505050);        // Suporte da placa-mãe em tom grafite
   const glassMat = matGlass(0.18);               // Vidro temperado (semitransparente)
 
-  // --- 辅助函数：快速创建长方体框架条 ---
+  // --- Função auxiliar: cria rapidamente uma barra retangular da estrutura ---
   function beam(w, h, d, x, y, z, mat) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat || frameMat);
     m.position.set(x, y, z);
@@ -396,13 +396,13 @@ function buildCase() {
     caseGroup.add(m);
   }
 
-  // --- 4根竖直立柱（四角） ---
+  // --- Quatro colunas verticais (nos cantos) ---
   beam(ft, ch, ft, -cw/2, ch/2, -cd/2);  // Frente esquerda
   beam(ft, ch, ft,  cw/2, ch/2, -cd/2);  // Frente direita
   beam(ft, ch, ft, -cw/2, ch/2,  cd/2);  // Traseira esquerda
   beam(ft, ch, ft,  cw/2, ch/2,  cd/2);  // Traseira direita
 
-  // --- 顶部e底部横梁 ---
+  // --- Travessas superiores e inferiores ---
   [ch, 0].forEach(y => {
     beam(cw, ft, ft, 0, y, -cd/2);           // Travessa frontal
     beam(cw, ft, ft, 0, y,  cd/2);           // Travessa traseira
@@ -410,18 +410,18 @@ function buildCase() {
     beam(ft, ft, cd,  cw/2, y, 0);           // Travessa direita
   });
 
-  // --- 电源仓隔板（底部Bairro域分隔） ---
+  // --- Divisória do compartimento da fonte (separação da área inferior) ---
   beam(cw - 0.1, 0.02, cd - 0.1, 0, 1.15, 0);
 
-  // --- 后面板（主板托盘）- 枪灰色金属 ---
+  // --- Painel traseiro (suporte da placa-mãe) — metal grafite ---
   const trayGeo = new THREE.PlaneGeometry(cd - 0.1, ch - 0.15);
   const trayPanel = new THREE.Mesh(trayGeo, trayMat);
-  trayPanel.position.set(cw/2 - 0.01, ch/2, 0);  // 靠右侧
+  trayPanel.position.set(cw/2 - 0.01, ch/2, 0);  // próximo ao lado direito
   trayPanel.rotation.y = Math.PI / 2;
   trayPanel.receiveShadow = true;
   caseGroup.add(trayPanel);
 
-  // --- 玻璃面板 - 前面+左面（海景房标配） ---
+  // --- Painéis de vidro frontal e esquerdo (característica do gabinete panorâmico) ---
   function glassPanel(w, h, x, y, z, rotY) {
     const g = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glassMat);
     g.position.set(x, y, z);
@@ -439,7 +439,7 @@ function buildCase() {
 }
 
 // ==================== ═══════════════════════════════ ====================
-//  🔧 内部硬件 - posicionados conforme o layout ATX real
+// 🔧 Componentes internos — posicionados conforme o layout ATX real
 // ==================== ═══════════════════════════════ ====================
 
 function buildInternals() {
@@ -546,7 +546,7 @@ function buildInternals() {
   caseGroup.add(rearFan);
 }
 
-// ==================== 辅助：adiciona componentes com rótulos ====================
+// ==================== Auxiliar: adiciona componentes com rótulos ====================
 const partPositions = {};
 
 function addPart(key, geo, pos, ghostMat, labelText) {
@@ -564,7 +564,7 @@ function addPart(key, geo, pos, ghostMat, labelText) {
 }
 
 // ==================== ═══════════════════════════════ ====================
-//  🏷️ 3D标签 - etiquetas CSS que acompanham a posição dos componentes
+// 🏷️ Rótulos 3D — etiquetas CSS que acompanham a posição dos componentes
 // ==================== ═══════════════════════════════ ====================
 
 function createLabels() {
@@ -615,7 +615,7 @@ function updateLabels() {
 }
 
 // ==================== ═══════════════════════════════ ====================
-//  🎯 底部部件选择按钮
+// 🎯 Botões de seleção dos componentes na parte inferior
 // ==================== ═══════════════════════════════ ====================
 
 function buildPartChips() {
@@ -642,7 +642,7 @@ function buildPartChips() {
 }
 
 // ==================== ═══════════════════════════════ ====================
-//  🖱️ 交互
+// 🖱️ Interações
 // ==================== ═══════════════════════════════ ====================
 
 const raycaster = new THREE.Raycaster();
@@ -823,7 +823,7 @@ function onResize() {
 }
 
 // ==================== ═══════════════════════════════ ====================
-//  🚀 启动
+// 🚀 Inicialização
 // ==================== ═══════════════════════════════ ====================
 
 init();
