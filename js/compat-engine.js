@@ -30,7 +30,7 @@ export class CompatEngine {
     return [
       // Rule 1: CPU ↔ Motherboard Socket (BLOCK)
       {
-        id: 'cpu-socket', name: 'CPU 与主板插槽兼容', severity: SEVERITY.BLOCK,
+        id: 'cpu-socket', name: 'Compatibilidade entre o soquete do processador e da placa-mãe', severity: SEVERITY.BLOCK,
         applies: parts => !!(parts.cpu && parts.motherboard),
         check(parts) {
           const cpu = self._specOf(parts, 'cpu');
@@ -39,10 +39,10 @@ export class CompatEngine {
           if (cpu.socket !== mb.socket) {
             return {
               ruleId: 'cpu-socket', severity: SEVERITY.BLOCK,
-              message: `${self._partName(parts, 'cpu')}（${cpu.socket}）无法安装到 ${self._partName(parts, 'motherboard')}（${mb.socket}）`,
+              message: `${self._partName(parts, 'cpu')}（${cpu.socket}）não pode ser instalado em ${self._partName(parts, 'motherboard')}（${mb.socket}）`,
               conflictParts: ['cpu', 'motherboard'],
-              detail: `CPU 接口 ${cpu.socket} ≠ 主板接口 ${mb.socket}，物理插槽不匹配`,
-              fix: `更换为 ${mb.socket} 接口的 CPU，或更换为 ${cpu.socket} 接口的主板`,
+              detail: `Soquete do processador ${cpu.socket} ≠ soquete da placa-mãe ${mb.socket}; os soquetes são fisicamente incompatíveis`,
+              fix: `Substitua o processador por um modelo com soquete ${mb.socket} ou a placa-mãe por uma com soquete ${cpu.socket}`,
             };
           }
           return null;
@@ -50,7 +50,7 @@ export class CompatEngine {
       },
       // Rule 2: Motherboard ↔ Memory Type (BLOCK)
       {
-        id: 'memory-type', name: '内存类型兼容', severity: SEVERITY.BLOCK,
+        id: 'memory-type', name: 'Compatibilidade do tipo de memória', severity: SEVERITY.BLOCK,
         applies: parts => !!(parts.ram && parts.motherboard),
         check(parts) {
           const ram = self._specOf(parts, 'ram');
@@ -59,10 +59,10 @@ export class CompatEngine {
           if (ram.type !== mb.memoryType) {
             return {
               ruleId: 'memory-type', severity: SEVERITY.BLOCK,
-              message: `${ram.type} 内存无法插入 ${mb.memoryType} 主板`,
+              message: `${ram.type} não pode ser instalada na placa-mãe ${mb.memoryType} 主板`,
               conflictParts: ['ram', 'motherboard'],
-              detail: `内存类型 ${ram.type} ≠ 主板支持 ${mb.memoryType}，DDR4/DDR5 金手指缺口位置不同，无法互插`,
-              fix: `更换为 ${mb.memoryType} 内存`,
+              detail: `Tipo de memória ${ram.type} incompatível com o padrão ${mb.memoryType} da placa-mãe. DDR4 e DDR5 têm entalhes em posições diferentes e não são intercambiáveis`,
+              fix: `Substitua por memória ${mb.memoryType}`,
             };
           }
           return null;
@@ -70,7 +70,7 @@ export class CompatEngine {
       },
       // Rule 3: PSU Wattage (BLOCK)
       {
-        id: 'psu-wattage', name: '电源功率检查', severity: SEVERITY.BLOCK,
+        id: 'psu-wattage', name: 'Verificação da potência da fonte', severity: SEVERITY.BLOCK,
         applies: parts => !!(parts.psu && (parts.cpu || parts.gpu)),
         check(parts) {
           const psu = self._specOf(parts, 'psu');
@@ -84,19 +84,19 @@ export class CompatEngine {
           if (psu.wattage < totalTdp + 50) {
             return {
               ruleId: 'psu-wattage', severity: SEVERITY.BLOCK,
-              message: `电源功率不足：CPU(${cpuTdp}W)+GPU(${gpuTdp}W)≈${totalTdp}W，需至少${required}W，当前${psu.wattage}W`,
+              message: `Potência insuficiente da fonte: processador (${cpuTdp} W) + placa de vídeo (${gpuTdp} W) ≈ ${totalTdp} W; são necessários pelo menos ${required} W, mas a fonte atual tem ${psu.wattage} W`,
               conflictParts: ['psu', 'cpu', 'gpu'],
-              detail: `满载功耗 ${totalTdp}W + 建议余量150W = ${required}W > 电源额定 ${psu.wattage}W`,
-              fix: `更换为 ${Math.ceil(required / 50) * 50}W 以上电源`,
+              detail: `Consumo sob carga máxima: ${totalTdp} W + margem recomendada de 150 W = ${required} W, acima da potência nominal de ${psu.wattage} W da fonte`,
+              fix: `Substitua por uma fonte de pelo menos ${Math.ceil(required / 50) * 50} W`,
             };
           }
           if (psu.wattage < required) {
             return {
               ruleId: 'psu-wattage', severity: SEVERITY.WARN,
-              message: `电源余量不足：需${required}W，当前${psu.wattage}W`,
+              message: `Margem de potência insuficiente: são necessários ${required} W, mas a fonte atual tem ${psu.wattage} W`,
               conflictParts: ['psu'],
-              detail: `建议电源 ${required}W 以上以获得合理余量`,
-              fix: `建议升级到 ${Math.ceil(required / 50) * 50}W 电源`,
+              detail: `Recomenda-se uma fonte de ${required} W ou mais para garantir uma margem adequada`,
+              fix: `Recomenda-se atualizar para uma fonte de ${Math.ceil(required / 50) * 50} W`,
             };
           }
           return null;
@@ -104,7 +104,7 @@ export class CompatEngine {
       },
       // Rule 4: GPU Length ↔ Case
       {
-        id: 'gpu-length', name: '显卡长度与机箱兼容', severity: SEVERITY.WARN,
+        id: 'gpu-length', name: 'Compatibilidade entre o comprimento da placa de vídeo e o gabinete', severity: SEVERITY.WARN,
         applies: parts => !!(parts.gpu && parts.case),
         check(parts) {
           const gpu = self._specOf(parts, 'gpu');
@@ -114,19 +114,19 @@ export class CompatEngine {
           if (diff > 3) {
             return {
               ruleId: 'gpu-length', severity: SEVERITY.BLOCK,
-              message: `显卡过长：${gpu.length}mm > 机箱限长 ${c.gpuMaxLength}mm`,
+              message: `Placa de vídeo muito comprida: ${gpu.length} mm > limite do gabinete de ${c.gpuMaxLength} mm`,
               conflictParts: ['gpu', 'case'],
-              detail: `显卡 ${gpu.length}mm 超过机箱限长 ${c.gpuMaxLength}mm，无法安装`,
-              fix: `更换长度 ≤ ${c.gpuMaxLength}mm 的显卡`,
+              detail: `A placa de vídeo mede ${gpu.length} mm e excede o limite de ${c.gpuMaxLength} mm do gabinete; não será possível instalá-la`,
+              fix: `Escolha uma placa de vídeo com até ${c.gpuMaxLength} mm de comprimento`,
             };
           }
           if (diff > 0) {
             return {
               ruleId: 'gpu-length', severity: SEVERITY.WARN,
-              message: `显卡偏长：${gpu.length}mm，机箱限长 ${c.gpuMaxLength}mm，仅余${Math.abs(diff)}mm`,
+              message: `Placa de vídeo muito próxima do limite: ${gpu.length} mm; limite do gabinete: ${c.gpuMaxLength} mm; restam apenas ${Math.abs(diff)} mm`,
               conflictParts: ['gpu', 'case'],
-              detail: `仅剩 ${Math.abs(diff)}mm 空间，安装可能困难`,
-              fix: `建议选长度 ≤ ${c.gpuMaxLength - 10}mm 的显卡`,
+              detail: `Restam apenas ${Math.abs(diff)} mm de espaço; a instalação pode ser difícil`,
+              fix: `Recomenda-se uma placa de vídeo com até ${c.gpuMaxLength - 10} mm`,
             };
           }
           return null;
@@ -134,7 +134,7 @@ export class CompatEngine {
       },
       // Rule 5: Cooler Height ↔ Case
       {
-        id: 'cooler-height', name: '散热器高度兼容', severity: SEVERITY.WARN,
+        id: 'cooler-height', name: 'Compatibilidade da altura do cooler', severity: SEVERITY.WARN,
         applies: parts => !!(parts.cooler && parts.case),
         check(parts) {
           const cooler = self._specOf(parts, 'cooler');
@@ -143,10 +143,10 @@ export class CompatEngine {
           if (cooler.height > c.coolerMaxHeight) {
             return {
               ruleId: 'cooler-height', severity: SEVERITY.BLOCK,
-              message: `散热器过高：${cooler.height}mm > 机箱限高 ${c.coolerMaxHeight}mm`,
+              message: `Cooler muito alto: ${cooler.height} mm > limite do gabinete de ${c.coolerMaxHeight} mm`,
               conflictParts: ['cooler', 'case'],
-              detail: `风冷散热器高度 ${cooler.height}mm > 机箱限高 ${c.coolerMaxHeight}mm，侧板盖不上`,
-              fix: `更换高度 ≤ ${c.coolerMaxHeight}mm 的散热器，或换水冷`,
+              detail: `A altura do cooler a ar (${cooler.height} mm) excede o limite de ${c.coolerMaxHeight} mm do gabinete; o painel lateral não fechará`,
+              fix: `Escolha um cooler com até ${c.coolerMaxHeight} mm de altura ou opte por refrigeração líquida`,
             };
           }
           return null;
