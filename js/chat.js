@@ -1,18 +1,18 @@
 // ============================================================
-// 装机大师 - 客服聊天悬浮窗口
+// PC Builder - janela flutuante de atendimento
 // 自执行，只需在页面加一行 <script src="js/chat.js"></script>
 // ============================================================
 (function(){
   const STORAGE_KEY = 'pcBuilder_chatHistory';
   const MAX_IMG_BYTES = 400 * 1024; // 400KB per image for localStorage
 
-  // ========== DOM 注入 ==========
+  // ========== Inserção no DOM ==========
   const fab = document.createElement('button');
   fab.className = 'chat-fab';
   fab.innerHTML = '<i data-lucide="headset" style="width:24px;height:24px;color:#d4af37;"></i>';
   fab.title = 'Clique aqui para tirar suas dúvidas';
   document.body.appendChild(fab);
-  // ========== Arraste功能 ==========
+  // ========== Funcionalidade de arrastar ==========
   (function makeDraggable(el, storageKey) {
     var pos = { x: 0, y: 0 };
     localStorage.removeItem(storageKey);
@@ -68,7 +68,7 @@
   })(fab, 'pcBuilder_chatFabPos');
 
 
-  // tooltip 气泡
+  // Balão de dica
   const tooltip = document.createElement('span');
   tooltip.className = 'chat-tooltip';
   tooltip.textContent = 'Clique aqui para tirar suas dúvidas';
@@ -99,12 +99,12 @@
   `;
   document.body.appendChild(panel);
 
-  // ========== 状态 ==========
+  // ========== Estado ==========
   let open = false;
   let pendingImage = null;
   let chatHistory = [];
 
-  // ========== 元素引用 ==========
+  // ========== Referências aos elementos ==========
   const messagesEl = document.getElementById('chatMessages');
   const inputEl = document.getElementById('chatInput');
   const fileInput = document.getElementById('chatFileInput');
@@ -112,14 +112,14 @@
   const previewImg = document.getElementById('chatPreviewImg');
   const previewRemove = document.getElementById('chatPreviewRemove');
 
-  // ========== 加载历史 ==========
+  // ========== Carregamento do histórico ==========
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) { chatHistory = JSON.parse(raw); renderHistory(); }
   } catch(e) { chatHistory = []; }
 
   function saveHistory() {
-    // 压縮图片以控制存储
+    // Comprime imagens para controlar o espaço de armazenamento
     const compact = chatHistory.map(m => {
       if (m.image && m.image.length > MAX_IMG_BYTES) {
         return { role: m.role, text: m.text, image: null, imageLost: true, ts: m.ts };
@@ -130,7 +130,7 @@
   }
 
   function renderHistory() {
-    // 移除历史气泡，保留第一条欢迎消息
+    // Remove as mensagens antigas da tela, mantendo a primeira mensagem de boas-vindas
     const bubbles = messagesEl.querySelectorAll('.chat-bubble');
     bubbles.forEach((b, i) => { if (i > 0) b.remove(); });
     for (const m of chatHistory) {
@@ -140,7 +140,7 @@
     scrollBottom();
   }
 
-  // ========== UI 方法 ==========
+  // ========== Métodos da interface ==========
   function addUserBubble(text, imgSrc, imgLost) {
     const div = document.createElement('div');
     div.className = 'chat-bubble chat-bubble-user';
@@ -173,50 +173,50 @@
     return d.innerHTML;
   }
 
-  // ========== 模拟 AI 回复 ==========
+  // ========== Simulação de respostas da IA ==========
   function simulateResponse(userMsg, hasImg) {
     const msg = userMsg.toLowerCase();
 
     if (hasImg) {
       const prices = [
-        '根据图片中的装机风格，我估算类似配置大约需要 <strong>¥6,000 - ¥8,000</strong>（不含外设）。<br><br>具体取决于：<br>· 机箱品牌和材质<br>· RGB 风扇/水冷的品牌<br>· 显卡和CPU的级别<br><br>建议去 <a href="recommend.html" style="color:#fff;">一键推荐</a> 页面输入预算，立即生成完整配置单！',
-        '看起来很不错！这种风格的装机预算大概在 <strong>¥5,000 - ¥10,000</strong> 之间。<br><br>如果你想要精确报价，可以把预算告诉我去 <a href="recommend.html" style="color:#fff;">一键推荐</a> 生成配置单哦~',
-        '收到！图中这种效果的装机，预算参考：<br>· 入门版 ≈ ¥4,000-¥5,000<br>· 主流版 ≈ ¥6,000-¥8,000<br>· 高配版 ≈ ¥10,000+<br><br>你也可以在 <a href="recommend.html" style="color:#fff;">一键推荐</a> 输入你的预算，我来帮你精准匹配！'
+        'Pelo estilo de montagem da imagem, estimo que uma configuração semelhante custe cerca de <strong>¥6.000 a ¥8.000</strong> (sem periféricos).<br><br>O valor depende de:<br>· Marca e material do gabinete<br>· Marca das ventoinhas RGB e do water cooler<br>· Categoria da placa de vídeo e do processador<br><br>Acesse a página <a href="recommend.html" style="color:#fff;">Recomendação rápida</a>, informe seu orçamento e gere uma configuração completa!',
+        'Parece ótimo! Uma montagem nesse estilo costuma ter um orçamento entre <strong>¥5.000 e ¥10.000</strong>.<br><br>Para obter uma estimativa mais precisa, informe seu orçamento na página <a href="recommend.html" style="color:#fff;">Recomendação rápida</a> e gere uma configuração.',
+        'Recebido! Para uma montagem como a da imagem, considere estas faixas de orçamento:<br>· Básica: ≈ ¥4.000–¥5.000<br>· Intermediária: ≈ ¥6.000–¥8.000<br>· Avançada: ≈ ¥10.000 ou mais<br><br>Você também pode informar seu orçamento na página <a href="recommend.html" style="color:#fff;">Recomendação rápida</a> para encontrar uma configuração adequada!'
       ];
       return prices[Math.floor(Math.random() * prices.length)];
     }
 
-    if (msg.includes('预算') || msg.includes('价格') || msg.includes('多少钱') || msg.includes('费用')) {
-      return '装机预算参考（2026年5月）：<br><br>· 📊 <strong>办公影音</strong>：¥3,000 - ¥5,000<br>· 🎮 <strong>轻度游戏</strong>：¥5,000 - ¥7,000<br>· 🎯 <strong>3A大作</strong>：¥8,000 - ¥12,000<br>· 🎬 <strong>视频剪辑</strong>：¥9,000 - ¥14,000<br>· 🤖 <strong>AI/3D创作</strong>：¥12,000 - ¥20,000+<br><br>告诉我去 <a href="recommend.html" style="color:#fff;">一键推荐</a> 页面，输入预算就能自动生成配置！';
+    if (msg.includes('orçamento') || msg.includes('preço') || msg.includes('quanto custa') || msg.includes('valor') || msg.includes('预算') || msg.includes('价格') || msg.includes('多少钱') || msg.includes('费用')) {
+      return 'Referências de orçamento para montagem de PCs (maio de 2026):<br><br>· 📊 <strong>Escritório e multimídia</strong>: ¥3.000–¥5.000<br>· 🎮 <strong>Jogos leves</strong>: ¥5.000–¥7.000<br>· 🎯 <strong>Jogos AAA</strong>: ¥8.000–¥12.000<br>· 🎬 <strong>Edição de vídeo</strong>: ¥9.000–¥14.000<br>· 🤖 <strong>Criação com IA/3D</strong>: ¥12.000–¥20.000+<br><br>Acesse <a href="recommend.html" style="color:#fff;">Recomendação rápida</a>, informe seu orçamento e gere uma configuração automaticamente!';
     }
-    if (msg.includes('显卡') || msg.includes('gpu') || msg.includes('rtx') || msg.includes('4060') || msg.includes('4070')) {
-      return '显卡选购要点：<br><br>· 🎮 <strong>1080P游戏</strong>：RTX 4060 / RX 7600（¥2,000-¥3,000）<br>· 🎯 <strong>2K游戏</strong>：RTX 4070 Super / RX 7700 XT（¥3,500-¥5,000）<br>· 🚀 <strong>4K游戏</strong>：RTX 4080 Super / RX 7900 XTX（¥6,000-¥10,000）<br><br>注意：三风扇显卡长度可能超过33cm，买之前一定查机箱显卡限长！';
+    if (msg.includes('placa de vídeo') || msg.includes('gpu') || msg.includes('显卡') || msg.includes('rtx') || msg.includes('4060') || msg.includes('4070')) {
+      return 'Dicas para escolher uma placa de vídeo:<br><br>· 🎮 <strong>Jogos em 1080p</strong>: RTX 4060 / RX 7600 (¥2.000–¥3.000)<br>· 🎯 <strong>Jogos em 1440p (2K)</strong>: RTX 4070 Super / RX 7700 XT (¥3.500–¥5.000)<br>· 🚀 <strong>Jogos em 4K</strong>: RTX 4080 Super / RX 7900 XTX (¥6.000–¥10.000)<br><br>Atenção: placas com três ventoinhas podem ultrapassar 33 cm. Confira o comprimento máximo suportado pelo gabinete antes da compra!';
     }
-    if (msg.includes('cpu') || msg.includes('处理器') || msg.includes('intel') || msg.includes('amd') || msg.includes('i5') || msg.includes('i7') || msg.includes('r5') || msg.includes('r7')) {
-      return 'CPU选购建议：<br><br>· <strong>Intel</strong>：i5-14600K（¥1,699）中端游戏首选，i7-14700K（¥2,599）生产力利器<br>· <strong>AMD</strong>：R5 7500F（¥999）入门性价比之王，R7 7800X3D（¥2,499）游戏最强U<br><br>游戏用户推荐 AMD X3D 系列，生产力用户推荐 Intel 多核U。需要我去 <a href="index.html" style="color:#fff;">互动装机</a> 帮你选配件吗？';
+    if (msg.includes('processador') || msg.includes('cpu') || msg.includes('处理器') || msg.includes('intel') || msg.includes('amd') || msg.includes('i5') || msg.includes('i7') || msg.includes('r5') || msg.includes('r7')) {
+      return 'Sugestões de processadores:<br><br>· <strong>Intel</strong>: i5-14600K (¥1.699), ótima opção intermediária para jogos; i7-14700K (¥2.599), indicado para produtividade<br>· <strong>AMD</strong>: R5 7500F (¥999), boa opção de entrada; R7 7800X3D (¥2.499), excelente para jogos<br><br>Para jogos, considere a linha AMD X3D; para produtividade, processadores Intel com mais núcleos. Quer escolher suas peças na página <a href="index.html" style="color:#fff;">Montagem interativa</a>?';
     }
-    if (msg.includes('主板') || msg.includes('b760') || msg.includes('b650') || msg.includes('z790')) {
-      return '主板选购要点：<br><br>· Intel U → B760（性价比）或 Z790（可超频）主板<br>· AMD U → B650（性价比）或 X670（扩展强）主板<br>· 选主板先看CPU接口，再确认机箱支持的主板尺寸（ATX/M-ATX/ITX）<br><br>注意：Intel和AMD的主板不通用，买错了插不进去！';
+    if (msg.includes('placa-mãe') || msg.includes('placa mae') || msg.includes('主板') || msg.includes('b760') || msg.includes('b650') || msg.includes('z790')) {
+      return 'Dicas para escolher uma placa-mãe:<br><br>· Intel → B760 (bom custo-benefício) ou Z790 (permite overclock)<br>· AMD → B650 (bom custo-benefício) ou X670 (mais opções de expansão)<br>· Primeiro confira o soquete do processador e depois verifique se o gabinete aceita o formato da placa-mãe (ATX/M-ATX/ITX).<br><br>Atenção: placas-mãe Intel e AMD não são intercambiáveis. Confira o soquete antes de comprar!';
     }
-    if (msg.includes('机箱') || msg.includes('外观') || msg.includes('好看') || msg.includes('海景房')) {
-      return '机箱推荐：<br><br>· 🖥️ <strong>海景房风格</strong>：追风者G360A（¥399）、联力LANCOOL 216（¥499）<br>· 🎨 <strong>简约风</strong>：恩杰H5 Flow（¥599）、分形工艺North（¥799）<br><br>选机箱注意三个参数：支持的主板尺寸、显卡限长、散热器限高！';
+    if (msg.includes('gabinete') || msg.includes('机箱') || msg.includes('外观') || msg.includes('好看') || msg.includes('海景房')) {
+      return 'Sugestões de gabinetes:<br><br>· 🖥️ <strong>Estilo panorâmico</strong>: Phanteks G360A (¥399), Lian Li LANCOOL 216 (¥499)<br>· 🎨 <strong>Estilo minimalista</strong>: NZXT H5 Flow (¥599), Fractal Design North (¥799)<br><br>Ao escolher um gabinete, confira três medidas: formato de placa-mãe compatível, comprimento máximo da GPU e altura máxima do cooler!';
     }
-    if (msg.includes('上门') || msg.includes('组装') || msg.includes('装机') || msg.includes('安装') || msg.includes('预约')) {
-      return '我们提供三种上门装机服务：<br><br>· 🔧 <strong>基础装机</strong> ¥199（1小时快速装机）<br>· ⚡ <strong>高级装机</strong> ¥349（含系统安装+走线整理）<br>· 👑 <strong>尊享装机</strong> ¥599（全套调试+超频+定制灯效）<br><br>可以去 <a href="booking.html" style="color:#fff;">同城预约</a> 选择时间和区域下单！';
+    if (msg.includes('montagem') || msg.includes('instalação') || msg.includes('agendamento') || msg.includes('组装') || msg.includes('装机') || msg.includes('安装') || msg.includes('预约')) {
+      return 'Oferecemos três modalidades de montagem de PCs em domicílio:<br><br>· 🔧 <strong>Montagem básica</strong>: ¥199 (montagem rápida em 1 hora)<br>· ⚡ <strong>Montagem avançada</strong>: ¥349 (inclui instalação do sistema e organização dos cabos)<br>· 👑 <strong>Montagem premium</strong>: ¥599 (testes completos, overclock e iluminação personalizada)<br><br>Acesse <a href="booking.html" style="color:#fff;">Agendamento local</a> para escolher o horário e a região!';
     }
-    if (msg.includes('售后') || msg.includes('维修') || msg.includes('故障') || msg.includes('坏了') || msg.includes('清灰')) {
-      return '如需售后维保：<br><br>· 🔧 硬件故障诊断维修<br>· 🧹 定期清灰保养<br>· ⬆️ 配置升级（加内存、换显卡等）<br><br>请去 <a href="support.html" style="color:#fff;">售后工单</a> 提交申请，我们会尽快安排师傅上门！';
+    if (msg.includes('suporte') || msg.includes('manutenção') || msg.includes('reparo') || msg.includes('售后') || msg.includes('故障') || msg.includes('坏了') || msg.includes('清灰')) {
+      return 'Para solicitar suporte técnico ou manutenção:<br><br>· 🔧 Diagnóstico e reparo de falhas de hardware<br>· 🧹 Limpeza e manutenção periódica<br>· ⬆️ Atualização de componentes (mais memória, troca da placa de vídeo etc.)<br><br>Acesse <a href="support.html" style="color:#fff;">Suporte técnico</a> e envie sua solicitação. Nossa equipe entrará em contato!';
     }
     if (msg.includes('Falar com atendente') || msg.includes('人工客服') || msg.includes('真人')) {
-      return '正在为您转接人工客服...\n\n👤 <strong>客服小林</strong> 已接入对话\n\n您好！我是装机大师的客服专员，请问有什么可以帮您的？\n\n· 如需预约上门装机，请提供您的城市和联系方式\n· 如需售后维修，请描述具体故障现象\n· 如需咨询配置，请告诉我预算和用途\n\n客服在线时间：9:00 - 21:00';
+      return 'Transferindo você para um atendente...\n\n👤 <strong>Atendente Lin</strong> entrou na conversa.\n\nOlá! Sou da equipe de atendimento do PC Builder. Como posso ajudar?\n\n· Para agendar uma montagem em domicílio, informe sua cidade e contato.\n· Para solicitar um reparo, descreva o problema encontrado.\n· Para receber orientações sobre uma configuração, informe seu orçamento e objetivo de uso.\n\nHorário de atendimento: 9h às 21h.';
     }
-    if (msg.includes('旧机') || msg.includes('回收') || msg.includes('折价') || msg.includes('以旧换新') || msg.includes('trade')) {
-      return '我们有Avaliar seu PC usado服务！<br><br>勾选你的旧机配件和成色，立即计算出回收价格。回收金可以直接抵扣新机费用。<br><br>去 <a href="trade-in.html" style="color:#fff;">旧机估价</a> 看看吧！';
+    if (msg.includes('usado') || msg.includes('troca') || msg.includes('reciclagem') || msg.includes('旧机') || msg.includes('折价') || msg.includes('以旧换新') || msg.includes('trade')) {
+      return 'Temos um serviço de <strong>avaliação de PCs usados</strong>!<br><br>Selecione os componentes do seu equipamento e o estado de conservação para calcular uma estimativa de valor. O crédito da troca pode ser usado na compra de um novo PC.<br><br>Acesse <a href="trade-in.html" style="color:#fff;">Avaliar PC usado</a> para saber mais!';
     }
-    return '感谢咨询！我是装机小助手，Posso ajudar você a:<br><br>· 💰 Estimar o orçamento para montar um PC<br>· 🎮 Recomendar configurações para jogos e escritório<br>· 🔧 Tirar dúvidas sobre componentes<br>· ♻️ Avaliar seu PC usado<br><br>Digite <strong>"Falar com atendente"</strong> para falar com uma pessoa da equipe<br>ou envie uma imagem da montagem para estimar o preço';
+    return 'Obrigado por entrar em contato! Sou o assistente do PC Builder e posso ajudar você a:<br><br>· 💰 Estimar o orçamento para montar um PC<br>· 🎮 Recomendar configurações para jogos e escritório<br>· 🔧 Tirar dúvidas sobre componentes<br>· ♻️ Avaliar seu PC usado<br><br>Digite <strong>"Falar com atendente"</strong> para falar com uma pessoa da equipe<br>ou envie uma imagem da montagem para estimar o preço';
   }
 
-  // ========== Enviar消息 ==========
+  // ========== Envio de mensagens ==========
   function sendMessage() {
     const text = inputEl.value.trim();
     if (!text && !pendingImage) return;
@@ -230,7 +230,7 @@
     inputEl.value = '';
     clearPreview();
 
-    // 模拟打字延迟
+    // Simula o tempo de digitação
     const delay = 600 + Math.random() * 1200;
     setTimeout(() => {
       const reply = simulateResponse(displayText, !!imgSrc);
@@ -240,7 +240,7 @@
     }, delay);
   }
 
-  // ========== 图片处理 ==========
+  // ========== Tratamento de imagens ==========
   function clearPreview() {
     pendingImage = null;
     previewEl.style.display = 'none';
@@ -263,7 +263,7 @@
     reader.readAsDataURL(file);
   });
 
-  // ========== 事件绑定 ==========
+  // ========== Vinculação de eventos ==========
   document.getElementById('chatBtnSend').addEventListener('click', sendMessage);
   inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
   document.getElementById('chatBtnUpload').addEventListener('click', () => fileInput.click());
@@ -284,7 +284,7 @@
     saveHistory();
   });
 
-  // 点击聊天面板中的链接，关闭聊天
+  // Fecha o chat ao clicar em um link dentro do painel
   messagesEl.addEventListener('click', (e) => {
     if (e.target.tagName === 'A') {
       open = false;
