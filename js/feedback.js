@@ -42,7 +42,7 @@ export function initFeedback() {
   const fab = document.createElement('button');
   fab.id = 'feedbackFab';
   fab.innerHTML = '<i data-lucide="bug" style="width:20px;height:20px;color:#d4af37;"></i>';
-  fab.title = '反馈问题';
+  fab.title = 'Enviar feedback';
   fab.style.cssText = `
     position:fixed;bottom:140px;right:24px;z-index:150;
     width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.08);
@@ -55,7 +55,7 @@ export function initFeedback() {
   fab.addEventListener('mouseleave', () => fab.style.transform = 'scale(1)');
   fab.addEventListener('click', function() { if (!fab._wasDragged) showForm(); fab._wasDragged = false; });
   document.body.appendChild(fab);
-  // 拖拽
+  // Arraste
   (function makeDraggable(el, storageKey) {
     var pos = {};
     if (localStorage.getItem(storageKey)) localStorage.removeItem(storageKey);
@@ -103,11 +103,11 @@ function showForm() {
   `;
 
   const title = document.createElement('h3');
-  title.textContent = '反馈问题';
+  title.textContent = 'Enviar feedback';
   title.style.cssText = 'margin:0 0 16px;font-size:18px;';
 
   const typeLabel = document.createElement('label');
-  typeLabel.textContent = '反馈类型';
+  typeLabel.textContent = 'Tipo de feedback';
   typeLabel.style.cssText = 'font-size:13px;color:#888;display:block;margin-bottom:4px;';
 
   const typeSelect = document.createElement('select');
@@ -116,31 +116,31 @@ function showForm() {
   ['bug', 'feature', 'data', 'other'].forEach(v => {
     const opt = document.createElement('option');
     opt.value = v;
-    opt.textContent = { bug: 'Bug', feature: '功能建议', data: '数据错误', other: '其他' }[v];
+    opt.textContent = { bug: 'Bug', feature: 'Sugestão de funcionalidade', data: 'Erro nos dados', other: 'Outro' }[v];
     typeSelect.appendChild(opt);
   });
 
   const descLabel = document.createElement('label');
-  descLabel.textContent = '描述（至少10字）';
+  descLabel.textContent = 'Descrição (mínimo de 10 caracteres)';
   descLabel.style.cssText = 'font-size:13px;color:#888;display:block;margin-bottom:4px;';
 
   const descTextarea = document.createElement('textarea');
   descTextarea.id = 'fbDesc';
   descTextarea.rows = 4;
   descTextarea.minLength = 10;
-  descTextarea.placeholder = '请描述您遇到的问题...';
+  descTextarea.placeholder = 'Descreva o problema encontrado...';
   descTextarea.style.cssText = 'width:100%;padding:8px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.08);color:#f0f0f0;border-radius:8px;resize:vertical;font-family:inherit;margin-bottom:16px;';
 
   const btnRow = document.createElement('div');
   btnRow.style.cssText = 'display:flex;gap:10px;justify-content:flex-end;';
 
   const cancelBtn = document.createElement('button');
-  cancelBtn.textContent = '取消';
+  cancelBtn.textContent = 'Cancelar';
   cancelBtn.style.cssText = 'padding:8px 20px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#f0f0f0;border-radius:8px;cursor:pointer;';
   cancelBtn.addEventListener('click', () => overlay.remove());
 
   const submitBtn = document.createElement('button');
-  submitBtn.textContent = '提交反馈';
+  submitBtn.textContent = 'Enviar feedback';
   submitBtn.style.cssText = 'padding:8px 20px;border:none;background:linear-gradient(135deg,#7c3aed,#38bdf8);color:#fff;border-radius:8px;cursor:pointer;font-weight:600;';
   submitBtn.addEventListener('click', () => submitFeedback(overlay, typeSelect, descTextarea, submitBtn));
 
@@ -162,21 +162,21 @@ async function submitFeedback(overlay, typeSelect, descTextarea, submitBtn) {
   const description = descTextarea.value.trim();
 
   if (description.length < 10) {
-    showToast('请至少输入10个字描述问题', 'warn');
+    showToast('Descreva o problema com pelo menos 10 caracteres', 'warn');
     return;
   }
 
   const context = autoCaptureContext();
   submitBtn.disabled = true;
-  submitBtn.textContent = '提交中...';
+  submitBtn.textContent = 'Enviando......';
 
   try {
     await api.post('/feedback', { type, description, context });
     overlay.remove();
-    showToast('感谢反馈！我们会尽快处理', 'success');
+    showToast('Agradecemos seu feedback! Vamos analisá-lo em breve', 'success');
   } catch (err) {
     submitBtn.disabled = false;
-    submitBtn.textContent = '提交反馈';
-    showToast('提交失败，请稍后重试', 'error');
+    submitBtn.textContent = 'Enviar feedback';
+    showToast('Não foi possível enviar. Tente novamente mais tarde', 'error');
   }
 }
