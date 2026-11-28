@@ -13,7 +13,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Memória RAM',name:'Kingston FURY Beast 16GB DDR5',price:449,icon:'memory-stick'},
       {cat:'Armazenamento',name:'Western Digital SN770 1TB',price:459,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Great Wall G7 650W Goldtotalmente modular',price:499,icon:'plug-zap'},
-      {cat:'Gabinete',name:'Segotep 无尽版 Pro Preto',price:199,icon:'monitor'},
+      {cat:'Gabinete',name:'Segotep Endless Pro Preto',price:199,icon:'monitor'},
       {cat:'Cooler',name:'Thermalright PA120 SE cooler a ar de torre dupla',price:149,icon:'fan'}
     ]
   },
@@ -42,7 +42,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Armazenamento',name:'ZhiTai TiPlus7100 2TB',price:899,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Seasonic FOCUS GX-750 Gold',price:749,icon:'plug-zap'},
       {cat:'Gabinete',name:'Lian Li LANCOOL 216 Preto',price:499,icon:'monitor'},
-      {cat:'Refrigeração',name:'DeepCool 冰堡垒 240 water cooler',price:469,icon:'fan'}
+      {cat:'Refrigeração',name:'DeepCool Fortaleza de Gelo 240 water cooler',price:469,icon:'fan'}
     ]
   },
   {id:'s4',name:'PC gamer 4K topo de linha',tag:'gaming',tagName:'Jogos',budget:'12k+',price:14999,score:240,level:'Topo de linha',
@@ -56,7 +56,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Armazenamento',name:'Samsung 990 PRO 2TB',price:1299,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Super Flower LEADEX III 850W Gold',price:899,icon:'plug-zap'},
       {cat:'Gabinete',name:'NZXT H5 Flow Preto',price:599,icon:'monitor'},
-      {cat:'Refrigeração',name:'DeepCool 冰堡垒 360 water cooler',price:649,icon:'fan'}
+      {cat:'Refrigeração',name:'DeepCool Fortaleza de Gelo 360 water cooler',price:649,icon:'fan'}
     ]
   },
   {id:'s5',name:'Estação de trabalho para IA',tag:'ai',tagName:'Criação com IA',budget:'12k+',price:16899,score:260,level:'Topo de linha',
@@ -70,7 +70,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Armazenamento',name:'Samsung 990 PRO 2TB',price:1299,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Seasonic VERTEX GX-1000 Gold',price:1399,icon:'plug-zap'},
       {cat:'Gabinete',name:'Lian Li LANCOOL 216 Preto',price:499,icon:'monitor'},
-      {cat:'Refrigeração',name:'DeepCool 冰堡垒 360 water cooler',price:649,icon:'fan'}
+      {cat:'Refrigeração',name:'DeepCool Fortaleza de Gelo 360 water cooler',price:649,icon:'fan'}
     ]
   },
   {id:'s6',name:'PC AMD custo-benefício',tag:'gaming',tagName:'Jogos',budget:'5-8k',price:5499,score:125,level:'Intermediário',
@@ -83,7 +83,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Memória RAM',name:'KingBank Silver Knight 32GB DDR5 6000',price:699,icon:'memory-stick'},
       {cat:'Armazenamento',name:'Western Digital SN770 1TB',price:459,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Seasonic FOCUS GX-750 Gold',price:749,icon:'plug-zap'},
-      {cat:'Gabinete',name:'Segotep 无尽版 Pro Preto',price:199,icon:'monitor'},
+      {cat:'Gabinete',name:'Segotep Endless Pro Preto',price:199,icon:'monitor'},
       {cat:'Refrigeração',name:'Thermalright PA120 SE cooler a ar de torre dupla',price:149,icon:'fan'}
     ]
   },
@@ -98,7 +98,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Armazenamento',name:'ZhiTai TiPlus7100 2TB',price:899,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Super Flower LEADEX III 850W Gold',price:899,icon:'plug-zap'},
       {cat:'Gabinete',name:'Lian Li LANCOOL 216 Preto',price:499,icon:'monitor'},
-      {cat:'Refrigeração',name:'DeepCool 冰堡垒 360 water cooler',price:649,icon:'fan'}
+      {cat:'Refrigeração',name:'DeepCool Fortaleza de Gelo 360 water cooler',price:649,icon:'fan'}
     ]
   },
   {id:'s8',name:'PC gamer de entrada',tag:'gaming',tagName:'Jogos',budget:'3-5k',price:4999,score:110,level:'Intermediário',
@@ -111,7 +111,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Memória RAM',name:'Kingston FURY Beast 16GB DDR5',price:449,icon:'memory-stick'},
       {cat:'Armazenamento',name:'Western Digital SN770 1TB',price:459,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Great Wall G7 650W Goldtotalmente modular',price:499,icon:'plug-zap'},
-      {cat:'Gabinete',name:'Segotep 无尽版 Pro Preto',price:199,icon:'monitor'},
+      {cat:'Gabinete',name:'Segotep Endless Pro Preto',price:199,icon:'monitor'},
       {cat:'Refrigeração',name:'Thermalright PA120 SE cooler a ar de torre dupla',price:149,icon:'fan'}
     ]
   },
@@ -126,7 +126,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Armazenamento',name:'Samsung 990 PRO 2TB',price:1299,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Seasonic VERTEX GX-1000 Gold',price:1399,icon:'plug-zap'},
       {cat:'Gabinete',name:'Lian Li LANCOOL 216 Preto',price:499,icon:'monitor'},
-      {cat:'Refrigeração',name:'DeepCool 冰堡垒 360 water cooler',price:649,icon:'fan'}
+      {cat:'Refrigeração',name:'DeepCool Fortaleza de Gelo 360 water cooler',price:649,icon:'fan'}
     ]
   },
   {id:'s10',name:'PC compacto para escritório e multimídia',tag:'office',tagName:'Escritório e criação',budget:'3-5k',price:3299,score:75,level:'Categoria de entrada',
@@ -139,7 +139,7 @@ const SHOWCASE_BUILDS = [
       {cat:'Memória RAM',name:'Kingston FURY Beast 16GB DDR5',price:449,icon:'memory-stick'},
       {cat:'Armazenamento',name:'Western Digital SN770 1TB',price:459,icon:'hard-drive'},
       {cat:'Fonte de alimentação',name:'Great Wall G7 650W Goldtotalmente modular',price:499,icon:'plug-zap'},
-      {cat:'Gabinete',name:'Segotep 无尽版 Pro Preto',price:199,icon:'monitor'},
+      {cat:'Gabinete',name:'Segotep Endless Pro Preto',price:199,icon:'monitor'},
       {cat:'Refrigeração',name:'Thermalright PA120 SE cooler a ar de torre dupla',price:149,icon:'fan'}
     ]
   }
