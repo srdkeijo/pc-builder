@@ -52,10 +52,10 @@ export const PriceCalc = {
 
     const scorePerYuan = benchmark.totalWan / (total / 10000);
     let grade;
-    if (scorePerYuan >= 1.2) grade = '优秀';
-    else if (scorePerYuan >= 0.9) grade = '良好';
-    else if (scorePerYuan >= 0.6) grade = '一般';
-    else grade = '偏低';
+    if (scorePerYuan >= 1.2) grade = 'Excelente';
+    else if (scorePerYuan >= 0.9) grade = 'Bom';
+    else if (scorePerYuan >= 0.6) grade = 'Regular';
+    else grade = 'Baixo';
 
     return {
       score: Math.min(Math.round(scorePerYuan * 100 / 1.5), 100),
@@ -69,13 +69,13 @@ export const PriceCalc = {
     const pct = this.getCategoryPercentages(breakdown, total);
 
     if (pct.gpu > 45) {
-      alerts.push({ type: 'gpu-heavy', severity: 'warn', message: `显卡占预算 ${pct.gpu}%，比例偏高` });
+      alerts.push({ type: 'gpu-heavy', severity: 'warn', message: `A placa de vídeo representa ${pct.gpu}% do orçamento, uma proporção elevada` });
     }
     if (pct.case < 2 && total > 5000) {
-      alerts.push({ type: 'case-cheap', severity: 'info', message: '机箱预算占比偏低，可能影响散热和扩展性' });
+      alerts.push({ type: 'case-cheap', severity: 'info', message: 'A parcela do orçamento destinada ao gabinete está baixa e pode comprometer a refrigeração e a possibilidade de expansão' });
     }
     if (pct.psu < 4) {
-      alerts.push({ type: 'psu-cheap', severity: 'warn', message: '电源预算占比偏低，劣质电源可能损坏硬件' });
+      alerts.push({ type: 'psu-cheap', severity: 'warn', message: 'A parcela do orçamento destinada à fonte está baixa. Uma fonte de baixa qualidade pode danificar os componentes' });
     }
 
     return alerts;
