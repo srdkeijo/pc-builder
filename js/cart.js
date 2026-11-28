@@ -1,5 +1,5 @@
 // ============================================================
-// 购物车系统
+// Carrinho系统
 // ============================================================
 (function(){
   var CART_KEY = 'pcBuilder_cart';
@@ -15,13 +15,13 @@
   cartBtn.id = 'cartBtn';
   cartBtn.className = 'cart-btn';
   cartBtn.innerHTML = '<i data-lucide="shopping-cart" style="width:20px;height:20px;"></i><span id="cartCount" class="cart-count">0</span>';
-  cartBtn.title = '购物车';
+  cartBtn.title = 'Carrinho';
   nav.appendChild(cartBtn);
 
   var panel = document.createElement('div');
   panel.id = 'cartPanel';
   panel.className = 'cart-panel';
-  panel.innerHTML = '<div class="cart-panel-header"><h3><i data-lucide="shopping-cart" class="icon-sm"></i> 购物车</h3><button class="cart-close" id="cartCloseBtn">&times;</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total">合计：<span id="cartTotal">¥0</span></div><div class="cart-actions"><button class="cart-btn-clear" id="cartClear">清空</button><button class="cart-btn-checkout" id="cartCheckout">一键购买</button></div></div>';
+  panel.innerHTML = '<div class="cart-panel-header"><h3><i data-lucide="shopping-cart" class="icon-sm"></i> Carrinho</h3><button class="cart-close" id="cartCloseBtn">&times;</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total">Total: <span id="cartTotal">¥0</span></div><div class="cart-actions"><button class="cart-btn-clear" id="cartClear">Esvaziar</button><button class="cart-btn-checkout" id="cartCheckout">Comprar tudo</button></div></div>';
   document.body.appendChild(panel);
 
   cartBtn.onclick = function(e) { e.stopPropagation(); panel.classList.toggle('open'); render(); };
@@ -60,7 +60,7 @@
     countEl.textContent = cart.length;
     countEl.style.display = cart.length > 0 ? 'flex' : 'none';
     if (cart.length === 0) {
-      itemsEl.innerHTML = '<div class="cart-empty">购物车是空的<br><span style="font-size:12px;color:#555;">在配件详情中点 + 加入购物车</span></div>';
+      itemsEl.innerHTML = '<div class="cart-empty">Carrinho是空的<br><span style="font-size:12px;color:#555;">在配件详情中点 + 加入Carrinho</span></div>';
       totalEl.textContent = '¥0'; return;
     }
     var total = 0, html = '';
