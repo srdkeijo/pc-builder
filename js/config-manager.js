@@ -15,7 +15,7 @@ const LS_KEY_ANON = 'pcBuilder_anonymous_configs';
 export async function saveConfig({ name, partsSnapshot, totalPrice, benchmark, platform, isPublic = false }) {
   const userId = await getUserId();
   const body = {
-    name: name || '我的配置 ' + new Date().toLocaleDateString('zh-CN'),
+    name: name || 'Minha configuração ' + new Date().toLocaleDateString('pt-BR'),
     parts_snapshot: partsSnapshot,
     total_price: totalPrice,
     benchmark_score: benchmark.totalWan,
@@ -27,12 +27,12 @@ export async function saveConfig({ name, partsSnapshot, totalPrice, benchmark, p
 
   try {
     const result = await api.post('/configs', body);
-    showToast('配置保存成功', 'success');
+    showToast('Configuração salva com sucesso', 'success');
     return result;
   } catch (err) {
     saveConfigLocal({ ...body, id: crypto.randomUUID(), status: 'draft' });
     savePendingSync({ ...body, id: crypto.randomUUID() });
-    showError(err, { action: { label: '稍后重试', onClick: () => syncPendingConfigs() } });
+    showError(err, { action: { label: 'Tentar novamente mais tarde', onClick: () => syncPendingConfigs() } });
     return { id: body.id, status: 'draft', _offline: true };
   }
 }
@@ -68,13 +68,13 @@ export async function updateConfig(id, { name, partsSnapshot, version }) {
       parts_snapshot: partsSnapshot,
       version,
     });
-    showToast('配置更新成功', 'success');
+    showToast('Configuração atualizada com sucesso', 'success');
     return result;
   } catch (err) {
     if (err.status === 409) {
-      showToast('配置已被其他设备修改，请刷新后重试', 'warn');
+      showToast('Esta configuração foi modificada em outro dispositivo. Atualize a página e tente novamente.', 'warn');
     } else {
-      showError(err, { action: { label: '重试', onClick: () => updateConfig(id, { name, partsSnapshot, version }) } });
+      showError(err, { action: { label: 'Tentar novamente', onClick: () => updateConfig(id, { name, partsSnapshot, version }) } });
     }
     throw err;
   }
@@ -83,7 +83,7 @@ export async function updateConfig(id, { name, partsSnapshot, version }) {
 export async function deleteConfig(id) {
   try {
     await api.delete(`/configs/${id}`);
-    showToast('配置已删除', 'success');
+    showToast('Configuração excluída', 'success');
   } catch (err) {
     showError(err);
   }
@@ -96,7 +96,7 @@ export async function loadSharedConfig(shareCode) {
 export async function publishConfig(id, version) {
   try {
     const result = await api.patch(`/configs/${id}`, { status: 'published', version });
-    showToast('配置已公开分享', 'success');
+    showToast('Configuração compartilhada publicamente', 'success');
     return result;
   } catch (err) {
     showError(err);
@@ -107,7 +107,7 @@ export async function publishConfig(id, version) {
 export async function makePrivate(id, version) {
   try {
     const result = await api.patch(`/configs/${id}`, { status: 'private', version });
-    showToast('已取消公开分享', 'success');
+    showToast('Compartilhamento público cancelado', 'success');
     return result;
   } catch (err) {
     showError(err);
@@ -157,7 +157,7 @@ export async function syncPendingConfigs() {
 
     if (synced > 0) {
       localStorage.removeItem(LS_KEY_PENDING);
-      showToast(`${synced} 条配置已同步到云端`, 'success');
+      showToast(`${synced}  configuração(ões) sincronizada(s) com a nuvem`, 'success');
     }
   } catch {}
 }
