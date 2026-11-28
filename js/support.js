@@ -4,12 +4,12 @@
 const STORAGE_KEY = 'pcBuilder_tickets';
 
 const TYPE_NAMES = {
-  repair: '硬件故障', clean: '清灰保养', upgrade: '配置升级', other: 'Outro问题'
+  repair: 'Falha de hardware', clean: 'Limpeza e manutenção', upgrade: 'Atualização de configuração', other: 'Outro problema'
 };
 const TYPE_ICONS = {
   repair: 'wrench', clean: 'spray-can', upgrade: 'arrow-up', other: 'layout-template'
 };
-const URGENCY_NAMES = { low: '低', mid: '中', high: '高' };
+const URGENCY_NAMES = { low: 'Baixa', mid: 'Média', high: 'Alta' };
 const URGENCY_COLORS = { low: '#66ff99', mid: '#ffcc66', high: '#ff6666' };
 
 function initSupportPage() {
@@ -25,7 +25,7 @@ function initSupportPage() {
     });
   });
 
-  // 紧急程度
+  // de urgência程度
   document.querySelectorAll('.urgency-opt input[type="radio"]').forEach(radio => {
     radio.addEventListener('change', () => {
       document.querySelectorAll('.urgency-opt').forEach(c => c.classList.remove('selected'));
@@ -49,11 +49,11 @@ function handleSubmit() {
   const name = document.getElementById('ticketName').value.trim();
   const phone = document.getElementById('ticketPhone').value.trim();
 
-  if (!type) { showTicketMsg('请选择问题类型', 'error'); return; }
-  if (!urgency) { showTicketMsg('请选择紧急程度', 'error'); return; }
-  if (!desc || desc.length < 6) { showTicketMsg('问题描述至少6个字', 'error'); return; }
-  if (!name) { showTicketMsg('请填写姓名', 'error'); return; }
-  if (!phone || !/^1\d{10}$/.test(phone)) { showTicketMsg('请填写正确的手机号码', 'error'); return; }
+  if (!type) { showTicketMsg('Selecione o tipo de problema', 'error'); return; }
+  if (!urgency) { showTicketMsg('Selecione o nível de urgência', 'error'); return; }
+  if (!desc || desc.length < 6) { showTicketMsg('A descrição deve ter pelo menos 6 caracteres', 'error'); return; }
+  if (!name) { showTicketMsg('Informe seu nome', 'error'); return; }
+  if (!phone || !/^1\d{10}$/.test(phone)) { showTicketMsg('Informe um número de celular válido', 'error'); return; }
 
   const ticket = {
     id: 'TK' + Date.now().toString(36).toUpperCase(),
@@ -63,10 +63,10 @@ function handleSubmit() {
     urgency: urgency.value,
     urgencyName: URGENCY_NAMES[urgency.value],
     description: desc,
-    preferredDate: date || '不限',
-    preferredTime: time || '不限',
+    preferredDate: date || 'Sem preferência',
+    preferredTime: time || 'Sem preferência',
     name, phone,
-    status: '已提交',
+    status: 'Enviado',
     createdAt: new Date().toISOString()
   };
 
@@ -74,10 +74,10 @@ function handleSubmit() {
   try { tickets = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) {}
   tickets.unshift(ticket);
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets)); } catch(e) {
-    showTicketMsg('存储空间不足', 'error'); return;
+    showTicketMsg('Espaço de armazenamento insuficiente', 'error'); return;
   }
 
-  showTicketMsg('工单提交成功！我们会尽快联系您', 'success');
+  showTicketMsg('Solicitação enviada com sucesso! Entraremos em contato em breve', 'success');
   resetTicketForm();
   renderTicketList();
 }
@@ -109,7 +109,7 @@ function renderTicketList() {
 
   countEl.textContent = tickets.length;
   if (tickets.length === 0) {
-    listEl.innerHTML = '<div class="booking-empty">暂无工单记录</div>';
+    listEl.innerHTML = '<div class="booking-empty">Nenhuma solicitação registrada</div>';
     return;
   }
 
@@ -117,27 +117,27 @@ function renderTicketList() {
     <div class="ticket-card">
       <div class="tc-header">
         <span class="tc-type">${t.typeIcon} ${t.typeName}</span>
-        <span class="tc-status status-${t.status === '已提交' ? 'submitted' : t.status === '处理中' ? 'processing' : t.status === '已解决' ? 'resolved' : 'cancelled'}">${t.status}</span>
+        <span class="tc-status status-${t.status === 'Enviado' ? 'submitted' : t.status === '处理中' ? 'processing' : t.status === '已解决' ? 'resolved' : 'cancelled'}">${t.status}</span>
       </div>
       <div class="tc-desc">${escapeHtml(t.description).substring(0, 80)}${t.description.length > 80 ? '...' : ''}</div>
       <div class="tc-meta">
         <span>🕐 ${t.preferredDate} ${t.preferredTime}</span>
-        <span style="color:${URGENCY_COLORS[t.urgency] || '#888'}">● ${t.urgencyName}紧急</span>
+        <span style="color:${URGENCY_COLORS[t.urgency] || '#888'}">● ${t.urgencyName}de urgência</span>
         <span>${new Date(t.createdAt).toLocaleDateString('zh-CN')}</span>
       </div>
       <div class="tc-actions">
-        ${t.status === '已提交' ? `<button class="tc-cancel" onclick="cancelTicket('${t.id}')">Cancelar工单</button>` : ''}
+        ${t.status === 'Enviado' ? `<button class="tc-cancel" onclick="cancelTicket('${t.id}')">Cancelar solicitação</button>` : ''}
       </div>
     </div>
   `).join('');
 }
 
 function cancelTicket(id) {
-  if (!confirm('确定要Cancelar这个工单吗？')) return;
+  if (!confirm('Tem certeza de que deseja cancelar esta solicitação?')) return;
   let tickets = [];
   try { tickets = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) {}
   const idx = tickets.findIndex(t => t.id === id);
-  if (idx !== -1) tickets[idx].status = '已Cancelar';
+  if (idx !== -1) tickets[idx].status = 'Cancelado';
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
   renderTicketList();
 }
