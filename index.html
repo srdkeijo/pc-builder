@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PC Builder - 你的第一台DIY电脑</title>
+<title>PC Builder - Monte seu primeiro PC</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,7 +40,7 @@
 <!-- Address Management Modal -->
 <div class="address-modal-overlay" id="addressModalOverlay" style="display:none;">
   <div class="address-modal">
-    <h3>收货Gerenciar endereços</h3>
+    <h3>Gerenciar endereços</h3>
     <div id="addressList"></div>
     <button class="addr-add-btn" id="addrAddBtn">+ Adicionar novo endereço</button>
     <div class="addr-new-form" id="addrForm" style="display:none; margin-top:16px;">
@@ -51,7 +51,7 @@
       </div>
       <div class="address-field">
         <label>Celular</label>
-        <input type="tel" id="addrPhone" placeholder="Celular码">
+        <input type="tel" id="addrPhone" placeholder="Número de celular">
       </div>
       <div class="address-field">
         <label>Endereço completo</label>
@@ -139,7 +139,7 @@
 
 <div id="mainContent" class="main-container">
 
-  <!-- 左侧：3D机箱 -->
+  <!-- Lado esquerdo: gabinete 3D -->
   <div class="pc-display">
     <div class="pc-title">Seu PC personalizado</div>
     <div class="pc-subtitle">Arraste com o botão esquerdo para girar · Use a roda para ampliar · Passe o cursor sobre um componente para ver detalhes</div>
@@ -150,7 +150,7 @@
     </div>
   </div>
 
-  <!-- 右侧：详情面板（全高度） -->
+  <!-- Lado direito: painel de detalhes -->
   <div class="right-panel right-panel-full">
     <div class="detail-panel" id="detailPanel">
     <div class="panel-placeholder" id="panelPlaceholder">
@@ -163,7 +163,7 @@
 
 </div>
 
-<!-- 底部总览栏 -->
+<!-- Barra de resumo inferior -->
 <div class="build-summary" id="buildSummary">
   <div class="summary-parts" id="summaryParts"></div>
   <button class="btn-score" id="btnScore" disabled><i data-lucide="bar-chart-3" class="icon-sm"></i> Pontuação estimada do Master Lu</button>
@@ -175,7 +175,7 @@
   </div>
 </div>
 
-<!-- 跑分弹窗 -->
+<!-- Janela de pontuação -->
 <div class="modal-overlay" id="scoreModal" style="display:none;">
   <div class="modal">
     <h2><i data-lucide="bar-chart-3" class="icon-lg"></i> Estimativa de desempenho do Master Lu</h2>
@@ -189,7 +189,7 @@
   </div>
 </div>
 
-<!-- 配置单分享弹窗 -->
+<!-- Janela de compartilhamento da configuração -->
 <div class="modal-overlay" id="shareModal" style="display:none;">
   <div class="modal" style="max-width:860px;">
     <h2><i data-lucide="layout-template" class="icon-lg"></i> Minha configuração de PC</h2>
@@ -200,7 +200,7 @@
       <button class="btn-share-dl" id="btnDownload"><i data-lucide="download" class="icon-sm"></i> Baixar imagem</button>
       <button class="btn-share-copy" id="btnCopyLink"><i data-lucide="link" class="icon-sm"></i> Copiar link</button>
     </div>
-    <div class="share-saved-title"><i data-lucide="folder" class="icon-sm"></i> 已Salvar的配置单</div>
+    <div class="share-saved-title"><i data-lucide="folder" class="icon-sm"></i> Configurações salvas</div>
     <div class="share-saved-list" id="savedConfigsList"></div>
     <button class="btn-close" onclick="document.getElementById('shareModal').style.display='none'">Fechar</button>
   </div>
@@ -248,7 +248,7 @@ let _editingAddrId = null;
 
 function requireLogin() {
   if (!getUser()) {
-    if (confirm('Gerenciar endereços需要Entrar，是否前往Entrar页面？')) {
+    if (confirm('Para gerenciar endereços, é necessário entrar. Deseja ir para a página de login?')) {
       location.href = 'login.html?redirect=index.html';
     }
     return false;
@@ -339,7 +339,7 @@ document.getElementById('addressModalOverlay')?.addEventListener('click', (e) =>
   }
 });
 </script>
-<!-- Configurações prontasBairro -->
+<!-- Configurações prontas -->
 <section class="showcase-section">
   <div class="showcase-header">
     <h2><i data-lucide="sparkles" class="icon-lg"></i> Configurações prontas</h2>
@@ -390,17 +390,17 @@ document.getElementById('addressModalOverlay')?.addEventListener('click', (e) =>
       </div>
       <div class="footer-col">
         <h4>Sobre</h4>
-        <a href="#">Sobre我们</a>
+        <a href="#">Sobre nós</a>
         <a href="#">Contato</a>
         <a href="#" onclick="document.getElementById('feedbackFab')?.click()">Feedback</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 PC Builder AI. All rights reserved.</span>
+    <span>&copy; 2026 PC Builder AI. Todos os direitos reservados.</span>
     <div class="footer-bottom-links">
       <a href="#">Política de privacidade</a>
-      <a href="#">Serviços条款</a>
+      <a href="#">Termos de serviço</a>
     </div>
   </div>
 </footer>
