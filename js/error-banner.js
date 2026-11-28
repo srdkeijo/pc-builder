@@ -3,16 +3,16 @@
 // ============================================================
 
 const ERROR_MESSAGES = {
-  NETWORK: '网络连接失败，请检查网络后重试',
-  TIMEOUT: '请求超时，请稍后重试',
-  SERVER: '服务器繁忙，请稍后重试',
-  AUTH: '登录已过期，请重新登录',
-  NOT_FOUND: '资源不存在或已删除',
-  UNKNOWN: '发生未知错误，请刷新页面重试',
+  NETWORK: 'Falha na conexão. Verifique sua internet e tente novamente',
+  TIMEOUT: 'A solicitação expirou. Tente novamente mais tarde',
+  SERVER: 'O servidor está ocupado. Tente novamente mais tarde',
+  AUTH: 'Sua sessão expirou. Entre novamente',
+  NOT_FOUND: 'Este conteúdo não existe ou foi removido',
+  UNKNOWN: 'Ocorreu um erro desconhecido. Atualize a página e tente novamente',
 };
 
 function classifyError(err) {
-  if (err.name === 'AbortError' || err.message?.includes('超时')) return 'TIMEOUT';
+  if (err.name === 'AbortError' || err.message?.includes('Tempo esgotado')) return 'TIMEOUT';
   if (err.message?.includes('Failed to fetch') || err.message?.includes('NetworkError')) return 'NETWORK';
   if (err.status === 401) return 'AUTH';
   if (err.status === 404) return 'NOT_FOUND';
@@ -67,7 +67,7 @@ export function showError(err, { action, duration = 5000 } = {}) {
       cursor: 'pointer',
       fontSize: '13px',
     });
-    actionBtn.textContent = action.label || '重试';
+    actionBtn.textContent = action.label || 'Tentar novamente';
     if (action.onClick) {
       actionBtn.addEventListener('click', () => {
         banner.remove();
