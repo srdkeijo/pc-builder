@@ -1,5 +1,5 @@
 // ============================================================
-// 装机大师 v4 — 自主选配 + 3D实时预览
+// PC Builder v4 — 自主选配 + 3D实时Pré-visualizar
 // ============================================================
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
@@ -250,7 +250,7 @@ function _partBrandStyle(cat,optName){
 
 let _sortOrder='asc';
 window._setSort=function(order){_sortOrder=order;_renderTabContent();if(typeof lucide!=='undefined')lucide.createIcons();};
-function _renderTabContent(){const comp=pcComponents[activeComponentKey],c=document.getElementById('tabContent');if(!c)return;const chosen=selectedBuild[activeComponentKey]||null;if(currentTab==='intro'){c.innerHTML=`<div class="detail-tab-content"><div class="detail-intro"><p>${comp.description}</p></div>${(comp.knowledge||[]).map(k=>`<div class="knowledge-card"><div class="kc-title">${k.title}</div><div class="kc-text">${k.text}</div>${k.example?`<div class="kc-example">${k.example}</div>`:''}</div>`).join('')}${comp.specs?`<div class="knowledge-card"><div class="kc-title"><i data-lucide="layout-template" class="icon-sm"></i> 关键参数</div><table class="spec-table">${comp.specs.map(s=>`<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join('')}</table></div>`:''}</div>`;}else{c.innerHTML=`<div class="detail-tab-content"><div class="options-title"><i data-lucide="store" class="icon-sm"></i> 在售型号 <span class="options-count">${comp.options.length} 款</span><span class="sort-btns"><button class="sort-btn${_sortOrder==='asc'?' active':''}" onclick="window._setSort('asc')">价格↑</button><button class="sort-btn${_sortOrder==='desc'?' active':''}" onclick="window._setSort('desc')">价格↓</button></span></div>${[...comp.options].sort((a,b)=>_sortOrder==='asc'?a.price-b.price:_sortOrder==='desc'?b.price-a.price:0).map(opt=>{const is=chosen===opt.name;var bs=_partBrandStyle(activeComponentKey,opt.name);return`<div class="option-card${is?' chosen':''}" onclick="window.pickOption('${activeComponentKey}','${_escape(opt.name)}')">${is?'<span class="choose-badge">✓ 已选</span>':''}<div class="opt-icon-placeholder" style="background:linear-gradient(135deg,${bs.bg},${bs.bg}dd);box-shadow:0 0 24px ${bs.fg}18;border:1px solid ${bs.fg}22;"><i data-lucide="${comp.icon}" style="width:32px;height:32px;color:${bs.fg};opacity:0.9;"></i><span class="opt-brand-tag" style="color:${bs.fg};opacity:0.7;">${bs.brand}</span></div><div class="option-info"><h4>${opt.name}</h4><div class="option-specs">${opt.specs}</div><span class="option-tier">${opt.tier}</span><button class="cart-add-btn" onclick="event.stopPropagation();cartAdd('${_escape(opt.name)}',${opt.price},'${comp.icon}','${comp.shortName||comp.name}')" title="加入购物车"><i data-lucide=\"plus-circle\" class=\"icon-sm\"></i> 购物车</button><div class="buy-links"><a href="https://search.jd.com/Search?keyword=${encodeURIComponent(opt.name)}&enc=utf-8" target="_blank" class="buy-link jd" onclick="event.stopPropagation()">京东</a><a href="https://s.taobao.com/search?q=${encodeURIComponent(opt.name)}" target="_blank" class="buy-link tb" onclick="event.stopPropagation()">淘宝</a><a href="https://mobile.yangkeduo.com/search_result.html?search_key=${encodeURIComponent(opt.name)}" target="_blank" class="buy-link pdd" onclick="event.stopPropagation()">拼多多</a></div></div><div class="option-price">¥${opt.price.toLocaleString()}</div></div>`}).join('')}</div>`;}}
+function _renderTabContent(){const comp=pcComponents[activeComponentKey],c=document.getElementById('tabContent');if(!c)return;const chosen=selectedBuild[activeComponentKey]||null;if(currentTab==='intro'){c.innerHTML=`<div class="detail-tab-content"><div class="detail-intro"><p>${comp.description}</p></div>${(comp.knowledge||[]).map(k=>`<div class="knowledge-card"><div class="kc-title">${k.title}</div><div class="kc-text">${k.text}</div>${k.example?`<div class="kc-example">${k.example}</div>`:''}</div>`).join('')}${comp.specs?`<div class="knowledge-card"><div class="kc-title"><i data-lucide="layout-template" class="icon-sm"></i> 关键参数</div><table class="spec-table">${comp.specs.map(s=>`<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join('')}</table></div>`:''}</div>`;}else{c.innerHTML=`<div class="detail-tab-content"><div class="options-title"><i data-lucide="store" class="icon-sm"></i> 在售Modelo <span class="options-count">${comp.options.length} 款</span><span class="sort-btns"><button class="sort-btn${_sortOrder==='asc'?' active':''}" onclick="window._setSort('asc')">价格↑</button><button class="sort-btn${_sortOrder==='desc'?' active':''}" onclick="window._setSort('desc')">价格↓</button></span></div>${[...comp.options].sort((a,b)=>_sortOrder==='asc'?a.price-b.price:_sortOrder==='desc'?b.price-a.price:0).map(opt=>{const is=chosen===opt.name;var bs=_partBrandStyle(activeComponentKey,opt.name);return`<div class="option-card${is?' chosen':''}" onclick="window.pickOption('${activeComponentKey}','${_escape(opt.name)}')">${is?'<span class="choose-badge">✓ 已选</span>':''}<div class="opt-icon-placeholder" style="background:linear-gradient(135deg,${bs.bg},${bs.bg}dd);box-shadow:0 0 24px ${bs.fg}18;border:1px solid ${bs.fg}22;"><i data-lucide="${comp.icon}" style="width:32px;height:32px;color:${bs.fg};opacity:0.9;"></i><span class="opt-brand-tag" style="color:${bs.fg};opacity:0.7;">${bs.brand}</span></div><div class="option-info"><h4>${opt.name}</h4><div class="option-specs">${opt.specs}</div><span class="option-tier">${opt.tier}</span><button class="cart-add-btn" onclick="event.stopPropagation();cartAdd('${_escape(opt.name)}',${opt.price},'${comp.icon}','${comp.shortName||comp.name}')" title="加入Carrinho"><i data-lucide=\"plus-circle\" class=\"icon-sm\"></i> Carrinho</button><div class="buy-links"><a href="https://search.jd.com/Search?keyword=${encodeURIComponent(opt.name)}&enc=utf-8" target="_blank" class="buy-link jd" onclick="event.stopPropagation()">京东</a><a href="https://s.taobao.com/search?q=${encodeURIComponent(opt.name)}" target="_blank" class="buy-link tb" onclick="event.stopPropagation()">淘宝</a><a href="https://mobile.yangkeduo.com/search_result.html?search_key=${encodeURIComponent(opt.name)}" target="_blank" class="buy-link pdd" onclick="event.stopPropagation()">拼多多</a></div></div><div class="option-price">¥${opt.price.toLocaleString()}</div></div>`}).join('')}</div>`;}}
 function pickOption(key,name){if(selectedBuild[key]===name)delete selectedBuild[key];else selectedBuild[key]=name;if(key==='fan'){const fanOpt=PART_OPTIONS['fan']?.find(o=>o.name===name);if(fanOpt)_updateFanColors(fanOpt);}if(selectedBuild[key])_focusOnObject(key);_saveBuildToLS();_renderSummary();_renderTabContent();_updateLabels();}window.pickOption=pickOption;
 function _escape(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 
@@ -270,7 +270,7 @@ function _focusOnComponent(key){
 }
 window._focusOnComponent=_focusOnComponent;
 
-function _renderSummary(){const sp=document.getElementById('summaryParts'),st=document.getElementById('summaryTotal'),nt=document.getElementById('navTotal'),bs=document.getElementById('btnScore');let total=0,cnt=0;sp.innerHTML=componentOrder.map(key=>{const comp=pcComponents[key];if(selectedBuild[key]){const opt=comp.options.find(o=>o.name===selectedBuild[key]);total+=opt?opt.price:0;cnt++;return`<button class="summary-part filled" onclick="_focusOnComponent('${key}')"><i data-lucide="${comp.icon}" class="icon-sm"></i> ${_short(key,selectedBuild[key])}</button>`;}return`<button class="summary-part empty" onclick="_focusOnComponent('${key}')"><i data-lucide="${comp.icon}" class="icon-sm"></i> 未选</button>`;}).join('');_animPrice(st,prevTotalPrice,total);_animPrice(nt,prevTotalPrice,total);prevTotalPrice=total;const shareBtn=document.getElementById('btnShare');bs.disabled=cnt<8;bs.textContent=cnt===8?'查看鲁大师跑分！':`鲁大师预估跑分（已选${cnt}/8）`;bs.classList.toggle('ready',cnt===8);bs.onclick=_showScore;if(shareBtn){shareBtn.style.display=cnt>=9?'inline-flex':'none';shareBtn.onclick=_openShareModal;}_runCompatCheck();if(typeof lucide!=='undefined')lucide.createIcons();}
+function _renderSummary(){const sp=document.getElementById('summaryParts'),st=document.getElementById('summaryTotal'),nt=document.getElementById('navTotal'),bs=document.getElementById('btnScore');let total=0,cnt=0;sp.innerHTML=componentOrder.map(key=>{const comp=pcComponents[key];if(selectedBuild[key]){const opt=comp.options.find(o=>o.name===selectedBuild[key]);total+=opt?opt.price:0;cnt++;return`<button class="summary-part filled" onclick="_focusOnComponent('${key}')"><i data-lucide="${comp.icon}" class="icon-sm"></i> ${_short(key,selectedBuild[key])}</button>`;}return`<button class="summary-part empty" onclick="_focusOnComponent('${key}')"><i data-lucide="${comp.icon}" class="icon-sm"></i> 未选</button>`;}).join('');_animPrice(st,prevTotalPrice,total);_animPrice(nt,prevTotalPrice,total);prevTotalPrice=total;const shareBtn=document.getElementById('btnShare');bs.disabled=cnt<8;bs.textContent=cnt===8?'查看鲁大师跑分！':`Pontuação estimada do Master Lu（已选${cnt}/8）`;bs.classList.toggle('ready',cnt===8);bs.onclick=_showScore;if(shareBtn){shareBtn.style.display=cnt>=9?'inline-flex':'none';shareBtn.onclick=_openShareModal;}_runCompatCheck();if(typeof lucide!=='undefined')lucide.createIcons();}
 
 function _runCompatCheck() {
   const parts = {};
@@ -305,7 +305,7 @@ function _updateCompatIndicator(report) {
   indicator.style.display = 'flex';
   if (summary.status === 'compatible') {
     dot.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#66ff99;box-shadow:0 0 8px rgba(102,255,153,0.4);';
-    text.textContent = '全部兼容';
+    text.textContent = 'Todos兼容';
     text.style.color = '#66ff99';
   } else if (summary.status === 'warning') {
     dot.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ffcc66;box-shadow:0 0 8px rgba(255,204,102,0.4);';
@@ -356,13 +356,13 @@ function _generateShareCard(id){
 
   // 标题
   ctx.fillStyle='#f0f0f0';ctx.font='bold 28px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.textAlign='center';ctx.fillText('装机大师 · 配置单',W/2,56);
+  ctx.textAlign='center';ctx.fillText('PC Builder · 配置单',W/2,56);
 
   // 分割线
   ctx.strokeStyle='#2a2a2a';ctx.lineWidth=1;
   ctx.beginPath();ctx.moveTo(60,72);ctx.lineTo(W-60,72);ctx.stroke();
 
-  // 计算总价和跑分
+  // 计算总价e跑分
   let total=0;
   for(const key of componentOrder){
     if(selectedBuild[key]){
@@ -389,7 +389,7 @@ function _generateShareCard(id){
     ctx.fillStyle='#888888';ctx.font='12px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText(comp?.shortName||key,x+12,y+26);
 
-    // 型号（截断）
+    // Modelo（截断）
     ctx.fillStyle='#f0f0f0';ctx.font='bold 13px "PingFang SC","Microsoft YaHei",sans-serif';
     const shortName=name?name.replace(/NVIDIA |AMD |Intel |利民 |九州风神 |酷冷至尊 |追风者 |联力 |恩杰 |猫头鹰 |ARCTIC /g,'').substring(0,16)+(name.length>16?'…':''):'未选';
     ctx.fillText(shortName,x+12,y+56);
@@ -408,7 +408,7 @@ function _generateShareCard(id){
   const bottomY=startY+3*(cellH+gapY)+30;
   ctx.fillStyle='#f0f0f0';ctx.font='bold 18px "PingFang SC","Microsoft YaHei",sans-serif';
   ctx.textAlign='center';
-  ctx.fillText(`总计：¥${total.toLocaleString()}  |  鲁大师 ${score.totalWan}万分  |  ${score.level}`,W/2,bottomY);
+  ctx.fillText(`Total: ¥${total.toLocaleString()}  |  鲁大师 ${score.totalWan}10 mil pontos  |  ${score.level}`,W/2,bottomY);
 
   ctx.fillStyle='#888888';ctx.font='12px "PingFang SC","Microsoft YaHei",sans-serif';
   const today=new Date().toLocaleDateString('zh-CN');
@@ -450,7 +450,7 @@ async function _saveConfigV2(id) {
       platform,
       isPublic: false,
     });
-    showToast('配置已保存' + (result.share_code ? '，分享码: ' + result.share_code : ''), 'success');
+    showToast('配置已Salvar' + (result.share_code ? '，分享码: ' + result.share_code : ''), 'success');
   } catch (err) {
     showError(err);
   }
@@ -461,11 +461,11 @@ function _renderSavedConfigs(){
   if(!el)return;
   let saved=[];
   try{saved=JSON.parse(localStorage.getItem('pcBuilder_savedConfigs')||'[]');}catch(e){}
-  if(saved.length===0){el.innerHTML='<div style="color:var(--text-muted);text-align:center;padding:16px;">暂无保存的配置</div>';return;}
+  if(saved.length===0){el.innerHTML='<div style="color:var(--text-muted);text-align:center;padding:16px;">暂无Salvar的配置</div>';return;}
   el.innerHTML=saved.map(s=>`<div class="saved-config-mini">
     <span class="scm-date">${new Date(s.createdAt).toLocaleDateString('zh-CN')}</span>
     <span class="scm-total">¥${s.totalPrice.toLocaleString()}</span>
-    <span class="scm-score">${s.score.totalWan}万分 ${s.score.level}</span>
+    <span class="scm-score">${s.score.totalWan}10 mil pontos ${s.score.level}</span>
     <span class="scm-id">#${s.id}</span>
   </div>`).join('');
 }
