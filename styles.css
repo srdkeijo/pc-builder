@@ -772,7 +772,7 @@ body::after {
 }
 
 .knowledge-card .kc-example::before {
-  content: '举个栗子：';
+  content: 'Exemplo:';
   display: block;
   font-weight: 600;
   font-family: var(--font-heading);
