@@ -22,125 +22,125 @@ const SHOWCASE_BUILDS = [
     ram:'芝奇 32GB DDR5',storage:'西部数据 SN770 1TB',
     parts:[
       {cat:'CPU',name:'Intel 酷睿 i5-14600KF',price:1699,icon:'cpu'},
-      {cat:'显卡',name:'NVIDIA RTX 4060 Ti 8G',price:3299,icon:'gamepad-2'},
-      {cat:'主板',name:'微星 MAG B760M MORTAR WIFI',price:1099,icon:'layout-template'},
-      {cat:'内存',name:'芝奇 幻锋戟 32GB DDR5 6000',price:849,icon:'memory-stick'},
-      {cat:'硬盘',name:'西部数据 SN770 1TB',price:459,icon:'hard-drive'},
-      {cat:'电源',name:'海韵 FOCUS GX-750 金牌',price:749,icon:'plug-zap'},
-      {cat:'机箱',name:'追风者 G360A 白色',price:399,icon:'monitor'},
-      {cat:'散热器',name:'利民 PA120 SE 双塔风冷',price:149,icon:'fan'}
+      {cat:'Placa de vídeo',name:'NVIDIA RTX 4060 Ti 8G',price:3299,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'微星 MAG B760M MORTAR WIFI',price:1099,icon:'layout-template'},
+      {cat:'Memória RAM',name:'芝奇 幻锋戟 32GB DDR5 6000',price:849,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'西部数据 SN770 1TB',price:459,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'海韵 FOCUS GX-750 金牌',price:749,icon:'plug-zap'},
+      {cat:'Gabinete',name:'追风者 G360A 白色',price:399,icon:'monitor'},
+      {cat:'Refrigeração',name:'利民 PA120 SE 双塔风冷',price:149,icon:'fan'}
     ]
   },
-  {id:'s3',name:'PC gamer para 1440p',tag:'gaming',tagName:'游戏电竞',budget:'8-12k',price:9499,score:180,level:'Avançado',
+  {id:'s3',name:'PC gamer para 1440p',tag:'gaming',tagName:'Jogos',budget:'8-12k',price:9499,score:180,level:'Avançado',
     cpu:'Intel i5-14600KF',gpu:'NVIDIA RTX 4070 Super',
     ram:'芝奇 32GB DDR5',storage:'致态 TiPlus7100 2TB',
     parts:[
       {cat:'CPU',name:'Intel 酷睿 i5-14600KF',price:1699,icon:'cpu'},
-      {cat:'显卡',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
-      {cat:'主板',name:'华硕 TUF GAMING B760M-PLUS WIFI',price:1299,icon:'layout-template'},
-      {cat:'内存',name:'芝奇 幻锋戟 32GB DDR5 6000',price:849,icon:'memory-stick'},
-      {cat:'硬盘',name:'致态 TiPlus7100 2TB',price:899,icon:'hard-drive'},
-      {cat:'电源',name:'海韵 FOCUS GX-750 金牌',price:749,icon:'plug-zap'},
-      {cat:'机箱',name:'联力 LANCOOL 216 黑色',price:499,icon:'monitor'},
-      {cat:'散热器',name:'九州风神 冰堡垒 240 水冷',price:469,icon:'fan'}
+      {cat:'Placa de vídeo',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'华硕 TUF GAMING B760M-PLUS WIFI',price:1299,icon:'layout-template'},
+      {cat:'Memória RAM',name:'芝奇 幻锋戟 32GB DDR5 6000',price:849,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'致态 TiPlus7100 2TB',price:899,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'海韵 FOCUS GX-750 金牌',price:749,icon:'plug-zap'},
+      {cat:'Gabinete',name:'联力 LANCOOL 216 黑色',price:499,icon:'monitor'},
+      {cat:'Refrigeração',name:'九州风神 冰堡垒 240 水冷',price:469,icon:'fan'}
     ]
   },
-  {id:'s4',name:'PC gamer 4K topo de linha',tag:'gaming',tagName:'游戏电竞',budget:'12k+',price:14999,score:240,level:'Topo de linha',
+  {id:'s4',name:'PC gamer 4K topo de linha',tag:'gaming',tagName:'Jogos',budget:'12k+',price:14999,score:240,level:'Topo de linha',
     cpu:'Intel i7-14700KF',gpu:'NVIDIA RTX 4080 Super',
     ram:'海盗船 32GB DDR5',storage:'三星 990 PRO 2TB',
     parts:[
       {cat:'CPU',name:'Intel 酷睿 i7-14700KF',price:2599,icon:'cpu'},
-      {cat:'显卡',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
-      {cat:'主板',name:'微星 PRO Z790-P WIFI',price:1699,icon:'layout-template'},
-      {cat:'内存',name:'海盗船 复仇者 32GB DDR5 6400',price:999,icon:'memory-stick'},
-      {cat:'硬盘',name:'三星 990 PRO 2TB',price:1299,icon:'hard-drive'},
-      {cat:'电源',name:'振华 LEADEX III 850W 金牌',price:899,icon:'plug-zap'},
-      {cat:'机箱',name:'恩杰 H5 Flow 黑色',price:599,icon:'monitor'},
-      {cat:'散热器',name:'九州风神 冰堡垒 360 水冷',price:649,icon:'fan'}
+      {cat:'Placa de vídeo',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'微星 PRO Z790-P WIFI',price:1699,icon:'layout-template'},
+      {cat:'Memória RAM',name:'海盗船 复仇者 32GB DDR5 6400',price:999,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'三星 990 PRO 2TB',price:1299,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'振华 LEADEX III 850W 金牌',price:899,icon:'plug-zap'},
+      {cat:'Gabinete',name:'恩杰 H5 Flow 黑色',price:599,icon:'monitor'},
+      {cat:'Refrigeração',name:'九州风神 冰堡垒 360 水冷',price:649,icon:'fan'}
     ]
   },
-  {id:'s5',name:'Estação de trabalho para IA',tag:'ai',tagName:'Criação com IA',budget:'12k+',price:16899,score:260,level:'旗舰级',
+  {id:'s5',name:'Estação de trabalho para IA',tag:'ai',tagName:'Criação com IA',budget:'12k+',price:16899,score:260,level:'Topo de linha',
     cpu:'Intel i7-14700KF',gpu:'NVIDIA RTX 4080',
     ram:'64GB DDR5',storage:'三星 990 PRO 2TB',
     parts:[
       {cat:'CPU',name:'Intel 酷睿 i7-14700KF',price:2599,icon:'cpu'},
-      {cat:'显卡',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
-      {cat:'主板',name:'微星 PRO Z790-P WIFI',price:1699,icon:'layout-template'},
-      {cat:'内存',name:'芝奇 幻锋戟 32GB DDR5 6000',price:849,icon:'memory-stick'},
-      {cat:'硬盘',name:'三星 990 PRO 2TB',price:1299,icon:'hard-drive'},
-      {cat:'电源',name:'海韵 VERTEX GX-1000 金牌',price:1399,icon:'plug-zap'},
-      {cat:'机箱',name:'联力 LANCOOL 216 黑色',price:499,icon:'monitor'},
-      {cat:'散热器',name:'九州风神 冰堡垒 360 水冷',price:649,icon:'fan'}
+      {cat:'Placa de vídeo',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'微星 PRO Z790-P WIFI',price:1699,icon:'layout-template'},
+      {cat:'Memória RAM',name:'芝奇 幻锋戟 32GB DDR5 6000',price:849,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'三星 990 PRO 2TB',price:1299,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'海韵 VERTEX GX-1000 金牌',price:1399,icon:'plug-zap'},
+      {cat:'Gabinete',name:'联力 LANCOOL 216 黑色',price:499,icon:'monitor'},
+      {cat:'Refrigeração',name:'九州风神 冰堡垒 360 水冷',price:649,icon:'fan'}
     ]
   },
-  {id:'s6',name:'PC AMD custo-benefício',tag:'gaming',tagName:'游戏电竞',budget:'5-8k',price:5499,score:125,level:'主流级',
+  {id:'s6',name:'PC AMD custo-benefício',tag:'gaming',tagName:'Jogos',budget:'5-8k',price:5499,score:125,level:'Intermediário',
     cpu:'AMD R5 7600X',gpu:'AMD RX 7700 XT',
     ram:'金百达 32GB DDR5',storage:'西部数据 SN770 1TB',
     parts:[
       {cat:'CPU',name:'AMD 锐龙 R5 7600X',price:1399,icon:'cpu'},
-      {cat:'显卡',name:'AMD RX 7700 XT 12G',price:2999,icon:'gamepad-2'},
-      {cat:'主板',name:'技嘉 B650M AORUS ELITE AX',price:1199,icon:'layout-template'},
-      {cat:'内存',name:'金百达 银爵 32GB DDR5 6000',price:699,icon:'memory-stick'},
-      {cat:'硬盘',name:'西部数据 SN770 1TB',price:459,icon:'hard-drive'},
-      {cat:'电源',name:'海韵 FOCUS GX-750 金牌',price:749,icon:'plug-zap'},
-      {cat:'机箱',name:'鑫谷 无尽版 Pro 黑色',price:199,icon:'monitor'},
-      {cat:'散热器',name:'利民 PA120 SE 双塔风冷',price:149,icon:'fan'}
+      {cat:'Placa de vídeo',name:'AMD RX 7700 XT 12G',price:2999,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'技嘉 B650M AORUS ELITE AX',price:1199,icon:'layout-template'},
+      {cat:'Memória RAM',name:'金百达 银爵 32GB DDR5 6000',price:699,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'西部数据 SN770 1TB',price:459,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'海韵 FOCUS GX-750 金牌',price:749,icon:'plug-zap'},
+      {cat:'Gabinete',name:'鑫谷 无尽版 Pro 黑色',price:199,icon:'monitor'},
+      {cat:'Refrigeração',name:'利民 PA120 SE 双塔风冷',price:149,icon:'fan'}
     ]
   },
-  {id:'s7',name:'PC para edição de vídeo',tag:'office',tagName:'办公设计',budget:'12k+',price:12899,score:210,level:'旗舰级',
+  {id:'s7',name:'PC para edição de vídeo',tag:'office',tagName:'Escritório e criação',budget:'12k+',price:12899,score:210,level:'Topo de linha',
     cpu:'Intel i7-14700KF',gpu:'NVIDIA RTX 4070 Ti Super',
     ram:'64GB DDR5',storage:'致态 TiPlus7100 2TB',
     parts:[
       {cat:'CPU',name:'Intel 酷睿 i7-14700KF',price:2599,icon:'cpu'},
-      {cat:'显卡',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
-      {cat:'主板',name:'微星 PRO Z790-P WIFI',price:1699,icon:'layout-template'},
-      {cat:'内存',name:'海盗船 复仇者 32GB DDR5 6400',price:999,icon:'memory-stick'},
-      {cat:'硬盘',name:'致态 TiPlus7100 2TB',price:899,icon:'hard-drive'},
-      {cat:'电源',name:'振华 LEADEX III 850W 金牌',price:899,icon:'plug-zap'},
-      {cat:'机箱',name:'联力 LANCOOL 216 黑色',price:499,icon:'monitor'},
-      {cat:'散热器',name:'九州风神 冰堡垒 360 水冷',price:649,icon:'fan'}
+      {cat:'Placa de vídeo',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'微星 PRO Z790-P WIFI',price:1699,icon:'layout-template'},
+      {cat:'Memória RAM',name:'海盗船 复仇者 32GB DDR5 6400',price:999,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'致态 TiPlus7100 2TB',price:899,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'振华 LEADEX III 850W 金牌',price:899,icon:'plug-zap'},
+      {cat:'Gabinete',name:'联力 LANCOOL 216 黑色',price:499,icon:'monitor'},
+      {cat:'Refrigeração',name:'九州风神 冰堡垒 360 水冷',price:649,icon:'fan'}
     ]
   },
-  {id:'s8',name:'PC gamer de entrada',tag:'gaming',tagName:'游戏电竞',budget:'3-5k',price:4999,score:110,level:'主流级',
+  {id:'s8',name:'PC gamer de entrada',tag:'gaming',tagName:'Jogos',budget:'3-5k',price:4999,score:110,level:'Intermediário',
     cpu:'AMD R5 7600X',gpu:'NVIDIA RTX 4060',
     ram:'金士顿 32GB DDR5',storage:'西部数据 SN770 1TB',
     parts:[
       {cat:'CPU',name:'AMD 锐龙 R5 7600X',price:1399,icon:'cpu'},
-      {cat:'显卡',name:'NVIDIA RTX 4060 8G',price:2399,icon:'gamepad-2'},
-      {cat:'主板',name:'技嘉 B650M AORUS ELITE AX',price:1199,icon:'layout-template'},
-      {cat:'内存',name:'金士顿 FURY Beast 16GB DDR5',price:449,icon:'memory-stick'},
-      {cat:'硬盘',name:'西部数据 SN770 1TB',price:459,icon:'hard-drive'},
-      {cat:'电源',name:'长城 G7 650W 金牌全模组',price:499,icon:'plug-zap'},
-      {cat:'机箱',name:'鑫谷 无尽版 Pro 黑色',price:199,icon:'monitor'},
-      {cat:'散热器',name:'利民 PA120 SE 双塔风冷',price:149,icon:'fan'}
+      {cat:'Placa de vídeo',name:'NVIDIA RTX 4060 8G',price:2399,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'技嘉 B650M AORUS ELITE AX',price:1199,icon:'layout-template'},
+      {cat:'Memória RAM',name:'金士顿 FURY Beast 16GB DDR5',price:449,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'西部数据 SN770 1TB',price:459,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'长城 G7 650W 金牌全模组',price:499,icon:'plug-zap'},
+      {cat:'Gabinete',name:'鑫谷 无尽版 Pro 黑色',price:199,icon:'monitor'},
+      {cat:'Refrigeração',name:'利民 PA120 SE 双塔风冷',price:149,icon:'fan'}
     ]
   },
-  {id:'s9',name:'Estação profissional de renderização',tag:'ai',tagName:'AI创作',budget:'12k+',price:22999,score:300,level:'旗舰级',
+  {id:'s9',name:'Estação profissional de renderização',tag:'ai',tagName:'Criação com IA',budget:'12k+',price:22999,score:300,level:'Topo de linha',
     cpu:'Intel i9-14900K',gpu:'NVIDIA RTX 4090',
     ram:'64GB DDR5',storage:'三星 990 PRO 2TB',
     parts:[
       {cat:'CPU',name:'Intel 酷睿 i7-14700KF',price:2599,icon:'cpu'},
-      {cat:'显卡',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
-      {cat:'主板',name:'微星 PRO Z790-P WIFI',price:1699,icon:'layout-template'},
-      {cat:'内存',name:'海盗船 复仇者 32GB DDR5 6400',price:999,icon:'memory-stick'},
-      {cat:'硬盘',name:'三星 990 PRO 2TB',price:1299,icon:'hard-drive'},
-      {cat:'电源',name:'海韵 VERTEX GX-1000 金牌',price:1399,icon:'plug-zap'},
-      {cat:'机箱',name:'联力 LANCOOL 216 黑色',price:499,icon:'monitor'},
-      {cat:'散热器',name:'九州风神 冰堡垒 360 水冷',price:649,icon:'fan'}
+      {cat:'Placa de vídeo',name:'NVIDIA RTX 4070 Super 12G',price:4799,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'微星 PRO Z790-P WIFI',price:1699,icon:'layout-template'},
+      {cat:'Memória RAM',name:'海盗船 复仇者 32GB DDR5 6400',price:999,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'三星 990 PRO 2TB',price:1299,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'海韵 VERTEX GX-1000 金牌',price:1399,icon:'plug-zap'},
+      {cat:'Gabinete',name:'联力 LANCOOL 216 黑色',price:499,icon:'monitor'},
+      {cat:'Refrigeração',name:'九州风神 冰堡垒 360 水冷',price:649,icon:'fan'}
     ]
   },
-  {id:'s10',name:'PC compacto para escritório e multimídia',tag:'office',tagName:'办公设计',budget:'3-5k',price:3299,score:75,level:'入门级',
+  {id:'s10',name:'PC compacto para escritório e multimídia',tag:'office',tagName:'Escritório e criação',budget:'3-5k',price:3299,score:75,level:'Categoria de entrada',
     cpu:'Intel i5-14600KF',gpu:'核显',
     ram:'16GB DDR5',storage:'西部数据 SN770 1TB',
     parts:[
       {cat:'CPU',name:'Intel 酷睿 i5-14600KF',price:1699,icon:'cpu'},
-      {cat:'显卡',name:'核显',price:0,icon:'gamepad-2'},
-      {cat:'主板',name:'微星 MAG B760M MORTAR WIFI',price:1099,icon:'layout-template'},
-      {cat:'内存',name:'金士顿 FURY Beast 16GB DDR5',price:449,icon:'memory-stick'},
-      {cat:'硬盘',name:'西部数据 SN770 1TB',price:459,icon:'hard-drive'},
-      {cat:'电源',name:'长城 G7 650W 金牌全模组',price:499,icon:'plug-zap'},
-      {cat:'机箱',name:'鑫谷 无尽版 Pro 黑色',price:199,icon:'monitor'},
-      {cat:'散热器',name:'利民 PA120 SE 双塔风冷',price:149,icon:'fan'}
+      {cat:'Placa de vídeo',name:'核显',price:0,icon:'gamepad-2'},
+      {cat:'Placa-mãe',name:'微星 MAG B760M MORTAR WIFI',price:1099,icon:'layout-template'},
+      {cat:'Memória RAM',name:'金士顿 FURY Beast 16GB DDR5',price:449,icon:'memory-stick'},
+      {cat:'Armazenamento',name:'西部数据 SN770 1TB',price:459,icon:'hard-drive'},
+      {cat:'Fonte de alimentação',name:'长城 G7 650W 金牌全模组',price:499,icon:'plug-zap'},
+      {cat:'Gabinete',name:'鑫谷 无尽版 Pro 黑色',price:199,icon:'monitor'},
+      {cat:'Refrigeração',name:'利民 PA120 SE 双塔风冷',price:149,icon:'fan'}
     ]
   }
 ];
@@ -213,7 +213,7 @@ function renderCards(builds) {
       '<div class="sc-price">¥' + build.price.toLocaleString() + '</div>' +
       '<div class="sc-score">Pontuação estimada: ' + build.score + ' × 10 mil · ' + build.level + '</div>' +
       '<div class="sc-actions">' +
-        '<button class="sc-btn-detail" onclick="var p=this.parentElement.parentElement.querySelector(\'.sc-parts-expand\');p.classList.toggle(\'open\');this.textContent=p.classList.contains(\'open\')?\'Recolher\':\'Ver detalhes da configuração\';if(typeof lucide!==\'undefined\')lucide.createIcons();">查看配置详情</button>' +
+        '<button class="sc-btn-detail" onclick="var p=this.parentElement.parentElement.querySelector(\'.sc-parts-expand\');p.classList.toggle(\'open\');this.textContent=p.classList.contains(\'open\')?\'Recolher\':\'Ver detalhes da configuração\';if(typeof lucide!==\'undefined\')lucide.createIcons();">Ver detalhes da configuração</button>' +
         '<button class="sc-btn-cart" onclick="window._addShowcaseToCart(\'' + build.id + '\')">Adicionar ao carrinho</button>' +
         '<button class="sc-btn-buy" onclick="localStorage.setItem(\'pcBuilder_showcaseBuy\',JSON.stringify({name:\'' + build.name.replace(/'/g,"\\'") + '\',price:' + build.price + ',parts:' + JSON.stringify(build.parts) + '}));window.location.href=\'service.html?from=cart\'">Comprar agora</button>' +
       '</div>' +
