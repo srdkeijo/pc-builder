@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><title>硬件GLB模型生成器</title>
+<meta charset="UTF-8"><title>Gerador de modelos GLB de hardware</title>
 <style>
   body{background:#1a1a1a;color:#fff;font-family:"PingFang SC",sans-serif;padding:30px;max-width:700px;margin:0 auto;}
   h1{text-align:center;margin-bottom:8px;} .sub{text-align:center;color:#888;margin-bottom:30px;}
@@ -17,8 +17,8 @@
 </style>
 </head>
 <body>
-<h1>🔧 硬件GLB模型生成器</h1>
-<p class="sub">点击按钮生成并下载GLB模型文件（放入 models/ 目录即可被装机页面自动加载）</p>
+<h1>🔧 Gerador de modelos GLB de hardware</h1>
+<p class="sub">Clique no botão para gerar e baixar o modelo GLB. Coloque o arquivo na pasta models/ para que a página de montagem o carregue automaticamente.</p>
 
 <div id="cards"></div>
 
@@ -46,7 +46,7 @@ async function exportGLB(object, filename) {
   });
 }
 
-// ==================== 模型1: ATX海景房机箱 ====================
+// ==================== 模型1: Gabinete panorâmico ATX ====================
 function buildCase() {
   const group = new THREE.Group(); group.name = 'ATX_FishTank_Case';
   const cw=2.5,ch=5.2,cd=4.8,ft=.07;
@@ -71,7 +71,7 @@ function buildCase() {
   return group;
 }
 
-// ==================== 模型2: 双风扇显卡 ====================
+// ==================== 模型2: Placa de vídeo com duas ventoinhas ====================
 function buildGPUDual() {
   const g = new THREE.Group(); g.name = 'GPU_DualFan';
   const sz=[.1,.45,2.4];
@@ -91,7 +91,7 @@ function buildGPUDual() {
   return g;
 }
 
-// ==================== 模型3: 三风扇显卡 ====================
+// ==================== 模型3: Placa de vídeo com três ventoinhas ====================
 function buildGPUTriple() {
   const g = new THREE.Group(); g.name = 'GPU_TripleFan';
   // PCB
@@ -109,7 +109,7 @@ function buildGPUTriple() {
   return g;
 }
 
-// ==================== 模型4: 旗舰显卡(厚三槽) ====================
+// ==================== 模型4: Placa de vídeo topo de linha(厚三槽) ====================
 function buildGPUFlagship() {
   const g = new THREE.Group(); g.name = 'GPU_Flagship';
   // Thick PCB
@@ -130,7 +130,7 @@ function buildGPUFlagship() {
   return g;
 }
 
-// ==================== 模型5: ATX主板 ====================
+// ==================== 模型5: Placa-mãe ATX ====================
 function buildMotherboard() {
   const g = new THREE.Group(); g.name = 'Motherboard_ATX';
   // PCB
@@ -188,12 +188,12 @@ function setupScene(){
 
 // ==================== UI ====================
 const models = [
-  {key:'case', name:'ATX海景房机箱',      icon:'🖥️', desc:'标准ATX海景房风格，铝合金框架+钢化玻璃',       fn:buildCase},
-  {key:'gpu-dual',name:'双风扇显卡',       icon:'🎮', desc:'中端双风扇设计，PCB+散热器+背板',             fn:buildGPUDual},
-  {key:'gpu-triple',name:'三风扇显卡',     icon:'🎮', desc:'高端三风扇设计，长度30cm级',                  fn:buildGPUTriple},
-  {key:'gpu-flagship',name:'旗舰显卡',     icon:'🔥', desc:'三槽厚旗舰卡，密集鳍片+RGB灯条',              fn:buildGPUFlagship},
-  {key:'motherboard',name:'ATX主板',       icon:'📋', desc:'标准ATX布局，VRM散热+4×RAM+PCIe×16+M.2',     fn:buildMotherboard},
-  {key:'fan',    name:'120mm散热风扇',    icon:'🌀', desc:'标准12cm机箱风扇，7扇叶+4角安装孔',            fn:buildCaseFan},
+  {key:'case', name:'Gabinete panorâmico ATX',      icon:'🖥️', desc:'Estilo panorâmico ATX padrão, estrutura de alumínio e vidro temperado',       fn:buildCase},
+  {key:'gpu-dual',name:'Placa de vídeo com duas ventoinhas',       icon:'🎮', desc:'Design intermediário com duas ventoinhas, PCB, dissipador e backplate',             fn:buildGPUDual},
+  {key:'gpu-triple',name:'Placa de vídeo com três ventoinhas',     icon:'🎮', desc:'Design avançado com três ventoinhas e cerca de 30 cm de comprimento',                  fn:buildGPUTriple},
+  {key:'gpu-flagship',name:'Placa de vídeo topo de linha',     icon:'🔥', desc:'Placa topo de linha de três slots, aletas densas e iluminação RGB',              fn:buildGPUFlagship},
+  {key:'motherboard',name:'Placa-mãe ATX',       icon:'📋', desc:'Layout ATX padrão, dissipador VRM, 4 slots de RAM, PCIe x16 e M.2',     fn:buildMotherboard},
+  {key:'fan',    name:'Ventoinha de refrigeração de 120 mm',    icon:'🌀', desc:'Ventoinha padrão de gabinete de 12 cm, 7 pás e 4 pontos de fixação',            fn:buildCaseFan},
 ];
 
 const cardsEl = document.getElementById('cards');
@@ -202,24 +202,24 @@ models.forEach(m => {
   card.innerHTML = `
     <div class="icon">${m.icon}</div>
     <div class="info"><h3>${m.name}</h3><p>${m.desc}</p><div class="status" id="status-${m.key}"></div></div>
-    <button class="gen" id="btn-${m.key}">⬇ 生成GLB</button>`;
+    <button class="gen" id="btn-${m.key}">⬇ Gerar GLB</button>`;
   cardsEl.appendChild(card);
 
   document.getElementById('btn-'+m.key).addEventListener('click', async () => {
     const btn = document.getElementById('btn-'+m.key);
     const st = document.getElementById('status-'+m.key);
-    btn.disabled = true; btn.textContent = '⏳ 生成中...'; st.textContent = '构建模型...';
+    btn.disabled = true; btn.textContent = '⏳ Gerando...'; st.textContent = 'Construindo modelo...';
 
     try {
       const model = m.fn();
-      st.textContent = '导出GLB...';
+      st.textContent = 'Exportando GLB...';
       await exportGLB(model, m.key + '.glb');
-      btn.textContent = '✅ 完成'; btn.className = 'done';
-      st.textContent = '已下载: ' + m.key + '.glb';
+      btn.textContent = '✅ Concluído'; btn.className = 'done';
+      st.textContent = 'Baixado: ' + m.key + '.glb';
       // 清理
       model.traverse(c => { if(c.geometry)c.geometry.dispose(); if(c.material)c.material.dispose(); });
     } catch(e) {
-      btn.disabled = false; btn.textContent = '❌ Tentar novamente'; st.textContent = '错误: '+e.message;
+      btn.disabled = false; btn.textContent = '❌ Tentar novamente'; st.textContent = 'Erro: '+e.message;
     }
   });
 });
