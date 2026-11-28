@@ -219,7 +219,7 @@ models.forEach(m => {
       // 清理
       model.traverse(c => { if(c.geometry)c.geometry.dispose(); if(c.material)c.material.dispose(); });
     } catch(e) {
-      btn.disabled = false; btn.textContent = '❌ 重试'; st.textContent = '错误: '+e.message;
+      btn.disabled = false; btn.textContent = '❌ Tentar novamente'; st.textContent = '错误: '+e.message;
     }
   });
 });
