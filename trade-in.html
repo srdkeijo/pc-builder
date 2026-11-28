@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PC Builder - 旧机自助估价</title>
+<title>PC Builder - Avaliação do PC usado</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="tradein-body">
@@ -33,17 +33,17 @@
 
 <div class="tradein-page-light">
 
-  <!-- 顶部标题 -->
+  <!-- Título principal -->
   <div class="til-hero">
     <h1>Avaliação online do seu PC usado</h1>
     <p>Avaliação online de computadores usados, com preços transparentes</p>
   </div>
 
-  <!-- 核心左右分栏 -->
+  <!-- Área principal em duas colunas -->
   <div class="til-main">
-    <!-- 左栏：分步表单 -->
+    <!-- Coluna esquerda: formulário em etapas -->
     <div class="til-form-card">
-      <!-- Step 1: 设备品类 -->
+      <!-- Etapa 1: categoria do equipamento -->
       <div class="til-step">
         <div class="til-step-num">1</div>
         <div class="til-step-content">
@@ -52,11 +52,11 @@
         </div>
       </div>
 
-      <!-- Step 2: Marca → Modelo → 内存 -->
+      <!-- Etapa 2: marca, modelo e capacidade -->
       <div class="til-step" id="stepBrand" style="display:none;">
         <div class="til-step-num">2</div>
         <div class="til-step-content">
-          <div class="til-step-title">选择Marca / Modelo / 版本</div>
+          <div class="til-step-title">Selecione a marca, o modelo e a versão</div>
           <div class="til-select-row">
             <select class="til-select" id="brandSelect" disabled><option value="">Marca</option></select>
             <select class="til-select" id="modelSelect" disabled><option value="">Modelo</option></select>
@@ -65,7 +65,7 @@
         </div>
       </div>
 
-      <!-- Step 3: Condição estética -->
+      <!-- Etapa 3: condição estética -->
       <div class="til-step" id="stepCondition" style="display:none;">
         <div class="til-step-num">3</div>
         <div class="til-step-content">
@@ -74,7 +74,7 @@
         </div>
       </div>
 
-      <!-- Step 4: Estado de funcionamento -->
+      <!-- Etapa 4: estado de funcionamento -->
       <div class="til-step" id="stepFunctional" style="display:none;">
         <div class="til-step-num">4</div>
         <div class="til-step-content">
@@ -84,26 +84,26 @@
       </div>
     </div>
 
-    <!-- 右栏：实时估价卡 -->
+    <!-- Coluna direita: estimativa em tempo real -->
     <div class="til-price-col">
       <div class="til-price-card" id="priceCard">
         <div class="til-price-label">Valor estimado de revenda</div>
-        <div class="til-price-value">￥<span id="priceNum">0</span></div>
-        <div class="til-price-note">Preço válido até 23h59 de hoje:00 · Coleta gratuita em domicílio</div>
+        <div class="til-price-value">R$ <span id="priceNum">0</span></div>
+        <div class="til-price-note">Preço válido até 23h59 de hoje · Coleta gratuita em domicílio</div>
         <button class="til-btn-primary" id="btnRecycle" disabled>Agendar coleta</button>
         <div class="til-price-detail" id="priceDetail"></div>
       </div>
 
-      <!-- 已有抵扣提示 -->
+      <!-- Aviso de crédito disponível -->
       <div class="til-discount-card" id="discountCard" style="display:none;">
         <div class="til-discount-label"><i data-lucide="dollar-sign" class="icon-sm"></i> Crédito disponível pelo equipamento usado</div>
-        <div class="til-discount-amount">￥<span id="discountAmt">0</span></div>
+        <div class="til-discount-amount">R$ <span id="discountAmt">0</span></div>
         <button class="til-btn-outline" id="btnApplyDiscount">Aplicar à nova configuração</button>
       </div>
     </div>
   </div>
 
-  <!-- 底部优势条 -->
+  <!-- Faixa de vantagens -->
   <div class="til-trust-bar">
     <div class="til-trust-item">
       <div class="til-trust-icon"><i data-lucide="layout-template" class="icon-lg"></i></div>
@@ -125,16 +125,16 @@
 
 </div>
 
-<!-- 预约回收弹窗 -->
+<!-- Janela de agendamento da coleta -->
 <div class="til-modal-overlay" id="recycleModal" style="display:none;">
   <div class="til-modal">
     <h2><i data-lucide="package" class="icon-lg"></i> Agendar coleta em domicílio</h2>
     <div class="til-modal-body">
       <div class="til-modal-row"><span class="til-modal-label">Modelo do equipamento</span><span id="rmDevice">-</span></div>
-      <div class="til-modal-row"><span class="til-modal-label">Preço estimado</span><strong style="font-size:20px;">￥<span id="rmPrice">0</span></strong></div>
-      <input type="text" class="til-input" id="rmName" placeholder="您的Nome" maxlength="20">
-      <input type="tel" class="til-input" id="rmPhone" placeholder="Celular码" maxlength="11">
-      <input type="text" class="til-input" id="rmAddress" placeholder="取件Endereço" maxlength="200">
+      <div class="til-modal-row"><span class="til-modal-label">Preço estimado</span><strong style="font-size:20px;">R$ <span id="rmPrice">0</span></strong></div>
+      <input type="text" class="til-input" id="rmName" placeholder="Seu nome" maxlength="20">
+      <input type="tel" class="til-input" id="rmPhone" placeholder="Número de celular" maxlength="11">
+      <input type="text" class="til-input" id="rmAddress" placeholder="Endereço para retirada" maxlength="200">
       <input type="date" class="til-input" id="rmDate">
       <select class="til-select" id="rmTimeSlot" style="width:100%;">
         <option value="">Selecione o período da visita</option>
@@ -153,12 +153,12 @@
 <!-- Aplicação do desconto -->
 <div class="til-modal-overlay" id="discountModal" style="display:none;">
   <div class="til-modal">
-    <h2><i data-lucide="dollar-sign" class="icon-lg"></i> 旧机抵扣已Salvar</h2>
-    <p style="color:#888;margin:12px 0;">您的Avalie seu PC usado <strong style="color:#d4af37;font-size:20px;">￥<span id="dmAmount">0</span></strong> Registrado</p>
-    <p style="font-size:13px;color:#888;margin-bottom:20px;">抵扣金将自动Aplicar à nova configuração中</p>
+    <h2><i data-lucide="dollar-sign" class="icon-lg"></i> Crédito pelo equipamento usado salvo</h2>
+    <p style="color:#888;margin:12px 0;">Sua avaliação do PC usado <strong style="color:#d4af37;font-size:20px;">R$ <span id="dmAmount">0</span></strong> registrado</p>
+    <p style="font-size:13px;color:#888;margin-bottom:20px;">O crédito será aplicado automaticamente à nova configuração.</p>
     <div class="til-modal-actions">
-      <a href="recommend.html" class="til-btn-primary" style="text-decoration:none;text-align:center;"><i data-lucide="target" class="icon-sm"></i> Recomendação automática配置</a>
-      <a href="index.html" class="til-btn-outline" style="text-decoration:none;text-align:center;"><i data-lucide="monitor" class="icon-sm"></i> Montagem interativa选配</a>
+      <a href="recommend.html" class="til-btn-primary" style="text-decoration:none;text-align:center;"><i data-lucide="target" class="icon-sm"></i> Recomendação automática</a>
+      <a href="index.html" class="til-btn-outline" style="text-decoration:none;text-align:center;"><i data-lucide="monitor" class="icon-sm"></i> Montagem interativa</a>
     </div>
     <button class="til-btn-outline" onclick="document.getElementById('discountModal').style.display='none'" style="margin-top:12px;width:100%;">Fechar</button>
   </div>
@@ -182,7 +182,7 @@
         <h4>Produto</h4>
         <a href="index.html">Montagem interativa</a>
         <a href="recommend.html">Recomendação automática</a>
-        <a href="ai-advisor.html">AIConsultoria de montagem</a>
+        <a href="ai-advisor.html">Consultoria de montagem com IA</a>
         <a href="compare.html">Comparar configurações</a>
       </div>
       <div class="footer-col">
@@ -194,17 +194,17 @@
       </div>
       <div class="footer-col">
         <h4>Sobre</h4>
-        <a href="#">Sobre我们</a>
+        <a href="#">Sobre nós</a>
         <a href="#">Contato</a>
         <a href="#" onclick="document.getElementById('feedbackFab')?.click()">Feedback</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 PC Builder AI. All rights reserved.</span>
+    <span>&copy; 2026 PC Builder AI. Todos os direitos reservados.</span>
     <div class="footer-bottom-links">
       <a href="#">Política de privacidade</a>
-      <a href="#">Serviços条款</a>
+      <a href="#">Termos de serviço</a>
     </div>
   </div>
 </footer>
