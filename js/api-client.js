@@ -63,7 +63,7 @@ async function _doRequest(method, url, body, { skipAuth, timeout }) {
   } catch (err) {
     clearTimeout(timer);
     if (err.name === 'AbortError') {
-      throw new Error('请求超时，请检查网络连接后重试');
+      throw new Error('A solicitação expirou. Verifique sua conexão com a internet e tente novamente.');
     }
     throw err;
   }
