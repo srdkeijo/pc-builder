@@ -1,259 +1,269 @@
-# AI PC Builder｜AI驱动的电脑配置推荐网站
+# AI PC Builder｜Site de recomendação de PCs com inteligência artificial
 
-一个面向电脑装机小白的 AI 驱动 PC 配置推荐网站。
+Um site de recomendação de configurações de PC com inteligência artificial, desenvolvido para quem está começando a montar o próprio computador.
 
-用户只需输入预算与使用需求，即可快速获得兼容性均衡、高性价比的台式电脑配置方案，降低硬件选择与装机决策门槛。
+Basta informar o orçamento e as necessidades de uso para receber rapidamente uma configuração de desktop equilibrada, compatível e com bom custo-benefício, tornando a escolha dos componentes e a decisão de montagem muito mais simples.
 
 ---
 
-# 在线体验（Live Demo）
+# Experimente online (Live Demo)
 
-项目地址：
+Projeto:
 https://miao0-o.github.io/pc-builder/recommend.html
 
-GitHub Repo：
+Repositório no GitHub:
 https://github.com/Miao0-o/pc-builder
 
 ---
 
-# 项目背景（Project Background）
+# Contexto do projeto (Project Background)
 
-作为电脑装机新手，我在尝试配置第一台台式电脑时发现：
+Ao tentar montar meu primeiro computador desktop, percebi, como iniciante, que:
 
-- 各类硬件型号复杂
-- 配件兼容性难理解
-- 学习成本高
-- 很容易踩坑
-- 很难以合理价格搭配出适合自己的电脑
+- Há muitos modelos e especificações de hardware diferentes.
+- É difícil entender a compatibilidade entre os componentes.
+- O aprendizado exige bastante tempo.
+- É fácil cometer erros na escolha das peças.
+- Nem sempre é simples montar um computador adequado às próprias necessidades por um preço justo.
 
-目前大多数装机网站与工具：
-- 更偏向“教用户学习硬件”
-- 或面向已有基础的玩家用户
-- 对真正的小白并不友好
+Atualmente, a maioria dos sites e ferramentas de montagem de PCs:
 
-用户通常需要：
-- 自己研究 CPU / GPU 差异
-- 学习主板兼容性
-- 理解电源功耗
-- 查看大量论坛与教程
+- É mais voltada a ensinar os usuários sobre hardware.
+- Ou é direcionada a pessoas que já têm algum conhecimento técnico.
+- Não oferece uma experiência muito amigável para quem está começando.
 
-整体决策过程复杂且耗时。
+Em geral, o usuário precisa:
 
-因此，我希望设计一个：
+- Pesquisar por conta própria as diferenças entre CPUs e GPUs.
+- Aprender sobre compatibilidade de placas-mãe.
+- Entender o consumo de energia e os requisitos da fonte.
+- Consultar diversos fóruns e tutoriais.
 
-“像购买笔记本电脑一样简单”的装机推荐工具。
+Todo esse processo de decisão acaba sendo complexo e demorado.
 
-用户只需要：
-- 输入预算
-- 选择使用场景
+Por isso, surgiu a ideia de criar uma ferramenta de recomendação de configurações que fosse:
 
-即可快速获得：
-- 兼容性合理
-- 性价比均衡
-- 面向真实需求
+**“Tão simples quanto comprar um notebook.”**
 
-的整机配置方案。
+O usuário só precisa:
 
-同时配合简化版硬件科普内容，帮助用户在低学习成本下理解核心硬件概念，提高自主选择能力。
+- Informar o orçamento.
+- Escolher como pretende usar o computador.
 
----
+E poderá receber rapidamente uma configuração completa que seja:
 
-# 项目目标（Project Goals）
+- Compatível.
+- Equilibrada em custo-benefício.
+- Adequada às necessidades reais de uso.
 
-本项目重点关注：
-
-- 降低电脑装机门槛
-- 优化小白用户决策体验
-- 提高信息浏览效率
-- 简化硬件选择流程
-- 提供更现代化、更轻量化的网页体验
-- 探索 AI-assisted workflow 下的快速产品开发方式
+O projeto também oferece conteúdo simplificado sobre hardware, ajudando os usuários a compreender os principais conceitos sem precisar investir muito tempo no aprendizado e desenvolvendo sua autonomia na escolha dos componentes.
 
 ---
 
-# 核心功能（Features）
+# Objetivos do projeto (Project Goals)
 
-## 1. 一键式电脑配置推荐
+Este projeto tem como principais objetivos:
 
-用户输入：
-- 预算
-- 使用需求
-
-即可快速获得对应电脑配置方案。
-
-适用场景包括：
-- 游戏
-- 学习办公
-- 内容创作
-- 高性能需求
+- Tornar a montagem de PCs mais acessível para iniciantes.
+- Melhorar a experiência de tomada de decisão de quem está começando.
+- Facilitar a consulta e a compreensão das informações.
+- Simplificar o processo de escolha dos componentes.
+- Oferecer uma experiência web mais moderna e leve.
+- Explorar o desenvolvimento rápido de produtos com fluxos de trabalho assistidos por IA.
 
 ---
 
-## 2. 小白友好的信息展示
+# Funcionalidades principais (Features)
 
-通过：
-- 卡片式布局
-- 极简化视觉设计
-- 清晰的信息层级
+## 1. Recomendação de configuração em um clique
 
-降低用户的信息压力与阅读负担。
+O usuário informa:
 
----
+- O orçamento.
+- As necessidades de uso.
 
-## 3. 简易硬件科普
+E recebe rapidamente uma configuração de computador adequada ao que procura.
 
-针对：
-- CPU
-- GPU
-- 内存
-- 主板
-- 电源
+Indicado para diferentes cenários:
 
-等核心硬件提供简化说明。
-
-帮助用户：
-- 理解核心概念
-- 降低学习门槛
-- 提升自主选择能力
+- Jogos.
+- Estudos e trabalho.
+- Criação de conteúdo.
+- Tarefas que exigem alto desempenho.
 
 ---
 
-## 4. 响应式网页设计
+## 2. Apresentação de informações acessível para iniciantes
 
-适配：
-- Desktop
-- Tablet
-- Mobile
+A interface utiliza:
 
-提升不同设备下的浏览体验。
+- Layout baseado em cartões.
+- Design visual minimalista.
+- Hierarquia de informações clara.
 
----
-
-# AI协同开发流程（AI-assisted Workflow）
-
-本项目采用 AI 协同开发（AI-assisted development）工作流完成。
-
-开发过程中主要结合：
-- Claude Code
-- vibe coding workflow
-
-进行快速产品原型开发与页面迭代。
-
-## AI主要参与：
-
-- 前端页面结构生成
-- UI原型快速搭建
-- 布局与组件实验
-- 页面迭代优化
-- 设计方向探索
+Essas escolhas reduzem a sobrecarga de informações e tornam a leitura mais simples.
 
 ---
 
-## 人工主导部分：
+## 3. Noções básicas de hardware
 
-- 用户痛点分析
-- 产品定位
-- 信息架构设计
-- UX优化
-- 页面交互逻辑
-- 视觉风格统一
-- 内容组织与产品决策
+O projeto oferece explicações simplificadas sobre os principais componentes, como:
 
-本项目重点并非“完全由AI生成代码”，而是：
+- CPU (processador).
+- GPU (placa de vídeo).
+- Memória RAM.
+- Placa-mãe.
+- Fonte de alimentação.
 
-探索 Human-AI Collaboration（人机协同开发）在产品快速原型与用户体验设计中的应用。
+O objetivo é ajudar o usuário a:
 
----
-
-# 设计思考（Design Decisions）
-
-## 信息浏览效率优化
-
-减少视觉噪音，提高用户快速扫描能力。
+- Compreender os conceitos fundamentais.
+- Reduzir a dificuldade de aprendizado.
+- Desenvolver autonomia para escolher os componentes.
 
 ---
 
-## 极简化视觉风格
+## 4. Design responsivo
 
-统一：
-- 图标风格
-- 页面配色
-- 卡片组件
+A interface é adaptada para:
 
-提升整体一致性与现代感。
+- Computadores (desktop).
+- Tablets.
+- Dispositivos móveis.
 
----
-
-## 小白友好的交互逻辑
-
-避免：
-- 复杂参数
-- 专业术语堆叠
-- 高学习成本操作
-
-优先保证：
-- 易理解
-- 易浏览
-- 易决策
+Assim, a navegação oferece uma boa experiência em diferentes tamanhos de tela.
 
 ---
 
-## 卡片式布局
+# Fluxo de desenvolvimento com IA (AI-assisted Workflow)
 
-通过模块化卡片设计：
-- 提升配置对比效率
-- 增强页面可读性
-- 优化内容组织结构
+Este projeto foi desenvolvido com um fluxo de trabalho de desenvolvimento assistido por inteligência artificial (AI-assisted development).
+
+Durante o desenvolvimento, foram utilizadas principalmente:
+
+- Claude Code.
+- Fluxo de trabalho de *vibe coding*.
+
+Essas ferramentas auxiliaram na criação rápida de protótipos e na evolução das páginas.
+
+## Principais contribuições da IA
+
+- Geração da estrutura das páginas front-end.
+- Criação rápida de protótipos de interface (UI).
+- Experimentação com layouts e componentes.
+- Iteração e otimização das páginas.
+- Exploração de direções visuais.
 
 ---
 
-# 技术栈（Tech Stack）
+## Etapas conduzidas por pessoas
+
+- Análise dos problemas dos usuários.
+- Definição do posicionamento do produto.
+- Planejamento da arquitetura da informação.
+- Otimização da experiência do usuário (UX).
+- Definição da lógica de interação das páginas.
+- Padronização da identidade visual.
+- Organização do conteúdo e decisões sobre o produto.
+
+O objetivo do projeto não é simplesmente “gerar todo o código com IA”, mas explorar a **colaboração entre humanos e IA (Human-AI Collaboration)** no desenvolvimento rápido de protótipos e no design da experiência do usuário.
+
+---
+
+# Decisões de design (Design Decisions)
+
+## Otimização da consulta de informações
+
+Reduzir o excesso de elementos visuais para facilitar a identificação rápida das informações importantes.
+
+---
+
+## Estilo visual minimalista
+
+Manter a consistência entre:
+
+- Estilo dos ícones.
+- Cores das páginas.
+- Componentes em formato de cartão.
+
+Isso contribui para uma interface mais coesa e moderna.
+
+---
+
+## Interações acessíveis para iniciantes
+
+Evitar:
+
+- Parâmetros complexos.
+- Excesso de termos técnicos.
+- Operações que exijam muito conhecimento prévio.
+
+Priorizar:
+
+- Facilidade de compreensão.
+- Facilidade de navegação.
+- Facilidade na tomada de decisão.
+
+---
+
+## Layout baseado em cartões
+
+O uso de cartões modulares permite:
+
+- Comparar configurações com mais facilidade.
+- Melhorar a legibilidade das páginas.
+- Organizar melhor o conteúdo.
+
+---
+
+# Tecnologias utilizadas (Tech Stack)
 
 - HTML
 - CSS
 - JavaScript
 - GitHub Pages
 - Claude Code
-- AI-assisted development workflow
+- Fluxo de desenvolvimento assistido por IA (AI-assisted development workflow)
 
 ---
 
-# 项目结构（Project Structure）
+# Estrutura do projeto (Project Structure)
 
 ```txt
 pc-builder/
-├── assets/                # 项目截图与资源文件
-├── css/                   # 样式文件
-├── js/                    # 页面交互逻辑
-├── index.html             # 首页
-├── recommend.html         # 推荐页面
+├── assets/                # Capturas de tela e arquivos de recursos
+├── css/                   # Arquivos de estilos
+├── js/                    # Lógica de interação das páginas
+├── index.html             # Página inicial
+├── recommend.html         # Página de recomendações
 ├── README.md
 └── LICENSE
 ```
 ---
 
-# 项目截图（Preview）
+# Capturas de tela (Preview)
 
-**首页**
+**Página inicial**
 
-![首页截图](assets/preview.png)
+![Captura da página inicial](assets/preview.png)
 
-**推荐页面**
+**Página de recomendações**
 
-![推荐页面](assets/recommend.png)
+![Captura da página de recomendações](assets/recommend.png)
 
-**移动端页面**
+**Versão para dispositivos móveis**
 
-![移动端](assets/mobile-view.jpg)
+![Captura da versão para dispositivos móveis](assets/mobile-view.jpg)
 
 ---
 
-# 后续优化方向（Future Improvements）
+# Melhorias futuras (Future Improvements)
 
-未来计划继续优化：
-更智能的配置推荐逻辑
-实时价格获取
-AI聊天式装机推荐
-配件兼容性自动检测
-用户偏好系统
-收藏与分享功能
+Os próximos passos planejados incluem:
+
+- Aprimorar a inteligência da lógica de recomendação de configurações.
+- Obter preços em tempo real.
+- Oferecer recomendações de montagem por meio de um chat com IA.
+- Detectar automaticamente a compatibilidade entre componentes.
+- Implementar um sistema de preferências do usuário.
+- Adicionar recursos para salvar e compartilhar configurações.
