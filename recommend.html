@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,12 +37,12 @@
 
   <div class="rec-hero">
     <h1><i data-lucide="sparkles" class="icon-xl"></i> Recomendação de PC em um clique</h1>
-    <p class="rec-hero-sub">Tão simples quanto comprar um notebook——告诉预算e用途，自动生成最佳配置</p>
+    <p class="rec-hero-sub">Tão simples quanto comprar um notebook: informe seu orçamento e sua finalidade para gerar a configuração ideal automaticamente.</p>
   </div>
 
-  <!-- DigiteBairro -->
+  <!-- Formulário de recomendação -->
   <div class="rec-input-card">
-    <!-- 预算滑块 -->
+    <!-- Controle deslizante de orçamento -->
     <div class="rec-section">
       <div class="rec-section-title"><i data-lucide="dollar-sign" class="icon-sm"></i> Seu orçamento</div>
       <div class="rec-budget-slider-wrap">
@@ -56,7 +56,7 @@
       </div>
     </div>
 
-    <!-- 用途选择 -->
+    <!-- Seleção de finalidade -->
     <div class="rec-section">
       <div class="rec-section-title"><i data-lucide="target" class="icon-sm"></i> Uso principal (selecione mais de um, se quiser)</div>
       <div class="rec-usage-grid">
@@ -75,7 +75,7 @@
         <label class="rec-usage-card">
           <input type="checkbox" id="useAAAGame">
           <span class="rec-usage-icon"><i data-lucide="flame" class="icon-lg"></i></span>
-          <span class="rec-usage-name">3AJogos AAA</span>
+          <span class="rec-usage-name">Jogos AAA</span>
           <span class="rec-usage-desc">Black Myth / Cyberpunk / GTA 6</span>
         </label>
         <label class="rec-usage-card">
@@ -87,15 +87,15 @@
         <label class="rec-usage-card">
           <input type="checkbox" id="useAI">
           <span class="rec-usage-icon"><i data-lucide="bot" class="icon-lg"></i></span>
-          <span class="rec-usage-name">3D/3DCriação</span>
-          <span class="rec-usage-desc">SDDesign / Blender / programação</span>
+          <span class="rec-usage-name">Criação 3D</span>
+          <span class="rec-usage-desc">Stable Diffusion / Blender / programação</span>
         </label>
       </div>
     </div>
 
     <!-- Preferência de plataforma -->
     <div class="rec-section">
-      <div class="rec-section-title"><i data-lucide="settings" class="icon-sm"></i> CPUPreferência de plataforma</div>
+      <div class="rec-section-title"><i data-lucide="settings" class="icon-sm"></i> Preferência de processador</div>
       <div class="rec-platform-group">
         <label class="rec-platform-option">
           <input type="radio" name="platform" value="any" checked>
@@ -118,11 +118,11 @@
     </button>
   </div>
 
-  <!-- 结果Bairro -->
+  <!-- Área de resultados -->
   <div class="rec-result-card" id="resultArea">
     <div class="rec-result-placeholder">
       <div class="rec-placeholder-icon"><i data-lucide="sparkles" class="icon-2xl"></i></div>
-      <h3>选择预算e用途，点击生成</h3>
+      <h3>Selecione o orçamento e a finalidade e clique em Gerar</h3>
       <p>O sistema selecionará componentes compatíveis e equilibrados com ótimo custo-benefício.</p>
     </div>
   </div>
@@ -152,7 +152,7 @@
         <h4>Produto</h4>
         <a href="index.html">Montagem interativa</a>
         <a href="recommend.html">Recomendação automática</a>
-        <a href="ai-advisor.html">3DConsultoria de montagem</a>
+        <a href="ai-advisor.html">Consultoria de montagem com IA</a>
         <a href="compare.html">Comparar configurações</a>
       </div>
       <div class="footer-col">
@@ -164,17 +164,17 @@
       </div>
       <div class="footer-col">
         <h4>Sobre</h4>
-        <a href="#">Sobre我们</a>
+        <a href="#">Sobre nós</a>
         <a href="#">Contato</a>
         <a href="#" onclick="document.getElementById('feedbackFab')?.click()">Feedback</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 PC Builder 3D. All rights reserved.</span>
+    <span>&copy; 2026 PC Builder 3D. Todos os direitos reservados.</span>
     <div class="footer-bottom-links">
       <a href="#">Política de privacidade</a>
-      <a href="#">Serviços条款</a>
+      <a href="#">Termos de serviço</a>
     </div>
   </div>
 </footer>
