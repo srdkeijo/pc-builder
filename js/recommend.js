@@ -2,16 +2,16 @@
 // Recomendação automática引擎 - Digite预算+用途 → 自动生成整机配置
 // ============================================================
 
-// 预算分配策略（百分比%）：[CPU, GPU, 主板, 内存, 硬盘, 电源, 机箱]
+// 预算分配策略（百分比% )：[CPU, GPU, Placa-mãe, Memória RAM, Armazenamento, Fonte de alimentação, Gabinete]
 const BUDGET_ALLOC = {
-  'office':     [28, 0,  14, 13, 18, 11, 6],  // Escritório e multimídia（核显）
+  'office':     [28, 0,  14, 13, 18, 11, 6],  // Escritório e multimídia（核显 )
   'light-game': [20, 32, 12, 11, 13, 10, 2],  // Jogos leves
   'aaa-game':   [18, 40, 10, 10, 10, 10, 2],  // 3AJogos AAA
   'video':      [28, 26, 12, 15, 10, 7,  2],  // Edição de vídeo
   'ai':         [22, 36, 10, 13, 7,  10, 2],  // AI/3DCriação
 };
 
-// 兼容组：Intel平台
+// 兼容组：Plataforma Intel
 const INTEL_COMBOS = {
   cpu: [0, 1, 4, 8, 9],           // LGA1700 only (no LGA1851 boards available)
   gpu: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
@@ -23,7 +23,7 @@ const INTEL_COMBOS = {
   cooler: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
 }
 
-// 兼容组：AMD平台
+// 兼容组：Plataforma AMD
 const AMD_COMBOS = {
   cpu: [2, 3, 5, 6, 12, 13, 14, 15],
   gpu: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
@@ -146,7 +146,7 @@ function initRecommendPage() {
 
   if (!budgetSlider) return;
 
-  // 检查旧机抵扣
+  // 检查Crédito pelo PC usado
   let tradeinDiscount = 0;
   try {
     const td = JSON.parse(localStorage.getItem('pcBuilder_tradeinDiscount'));
@@ -158,7 +158,7 @@ function initRecommendPage() {
   const discountHint = document.getElementById('tradeinHint');
   if (discountHint) {
     if (tradeinDiscount > 0) {
-      discountHint.innerHTML = '<i data-lucide="dollar-sign" class="icon-sm"></i> 旧机抵扣 <strong>¥' + tradeinDiscount.toLocaleString() + '</strong> 已生效，将从总价中扣除';if(typeof lucide!=='undefined')lucide.createIcons();
+      discountHint.innerHTML = '<i data-lucide="dollar-sign" class="icon-sm"></i> Crédito pelo PC usado <strong>¥' + tradeinDiscount.toLocaleString() + '</strong> aplicado. O valor será descontado do total.';if(typeof lucide!=='undefined')lucide.createIcons();
       discountHint.style.display = 'block';
     } else {
       discountHint.style.display = 'none';
@@ -179,7 +179,7 @@ function initRecommendPage() {
     if (document.getElementById('useAI').checked) usages.push('ai');
 
     if (usages.length === 0) {
-      alert('请至少选择一个用途');
+      alert('Selecione pelo menos uma finalidade');
       return;
     }
 
@@ -208,7 +208,7 @@ function renderResult(config, total, score, platform) {
   const resultArea = document.getElementById('resultArea');
   if (!resultArea) return;
 
-  const categoryNames = { cpu:'处理器', gpu:'显卡', motherboard:'主板', ram:'内存', storage:'硬盘', psu:'电源', case:'机箱', cooler:'散热器' };
+  const categoryNames = { cpu:'Processador', gpu:'Placa de vídeo', motherboard:'Placa-mãe', ram:'Memória RAM', storage:'Armazenamento', psu:'Fonte de alimentação', case:'Gabinete', cooler:'Cooler' };
   const icons = { cpu:'cpu', gpu:'gamepad-2', motherboard:'layout-template', ram:'memory-stick', storage:'hard-drive', psu:'plug-zap', case:'monitor', cooler:'fan' };
 
   let rows = '';
@@ -228,19 +228,19 @@ function renderResult(config, total, score, platform) {
 
   resultArea.innerHTML = `
     <div class="rec-result-header">
-      <h2><i data-lucide="sparkles" class="icon-lg"></i> 推荐配置</h2>
-      <span class="rec-platform-badge">${platform === 'intel' ? '🔵 Intel平台' : '🔴 AMD平台'}</span>
+      <h2><i data-lucide="sparkles" class="icon-lg"></i> Configuração recomendada</h2>
+      <span class="rec-platform-badge">${platform === 'intel' ? '🔵 Plataforma Intel' : '🔴 Plataforma AMD'}</span>
     </div>
     <div class="rec-parts-list">${rows}</div>
-    <div class="rec-summary">${window._tradeinDiscount > 0 ? `<div class="rec-tradein-hint">💰 旧机抵扣：<strong>-¥${window._tradeinDiscount.toLocaleString()}</strong></div>` : ''}
-      <div class="rec-total">总价：<strong>¥${total.toLocaleString()}</strong>${window._tradeinDiscount > 0 ? ` <small style="color:var(--text-muted);">（实付约 ¥${Math.max(0,total-window._tradeinDiscount).toLocaleString()}）</small>` : ''}</div>
-      <div class="rec-score">预估跑分：<strong>${score.totalWan}10 mil pontos</strong> · ${score.level}</div>
+    <div class="rec-summary">${window._tradeinDiscount > 0 ? `<div class="rec-tradein-hint">💰 Crédito pelo PC usado：<strong>-¥${window._tradeinDiscount.toLocaleString()}</strong></div>` : ''}
+      <div class="rec-total">Preço total: <strong>¥${total.toLocaleString()}</strong>${window._tradeinDiscount > 0 ? ` <small style="color:var(--text-muted);"> (valor aproximado a pagar: ¥${Math.max(0,total-window._tradeinDiscount).toLocaleString()} )</small>` : ''}</div>
+      <div class="rec-score">Pontuação estimada: <strong>${score.totalWan}10 mil pontos</strong> · ${score.level}</div>
       <div class="rec-comment">${score.comment}</div>
     </div>
     <div class="rec-actions">
-      <button class="btn-rebuild" onclick="initRecommendPage(); document.getElementById('btnGenerate').click();"><i data-lucide="refresh-cw" class="icon-sm"></i> 重新生成</button>
-      <button class="btn-cart-all" onclick="addAllToCart()"><i data-lucide="shopping-cart" class="icon-sm"></i> 加入Carrinho</button>
-      <button class="btn-view3d" onclick="openIn3D()"><i data-lucide="monitor" class="icon-sm"></i> 在3D机箱中查看</button>
+      <button class="btn-rebuild" onclick="initRecommendPage(); document.getElementById('btnGenerate').click();"><i data-lucide="refresh-cw" class="icon-sm"></i> Gerar novamente</button>
+      <button class="btn-cart-all" onclick="addAllToCart()"><i data-lucide="shopping-cart" class="icon-sm"></i> Adicionar ao carrinho</button>
+      <button class="btn-view3d" onclick="openIn3D()"><i data-lucide="monitor" class="icon-sm"></i> 在3DGabinete中查看</button>
     </div>
   `;
 
@@ -253,7 +253,7 @@ function renderResult(config, total, score, platform) {
 function addAllToCart() {
   if (!window._recommendConfig) return;
   var icons = { cpu:'cpu', gpu:'gamepad-2', motherboard:'layout-template', ram:'memory-stick', storage:'hard-drive', psu:'plug-zap', case:'monitor', cooler:'fan' };
-  var names = { cpu:'处理器', gpu:'显卡', motherboard:'主板', ram:'内存', storage:'硬盘', psu:'电源', case:'机箱', cooler:'散热器' };
+  var names = { cpu:'Processador', gpu:'Placa de vídeo', motherboard:'Placa-mãe', ram:'Memória RAM', storage:'Armazenamento', psu:'Fonte de alimentação', case:'Gabinete', cooler:'Cooler' };
   for (var key in window._recommendConfig) {
     var name = window._recommendConfig[key];
     var price = 0;
