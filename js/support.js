@@ -1,5 +1,5 @@
 // ============================================================
-// 装机大师 - 售后维保工单 JS
+// PC Builder - JavaScript dos chamados de suporte e manutenção
 // ============================================================
 const STORAGE_KEY = 'pcBuilder_tickets';
 
@@ -13,11 +13,11 @@ const URGENCY_NAMES = { low: 'Baixa', mid: 'Média', high: 'Alta' };
 const URGENCY_COLORS = { low: '#66ff99', mid: '#ffcc66', high: '#ff6666' };
 
 function initSupportPage() {
-  // 设置最小日期
+  // Define a data mínima
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('ticketDate').setAttribute('min', today);
 
-  // 问题类型卡片
+  // Cartões de tipo de problema
   document.querySelectorAll('.ticket-type-card input[type="radio"]').forEach(radio => {
     radio.addEventListener('change', () => {
       document.querySelectorAll('.ticket-type-card').forEach(c => c.classList.remove('selected'));
@@ -25,7 +25,7 @@ function initSupportPage() {
     });
   });
 
-  // de urgência程度
+  // Nível de urgência
   document.querySelectorAll('.urgency-opt input[type="radio"]').forEach(radio => {
     radio.addEventListener('change', () => {
       document.querySelectorAll('.urgency-opt').forEach(c => c.classList.remove('selected'));
@@ -117,13 +117,13 @@ function renderTicketList() {
     <div class="ticket-card">
       <div class="tc-header">
         <span class="tc-type">${t.typeIcon} ${t.typeName}</span>
-        <span class="tc-status status-${t.status === 'Enviado' ? 'submitted' : t.status === '处理中' ? 'processing' : t.status === '已解决' ? 'resolved' : 'cancelled'}">${t.status}</span>
+        <span class="tc-status status-${t.status === 'Enviado' ? 'submitted' : t.status === 'Em processamento' ? 'processing' : t.status === 'Resolvido' ? 'resolved' : 'cancelled'}">${t.status}</span>
       </div>
       <div class="tc-desc">${escapeHtml(t.description).substring(0, 80)}${t.description.length > 80 ? '...' : ''}</div>
       <div class="tc-meta">
         <span>🕐 ${t.preferredDate} ${t.preferredTime}</span>
-        <span style="color:${URGENCY_COLORS[t.urgency] || '#888'}">● ${t.urgencyName}de urgência</span>
-        <span>${new Date(t.createdAt).toLocaleDateString('zh-CN')}</span>
+        <span style="color:${URGENCY_COLORS[t.urgency] || '#888'}">● ${t.urgencyName} de urgência</span>
+        <span>${new Date(t.createdAt).toLocaleDateString('pt-BR')}</span>
       </div>
       <div class="tc-actions">
         ${t.status === 'Enviado' ? `<button class="tc-cancel" onclick="cancelTicket('${t.id}')">Cancelar solicitação</button>` : ''}
