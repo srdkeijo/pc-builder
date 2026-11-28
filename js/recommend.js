@@ -1,8 +1,8 @@
 // ============================================================
-// Recomendação automática引擎 - Digite预算+用途 → 自动生成整机配置
+// Mecanismo de recomendação automática — informe orçamento e finalidade para gerar uma configuração completa
 // ============================================================
 
-// 预算分配策略（百分比% )：[CPU, GPU, Placa-mãe, Memória RAM, Armazenamento, Fonte de alimentação, Gabinete]
+// Estratégia de distribuição do orçamento (percentuais)：[CPU, GPU, Placa-mãe, Memória RAM, Armazenamento, Fonte de alimentação, Gabinete]
 const BUDGET_ALLOC = {
   'office':     [28, 0,  14, 13, 18, 11, 6],  // Escritório e multimídia（核显 )
   'light-game': [20, 32, 12, 11, 13, 10, 2],  // Jogos leves
@@ -11,7 +11,7 @@ const BUDGET_ALLOC = {
   'ai':         [22, 36, 10, 13, 7,  10, 2],  // AI/3DCriação
 };
 
-// 兼容组：Plataforma Intel
+// Combinações compatíveis: plataforma Intel
 const INTEL_COMBOS = {
   cpu: [0, 1, 4, 8, 9],           // LGA1700 only (no LGA1851 boards available)
   gpu: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
@@ -23,7 +23,7 @@ const INTEL_COMBOS = {
   cooler: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
 }
 
-// 兼容组：Plataforma AMD
+// Combinações compatíveis: plataforma AMD
 const AMD_COMBOS = {
   cpu: [2, 3, 5, 6, 12, 13, 14, 15],
   gpu: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
@@ -35,16 +35,16 @@ const AMD_COMBOS = {
   cooler: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
 }
 
-// ==================== 推荐算法 ====================
+// ==================== Algoritmo de recomendação ====================
 function generateRecommend(budget, usages, platformPref) {
-  // 1. 合并用途的预算分配权重
+  // 1. Combina os pesos de distribuição do orçamento por finalidade
   const alloc = mergeAllocations(usages);
 
-  // 2. 决定平台
+  // 2. Define a plataforma
   const platform = platformPref === 'amd' ? 'amd' : platformPref === 'intel' ? 'intel' : (Math.random() > 0.5 ? 'intel' : 'amd');
   const combos = platform === 'intel' ? INTEL_COMBOS : AMD_COMBOS;
 
-  // 3. 按预算分配选择最佳配件
+  // 3. Seleciona os melhores componentes conforme o orçamento
   const result = {};
   const categories = ['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'case', 'cooler'];
 
@@ -56,16 +56,16 @@ function generateRecommend(budget, usages, platformPref) {
 
     result[cat] = pickBestOption(options, validIndexes, catBudget);
 
-    // 特殊处理：办公模式不买独显
+    // Tratamento especial: no modo escritório, não seleciona placa de vídeo dedicada
     if (cat === 'gpu' && usages.length === 1 && usages[0] === 'office') {
       result[cat] = null;
     }
   }
 
-  // 4. 微调：保证总价不超出预算5%
+  // 4. Ajuste fino: tenta manter o total dentro do orçamento
   const total = calcTotal(result);
   if (total > budget * 1.08) {
-    // 超预算，降级GPUe存储
+    // Acima do orçamento: reduz a categoria da GPU e do armazenamento
     downgradePart(result, 'gpu');
     downgradePart(result, 'storage');
   }
@@ -73,7 +73,7 @@ function generateRecommend(budget, usages, platformPref) {
   return { config: result, platform, total: calcTotal(result) };
 }
 
-// 合并多个用途的分配权重
+// Combina os pesos de distribuição de várias finalidades
 function mergeAllocations(usages) {
   if (usages.length === 0) usages = ['office'];
   const merged = [0, 0, 0, 0, 0, 0, 0];
@@ -85,7 +85,7 @@ function mergeAllocations(usages) {
   return merged;
 }
 
-// 在预算内选最优配件
+// Seleciona o melhor componente dentro do orçamento
 function pickBestOption(options, validIndexes, budget) {
   let best = null;
   let bestPrice = 0;
@@ -93,7 +93,7 @@ function pickBestOption(options, validIndexes, budget) {
   for (const idx of validIndexes) {
     if (idx >= options.length) continue;
     const opt = options[idx];
-    // 找价格最接近预算但不超过120%的
+    // Procura o preço mais próximo do orçamento, sem ultrapassar 120% dele
     if (opt.price <= budget * 1.2) {
       if (!best || opt.price > bestPrice) {
         best = opt;
@@ -102,7 +102,7 @@ function pickBestOption(options, validIndexes, budget) {
     }
   }
 
-  // 如果没找到合适的，选最便宜的
+  // Se não encontrar uma opção adequada, seleciona a mais barata
   if (!best) {
     let minPrice = Infinity;
     for (const idx of validIndexes) {
@@ -117,7 +117,7 @@ function pickBestOption(options, validIndexes, budget) {
   return best;
 }
 
-// 降级配件
+// Reduz a categoria de um componente
 function downgradePart(result, key) {
   if (!result[key]) return;
   const options = pcComponents[key].options;
@@ -127,7 +127,7 @@ function downgradePart(result, key) {
   }
 }
 
-// 计算总价
+// Calcula o preço total
 function calcTotal(result) {
   let total = 0;
   for (const [key, opt] of Object.entries(result)) {
@@ -136,7 +136,7 @@ function calcTotal(result) {
   return total;
 }
 
-// ==================== 页面交互 ====================
+// ==================== Interação com a página ====================
 
 function initRecommendPage() {
   const budgetSlider = document.getElementById('budgetSlider');
@@ -146,7 +146,7 @@ function initRecommendPage() {
 
   if (!budgetSlider) return;
 
-  // 检查Crédito pelo PC usado
+  // Verifica o crédito obtido com a avaliação do PC usado
   let tradeinDiscount = 0;
   try {
     const td = JSON.parse(localStorage.getItem('pcBuilder_tradeinDiscount'));
@@ -154,7 +154,7 @@ function initRecommendPage() {
   } catch(e) {}
   window._tradeinDiscount = tradeinDiscount;
 
-  // 显示抵扣提示
+  // Exibe o aviso de desconto
   const discountHint = document.getElementById('tradeinHint');
   if (discountHint) {
     if (tradeinDiscount > 0) {
@@ -195,7 +195,7 @@ function initRecommendPage() {
   });
 }
 
-// 转换配置格式给跑分函数
+// Converte a configuração para o formato usado pela função de pontuação
 function buildConfigToSelected(config) {
   const selected = {};
   for (const [key, opt] of Object.entries(config)) {
@@ -240,16 +240,16 @@ function renderResult(config, total, score, platform) {
     <div class="rec-actions">
       <button class="btn-rebuild" onclick="initRecommendPage(); document.getElementById('btnGenerate').click();"><i data-lucide="refresh-cw" class="icon-sm"></i> Gerar novamente</button>
       <button class="btn-cart-all" onclick="addAllToCart()"><i data-lucide="shopping-cart" class="icon-sm"></i> Adicionar ao carrinho</button>
-      <button class="btn-view3d" onclick="openIn3D()"><i data-lucide="monitor" class="icon-sm"></i> 在3DGabinete中查看</button>
+      <button class="btn-view3d" onclick="openIn3D()"><i data-lucide="monitor" class="icon-sm"></i> Ver no gabinete 3D</button>
     </div>
   `;
 
-  // 存入选中的配置到全局变量供3D跳转
+  // Armazena a configuração selecionada em uma variável global para abrir a visualização 3D
   window._recommendConfig = buildConfigToSelected(config);
 }
 
 
-// 一键添加所有配件到Carrinho
+// Adiciona todos os componentes ao carrinho
 function addAllToCart() {
   if (!window._recommendConfig) return;
   var icons = { cpu:'cpu', gpu:'gamepad-2', motherboard:'layout-template', ram:'memory-stick', storage:'hard-drive', psu:'plug-zap', case:'monitor', cooler:'fan' };
