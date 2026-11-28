@@ -1,41 +1,41 @@
 // ============================================================
-// 台式电脑配件数据库 - 小白装机指南
+// Banco de dados de componentes para PC — guia para iniciantes
 // ============================================================
 
 const pcComponents = {
 
-  // ==================== 机箱 ====================
+  // ==================== Gabinete ====================
   case: {
     id: 'case',
     name: 'Gabinete',
     icon: 'monitor',
     shortName: 'Gabinete',
     position: { top: '5%', left: '5%', width: '88%', height: '85%' },
-    description: '机箱是所有配件的"房子"。它不仅决定电脑的外观颜值，更影响散热效果、噪音控制和未来的升级空间。选机箱是装机的第一步，因为机箱大小决定了能装多大的主板、多长的显卡、多大的散热器。',
+    description: 'O gabinete é a "casa" de todos os componentes. Além de definir a aparência do computador, ele influencia a refrigeração, o ruído e as possibilidades de upgrade. A escolha do gabinete é o primeiro passo da montagem, pois suas dimensões determinam o tamanho da placa-mãe, o comprimento da placa de vídeo e a altura do cooler que podem ser instalados.',
     specs: [
-      ['尺寸规格','ATX / M-ATX / ITX，决定能装什么尺寸的主板'],
-      ['支持主板','E-ATX / ATX / M-ATX / ITX，向下兼容'],
-      ['显卡限长','机箱能塞下的显卡最大长度（mm）'],
-      ['散热器限高','风冷散热器能装多高（mm），水冷看冷排位'],
-      ['风扇位数量','能装几个风扇，影响散热能力'],
-      ['板材材质','SPCC冷轧钢 / SECC镀锌钢 / SGCC热浸镀锌钢 / 铝镁合金'],
-      ['板材厚度','建议≥0.6mm，越厚越结实越静音'],
+      ['Formato','ATX / M-ATX / ITX: determina quais tamanhos de placa-mãe são compatíveis'],
+      ['Placas-mãe compatíveis','E-ATX / ATX / M-ATX / ITX, com compatibilidade retroativa'],
+      ['Comprimento máximo da GPU','Comprimento máximo da placa de vídeo que cabe no gabinete (mm)'],
+      ['Altura máxima do cooler','Altura máxima para air coolers (mm); em water coolers, verifique o espaço para o radiador'],
+      ['Quantidade de posições para ventoinhas','Número de ventoinhas que podem ser instaladas, influenciando a refrigeração'],
+      ['Material da estrutura','Aço laminado a frio SPCC / aço galvanizado SECC / aço galvanizado a quente SGCC / liga de alumínio e magnésio'],
+      ['Espessura da chapa','Recomenda-se ≥ 0,6 mm; quanto mais espessa, mais rígida e silenciosa a estrutura'],
     ],
     knowledge: [
       {
-        title: '一、从体型上分类',
-        text: '机箱从体型上分为四种：全塔式、中塔式、小塔式、迷你式。',
-        example: '全塔式：尺寸最大（高>55cm），兼容性最强，E-ATX到ITX主板通吃，可以装360/420水冷。\n中塔式：最常见的尺寸（高45-52cm），兼容性也很好，大多数ATX/M-ATX主板都能装。市售80%的机箱都是这个尺寸。\n小塔式（M-ATX机箱）：尺寸较小（高35-40cm），对硬件有一定要求，显卡不能太长。\n迷你式（ITX机箱）：最小（高<35cm），只能装ITX主板、下压式散热器、SFX小电源。适合桌面空间有限的用户。'
+        title: '1. Classificação por tamanho',
+        text: 'Os gabinetes são divididos em quatro categorias por tamanho: full tower, mid-tower, mini-tower e mini-ITX.',
+        example: 'Full tower: maior tamanho (altura acima de 55 cm), ampla compatibilidade; aceita placas E-ATX até ITX e radiadores de water cooler de 360/420 mm.\nMid-tower: tamanho mais comum (45 a 52 cm de altura), boa compatibilidade com a maioria das placas ATX/M-ATX. Cerca de 80% dos gabinetes vendidos pertencem a essa categoria.\nMini-tower (gabinete M-ATX): menor (35 a 40 cm de altura), exige atenção às dimensões dos componentes, especialmente ao comprimento da placa de vídeo.\nMini-ITX: o menor formato (menos de 35 cm de altura), geralmente aceita apenas placas ITX, coolers de perfil baixo e fontes SFX. Ideal para espaços limitados.'
       },
       {
-        title: '二、从主板支持度上分类',
-        text: '机箱的"规格"本质上就是看它能装什么尺寸的主板。ATX机箱可以装ATX、M-ATX、ITX主板（向下兼容）。但M-ATX机箱装不了ATX主板——板子太大放不进去。',
-        example: '全塔、中塔 → ATX机箱（兼容ATX/M-ATX/ITX）\n小塔 → M-ATX机箱（兼容M-ATX/ITX）\n迷你 → ITX机箱（仅ITX）'
+        title: '2. Classificação por compatibilidade com placas-mãe',
+        text: 'A especificação de um gabinete indica, essencialmente, quais tamanhos de placa-mãe ele comporta. Um gabinete ATX também aceita placas M-ATX e ITX. Já um gabinete M-ATX não comporta uma placa ATX, pois ela é grande demais.',
+        example: 'Full tower e mid-tower → gabinete ATX (compatível com ATX/M-ATX/ITX)\nMini-tower → gabinete M-ATX (compatível com M-ATX/ITX)\nMini-ITX → gabinete ITX (somente ITX)'
       },
       {
-        title: '三、选购机箱看哪些方面',
-        text: '1. 预算：200元以内也有很多好机箱（如鑫谷无尽版Pro、先马平头哥）；300-500元是主流甜点区间（联力、追风者、恩杰等品牌的入门款）。\n2. 板材材质：SPCC（冷轧碳钢）是最常见的；SECC/SGCC（镀锌钢）防锈更好；高端机箱用铝镁合金（更轻更美观）。\n3. 板材厚度：建议≥0.6mm。太薄的机箱容易共振产生噪音，手感也差。\n4. 散热兼容性：风冷看"散热器限高"参数；水冷看冷排位（240/280/360）。\n5. 风道设计：记住"热空气上升，冷空气下降"。好的风道是前进风+后出风+上出风。下置电源独立风道是目前主流。\n6. 侧透面板：钢化玻璃（质感好但小心碎裂）vs 亚克力（轻便不易碎但易划伤）。玻璃侧板建议贴保护膜。',
-        example: '举个栗子：联力 LANCOOL 216（约499元）是目前500元价位的散热标杆，前面预装2个16cm大风扇+后面1个14cm风扇，风道优秀，显卡限长392mm几乎能装所有显卡。而追风者G360A（约399元）主打高颜值ARGB，自带3个RGB风扇'
+        title: '3. O que considerar ao comprar um gabinete',
+        text: '1. Orçamento: há bons gabinetes por menos de ¥200, como o Segotep Endless Pro e o SAMA Flathead. Entre ¥300 e ¥500 está a faixa intermediária, com modelos de entrada de marcas como Lian Li, Phanteks e NZXT.\n2. Material: SPCC (aço-carbono laminado a frio) é o mais comum; SECC/SGCC (aço galvanizado) oferece maior resistência à corrosão; modelos premium usam ligas de alumínio e magnésio, mais leves e elegantes.\n3. Espessura: recomenda-se pelo menos 0,6 mm. Chapas muito finas podem vibrar, gerar ruído e transmitir sensação de baixa qualidade.\n4. Compatibilidade de refrigeração: para air coolers, confira a altura máxima; para water coolers, verifique os espaços para radiadores de 240/280/360 mm.\n5. Fluxo de ar: lembre-se de que o ar quente sobe e o frio desce. Um bom fluxo costuma usar entrada frontal e exaustão traseira e superior. Compartimento inferior independente para a fonte é atualmente comum.\n6. Painel lateral: vidro temperado tem melhor acabamento, mas pode quebrar; acrílico é leve e resistente a impactos, porém risca com facilidade. Considere uma película protetora para o vidro.',
+        example: 'Por exemplo: o Lian Li LANCOOL 216 (cerca de ¥499) é uma referência em refrigeração na faixa de ¥500. Vem com duas ventoinhas frontais de 16 cm e uma traseira de 14 cm, tem ótimo fluxo de ar e suporta placas de vídeo de até 392 mm. Já o Phanteks G360A (cerca de ¥399) aposta no visual ARGB e inclui três ventoinhas RGB.'
       }
     ],
     options: [
@@ -70,30 +70,30 @@ const pcComponents = {
     icon: 'cpu',
     shortName: 'CPU',
     position: { top: '18%', left: '42%', width: '14%', height: '12%' },
-    description: 'CPU是电脑的"大脑"，所有的计算、指令处理都由它完成。CPU性能直接决定电脑的反应速度和多任务处理能力。目前消费级CPU市场由Intel和AMD两家主导，各有优劣。',
+    description: 'A CPU é o "cérebro" do computador: todos os cálculos e o processamento de instruções passam por ela. Seu desempenho influencia diretamente a velocidade de resposta e a capacidade de executar várias tarefas ao mesmo tempo. O mercado de CPUs para consumidores é dominado principalmente por Intel e AMD, cada uma com vantagens e desvantagens.',
     specs: [
-      ['核心数','物理核心数量，越多多任务越强。办公4核够，游戏6-8核，生产力12核起'],
-      ['线程数','逻辑处理器数量（超线程技术），通常是核心数×2'],
-      ['主频/睿频','基础频率（日常运行）和最大加速频率（高负载时自动提升）'],
-      ['制程工艺','纳米数越小越好（如4nm比7nm先进），决定功耗和发热'],
-      ['缓存(L3)','CPU内部的高速存储区，越大对游戏提升越明显'],
-      ['功耗(TDP)','散热器需要能压住的热量，单位瓦(W)'],
-      ['接口类型','Intel用LGA1700（12-14代），AMD用AM5（7000系起）'],
+      ['Núcleos','Quantidade de núcleos físicos. Mais núcleos favorecem multitarefa: 4 para escritório, 6 a 8 para jogos e 12 ou mais para produtividade pesada'],
+      ['Threads','Quantidade de processadores lógicos (tecnologia de multithreading); normalmente, o dobro do número de núcleos'],
+      ['Frequência base / turbo','Frequência normal de operação e frequência máxima atingida automaticamente sob carga'],
+      ['Processo de fabricação','Em geral, quanto menor o número em nanômetros, mais avançado o processo (4 nm é mais moderno que 7 nm); influencia consumo e temperatura'],
+      ['Cache (L3)','Memória de alta velocidade integrada à CPU; maior capacidade pode beneficiar especialmente os jogos'],
+      ['Consumo (TDP)','Referência para dimensionar a refrigeração necessária, expressa em watts (W)'],
+      ['Soquete','Intel usa LGA1700 (12ª a 14ª geração); AMD usa AM5 (a partir da série 7000)'],
     ],
     knowledge: [
       {
-        title: '一、Intel vs AMD 怎么选？',
-        text: 'Intel（酷睿系列）：单核性能强，游戏帧数略高，软件兼容性好。目前主流是14代（i3/i5/i7/i9）。\nAMD（锐龙系列）：多核性能强，性价比高，功耗低。7000系列后用AM5接口，战未来。X3D系列（如7800X3D）游戏性能极强。',
-        example: '办公/上网课：i3-14100F（¥699）或 R5 7500F（¥899）完全够用\n游戏为主：i5-14600KF（¥1699）或 R7 7800X3D（¥2899）是目前游戏性价比最高的两颗U\n视频剪辑/3D渲染：i7-14700KF（¥2599）的多核性能非常强\n专业工作站：i9-14900K（¥4299）或 R9 7950X（¥3599）'
+        title: '1. Intel ou AMD: qual escolher?',
+        text: 'Intel (linha Core): forte desempenho por núcleo, costuma apresentar taxas de quadros ligeiramente maiores em jogos e ampla compatibilidade de software. A linha principal inclui a 14ª geração (i3/i5/i7/i9).\nAMD (linha Ryzen): forte desempenho multicore, bom custo-benefício e menor consumo em vários modelos. A partir da série 7000, utiliza o soquete AM5. Os modelos X3D, como o 7800X3D, têm excelente desempenho em jogos.',
+        example: 'Escritório e aulas on-line: i3-14100F (¥699) ou R5 7500F (¥899) são suficientes.\nPrincipalmente jogos: i5-14600KF (¥1.699) ou R7 7800X3D (¥2.899) são opções fortes para jogos.\nEdição de vídeo e renderização 3D: i7-14700KF (¥2.599) oferece ótimo desempenho multicore.\nEstação de trabalho profissional: i9-14900K (¥4.299) ou R9 7950X (¥3.599).'
       },
       {
-        title: '二、CPU型号怎么看？',
-        text: 'Intel命名规则：以"i5-14600KF"为例——i5是级别（i3入门/i5主流/i7高端/i9旗舰），14代表第14代，600是具体型号，K代表可超频，F代表无核显（必须配独立显卡）。\nAMD命名规则：以"R7 7800X3D"为例——R7是级别（R5主流/R7高端/R9旗舰），7代表第7代，800是具体型号，X代表高频版，3D代表堆叠缓存（游戏特化）。',
-        example: '注意：Intel的F后缀CPU不带核显，如果你不买独立显卡就没画面输出！如果只是办公用，买带核显的版本（如i5-14600K不带F）可以省显卡钱。'
+        title: '2. Como interpretar os modelos de CPU?',
+        text: 'Intel: usando "i5-14600KF" como exemplo, i5 indica a categoria (i3 entrada, i5 intermediária, i7 avançada, i9 topo de linha), 14 indica a 14ª geração, 600 identifica o modelo, K indica suporte a overclock e F indica ausência de vídeo integrado (exige placa de vídeo dedicada).\nAMD: em "R7 7800X3D", R7 indica a categoria (R5 intermediária, R7 avançada, R9 topo de linha), 7 indica a geração, 800 identifica o modelo, X indica uma versão de frequência elevada e 3D indica cache empilhado, otimizado para jogos.',
+        example: 'Atenção: CPUs Intel com sufixo F não têm vídeo integrado. Sem uma placa de vídeo dedicada, não haverá imagem. Para uso de escritório, uma versão com vídeo integrado, como o i5-14600K sem F, pode dispensar a compra de uma GPU.'
       },
       {
-        title: '三、选购CPU的注意事项',
-        text: '1. CPU和主板接口必须匹配！Intel 12-14代用LGA1700接口配600/700系主板；AMD 7000系用AM5接口配600系主板。买错接口根本装不上！\n2. 散片 vs 盒装：散片便宜100-300元但没有原装散热器和官方保修（店保）。盒装贵但有3年官方质保。\n3. 带K的Intel CPU建议配Z系列主板才能超频，配B系列主板虽然能用但浪费了超频能力。\n4. 功耗越高的CPU，散热器和电源都要跟着升级。i9级别建议上360水冷+850W以上电源。'
+        title: '3. Cuidados ao comprar uma CPU',
+        text: '1. O soquete da CPU precisa ser compatível com a placa-mãe. Intel de 12ª a 14ª geração usa LGA1700 com placas das séries 600/700; AMD série 7000 usa AM5 com placas da série 600. Um soquete incompatível impede a instalação.\n2. Versão OEM (avulsa) ou box: a versão avulsa costuma ser ¥100 a ¥300 mais barata, mas não inclui cooler original nem garantia oficial do fabricante; a versão box é mais cara e geralmente tem três anos de garantia oficial.\n3. CPUs Intel com K combinam melhor com placas Z, que permitem overclock. Em placas B funcionam, mas o potencial de overclock não é aproveitado.\n4. CPUs de maior consumo exigem cooler e fonte adequados. Para modelos da categoria i9, considere water cooler de 360 mm e fonte de 850 W ou superior.'
       }
     ],
     options: [
@@ -130,29 +130,29 @@ const pcComponents = {
     icon: 'gamepad-2',
     shortName: 'Placa de vídeo',
     position: { top: '38%', left: '38%', width: '22%', height: '10%' },
-    description: '显卡负责处理所有的图像和画面输出。游戏画面的流畅度、画质高低、视频渲染速度，几乎全看显卡。显卡是装机中预算占比最大（通常30%-50%）的配件，也是溢价最严重的配件。',
+    description: 'A placa de vídeo processa as imagens e gera a saída visual do computador. A fluidez e a qualidade gráfica dos jogos e a velocidade de renderização de vídeos dependem muito dela. É normalmente um dos componentes que mais consomem o orçamento da montagem (cerca de 30% a 50%) e também um dos que apresentam maior sobrepreço.',
     specs: [
-      ['显存(VRAM)','显卡专用的高速内存，越大越能处理高分辨率和高画质'],
-      ['CUDA核心/流处理器','显卡的"小工"，数量越多并行处理能力越强'],
-      ['核心频率','显卡芯片的运行速度，越高越快'],
-      ['显存位宽','数据通道宽度，影响高分辨率下的性能'],
-      ['功耗(TGP)','满载时消耗的功率，决定需要多大的电源'],
-      ['尺寸','显卡长度+厚度，得看机箱能不能塞下'],
+      ['Memória de vídeo (VRAM)','Memória dedicada da GPU; maior capacidade ajuda a lidar com resoluções e qualidade gráfica mais altas'],
+      ['Núcleos CUDA / processadores de fluxo','Unidades de processamento da GPU; quanto mais, maior a capacidade de processamento paralelo'],
+      ['Frequência do núcleo','Velocidade de operação do chip gráfico; em geral, frequências maiores oferecem mais desempenho'],
+      ['Largura do barramento de memória','Largura do caminho de dados da memória, que influencia o desempenho em resoluções elevadas'],
+      ['Consumo (TGP)','Potência consumida sob carga máxima, importante para dimensionar a fonte'],
+      ['Dimensões','Comprimento e espessura da placa de vídeo; verifique se cabem no gabinete'],
     ],
     knowledge: [
       {
-        title: '一、NVIDIA vs AMD 显卡怎么选？',
-        text: 'NVIDIA（N卡）：目前市场主导者。优势在于光追性能强、DLSS技术（AI补帧）、CUDA生态（AI/3D渲染软件的首选）、驱动稳定。RTX 40系列是目前主流。\nAMD（A卡）：性价比更高，同价位显存更大。优势在于光栅化性能（传统游戏）、大显存。RX 7000系列是目前主流。',
-        example: '1080P游戏：RTX 4060（¥2399）完全够了，大部分游戏高画质60帧以上\n2K游戏：RTX 4060 Ti（¥3299）或 RX 7700 XT（¥2999）\n4K游戏：RTX 4070 Super（¥4799）起步，最好上RTX 4070 Ti Super\nAI画图/3D渲染：必须N卡！RTX 4060 Ti 16GB版性价比高\n纯办公看剧：不需要独立显卡，CPU自带核显就够了'
+        title: '1. NVIDIA ou AMD: qual placa de vídeo escolher?',
+        text: 'NVIDIA (GeForce): líder de mercado. Seus pontos fortes incluem ray tracing, DLSS (geração de quadros com IA), ecossistema CUDA (muito usado em IA e renderização 3D) e drivers amplamente compatíveis. A série RTX 40 é uma das principais linhas do mercado.\nAMD (Radeon): costuma oferecer bom custo-benefício e mais VRAM na mesma faixa de preço. Destaca-se no desempenho de rasterização (jogos tradicionais). A série RX 7000 é uma das principais linhas.',
+        example: 'Jogos em 1080p: RTX 4060 (¥2.399) é suficiente para muitos jogos em qualidade alta e acima de 60 FPS.\nJogos em 1440p: RTX 4060 Ti (¥3.299) ou RX 7700 XT (¥2.999).\nJogos em 4K: considere a partir da RTX 4070 Super (¥4.799), preferencialmente uma RTX 4070 Ti Super.\nIA generativa e renderização 3D: placas NVIDIA são frequentemente preferidas pela compatibilidade CUDA; a RTX 4060 Ti de 16 GB pode ser interessante.\nEscritório e vídeos: uma GPU dedicada pode ser desnecessária; o vídeo integrado da CPU pode ser suficiente.'
       },
       {
-        title: '二、显卡型号怎么看？',
-        text: 'NVIDIA：以"RTX 4070 Super"为例。RTX代表支持光追，40代表第4代，70代表级别（50入门/60主流/70高端/80旗舰/90卡皇），Super是中期加强版（性能比普通版高约15%）。Ti也是加强版，Ti Super是进一步加强。\nAMD：以"RX 7700 XT"为例。RX代表消费级显卡，7代表第7代，700是具体型号，XT是加强版。',
-        example: '坑点提醒：别买RTX 3050/3060了（库存清仓价还不低），同价位不如买4060。也别买RX 6500 XT这种阉割卡，显存只有4GB，现在很多游戏都不够了。'
+        title: '2. Como interpretar os modelos de placa de vídeo?',
+        text: 'NVIDIA: em "RTX 4070 Super", RTX indica suporte a ray tracing, 40 identifica a geração, 70 indica a categoria (50 entrada, 60 intermediária, 70 avançada, 80 topo de linha e 90 entusiasta), e Super identifica uma versão aprimorada. Ti também indica uma versão aprimorada; Ti Super representa um nível adicional.\nAMD: em "RX 7700 XT", RX identifica a linha Radeon para consumidores, 7 indica a geração, 700 identifica o modelo e XT indica uma versão aprimorada.',
+        example: 'Atenção: compare preços e desempenho antes de comprar modelos de gerações anteriores, como RTX 3050/3060; uma RTX 4060 pode ser melhor negócio dependendo do preço. Evite também versões muito limitadas, como a RX 6500 XT de 4 GB, cuja VRAM pode ser insuficiente em jogos atuais.'
       },
       {
-        title: '三、选购显卡的注意事项',
-        text: '1. 显存大小很重要！2026年了，1080P游戏建议8GB起步，2K建议12GB，4K建议16GB以上。\n2. 同一芯片不同品牌（华硕/微星/技嘉/七彩虹等）性能差距很小（3%以内），价差主要在散热和做工。丐版和旗舰版游戏帧数基本一样。\n3. 显卡尺寸要量好！很多三风扇显卡长度超过33cm，小机箱根本塞不下。买之前一定查"显卡限长"参数。\n4. 电源要留余量！显卡满载功耗+CPU满载功耗+150W余量=电源最低瓦数。\n5. 京东自营/天猫旗舰店买的显卡有3年质保，二手矿卡风险大，小白不建议碰二手显卡。'
+        title: '3. Cuidados ao comprar uma placa de vídeo',
+        text: '1. A quantidade de VRAM importa. Como referência para jogos em 2026, considere 8 GB ou mais para 1080p, 12 GB para 1440p e 16 GB ou mais para 4K.\n2. Placas com o mesmo chip, mas de fabricantes diferentes (ASUS, MSI, Gigabyte, Colorful etc.), costumam ter diferenças pequenas de desempenho; a variação de preço está mais ligada à refrigeração e à construção.\n3. Confira as dimensões: muitas placas com três ventoinhas passam de 33 cm e não cabem em gabinetes compactos. Consulte o comprimento máximo de GPU suportado.\n4. Dimensione a fonte com margem: consumo máximo da GPU + consumo máximo da CPU + cerca de 150 W de reserva.\n5. Verifique a garantia e a procedência. Placas usadas para mineração podem apresentar riscos; compradores iniciantes devem ter cautela com o mercado de usados.'
       }
     ],
     options: [
