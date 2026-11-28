@@ -4,7 +4,7 @@
 
 // Estratégia de distribuição do orçamento (percentuais)：[CPU, GPU, Placa-mãe, Memória RAM, Armazenamento, Fonte de alimentação, Gabinete]
 const BUDGET_ALLOC = {
-  'office':     [28, 0,  14, 13, 18, 11, 6],  // Escritório e multimídia（核显 )
+  'office':     [28, 0,  14, 13, 18, 11, 6],  // Escritório e multimídia (gráficos integrados)
   'light-game': [20, 32, 12, 11, 13, 10, 2],  // Jogos leves
   'aaa-game':   [18, 40, 10, 10, 10, 10, 2],  // 3AJogos AAA
   'video':      [28, 26, 12, 15, 10, 7,  2],  // Edição de vídeo
