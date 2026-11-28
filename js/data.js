@@ -534,10 +534,10 @@ const pcComponents = {
   }
 };
 
-// 部件分类顺序
+// Ordem de exibição das categorias de componentes
 const componentOrder = ['case', 'cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'cooler', 'fan'];
 
-// ==================== 鲁大师跑分估算 ====================
+// ==================== Estimativa de pontuação do Ludashi ====================
 function estimateLudashiScore(selectedComponents) {
   let totalScore = 0;
   let cpuScore = 0, gpuScore = 0, ramScore = 0, storageScore = 0, otherScore = 0;
@@ -564,15 +564,15 @@ function estimateLudashiScore(selectedComponents) {
   const otherWan = Math.round(otherScore / 10000);
 
   let level, comment;
-  if (totalWan >= 200) { level = '旗舰级'; comment = '畅玩4K大作，专业生产力工具无压力！'; }
-  else if (totalWan >= 150) { level = '高端级'; comment = '2K高画质通吃，3A大作流畅无比！'; }
-  else if (totalWan >= 110) { level = '主流级'; comment = '1080P游戏无压力，日常办公影音飞起！'; }
-  else if (totalWan >= 80) { level = '入门级'; comment = '轻度游戏办公，够用就好！'; }
-  else { level = '基础级'; comment = '日常上网看剧，轻松应对。'; }
+  if (totalWan >= 200) { level = 'Topo de linha'; comment = 'Executa jogos exigentes em 4K e aplicações profissionais com folga.'; }
+  else if (totalWan >= 150) { level = 'Avançado'; comment = 'Excelente para jogos em 1440p com alta qualidade e títulos AAA.'; }
+  else if (totalWan >= 110) { level = 'Intermediário'; comment = 'Boa experiência em jogos em 1080p, escritório e entretenimento.'; }
+  else if (totalWan >= 80) { level = 'Entrada'; comment = 'Adequado para jogos leves e tarefas de escritório.'; }
+  else { level = 'Básico'; comment = 'Ideal para navegação na internet e reprodução de vídeos.'; }
 
   return {
     totalWan, cpuWan, gpuWan, ramWan, diskWan, otherWan,
     level, comment,
-    breakdown: `处理器 ${cpuWan}万分 | 显卡 ${gpuWan}万分 | 内存 ${ramWan}万分 | 硬盘 ${diskWan}万分 | 其他 ${otherWan}万分`
+    breakdown: `Processador ${cpuWan} × 10 mil pontos | Placa de vídeo ${gpuWan} × 10 mil pontos | Memória RAM ${ramWan} × 10 mil pontos | Armazenamento ${diskWan} × 10 mil pontos | Outros ${otherWan} × 10 mil pontos`
   };
 }
