@@ -345,7 +345,7 @@ window.handleRegEmail = async function(e) {
   if (error) {
     setMsg('regEmailMsg', error.message.includes('already registered') ? 'Este e-mail já está cadastrado' : error.message, 'error');
   } else if (data.user?.identities?.length === 0) {
-    setMsg('regEmailMsg', 'Este e-mail já está cadastrado，请直接Entrar', 'error');
+    setMsg('regEmailMsg', 'Este e-mail já está cadastrado. Faça login.', 'error');
   } else {
     setMsg('regEmailMsg', 'Cadastro realizado com sucesso! Redirecionando...', 'success');
     redirectAfterLogin();
@@ -378,7 +378,7 @@ window.handleRegPhone = async function(e) {
   if (error) {
     setMsg('regPhoneMsg', error.message.includes('already registered') ? 'Este celular já está cadastrado' : error.message, 'error');
   } else if (data.user?.identities?.length === 0) {
-    setMsg('regPhoneMsg', 'Este celular já está cadastrado，请直接Entrar', 'error');
+    setMsg('regPhoneMsg', 'Este celular já está cadastrado. Faça login.', 'error');
   } else {
     // Save phone to profiles
     try {
