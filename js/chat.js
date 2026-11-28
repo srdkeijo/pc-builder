@@ -1,6 +1,6 @@
 // ============================================================
 // PC Builder - janela flutuante de atendimento
-// 自执行，只需在页面加一行 <script src="js/chat.js"></script>
+// Execução automática: basta adicionar uma linha <script src="js/chat.js"></script>
 // ============================================================
 (function(){
   const STORAGE_KEY = 'pcBuilder_chatHistory';
