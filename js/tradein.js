@@ -302,10 +302,10 @@ function bindEvents() {
       state.laptopModel = null; state.laptopTier = null;
       const modelData = LAPTOP_DATA[this.value];
       const modelSel = document.getElementById('modelSelect');
-      modelSel.innerHTML = '<option value="">选择型号</option>' +
+      modelSel.innerHTML = '<option value="">Selecione o modelo</option>' +
         (modelData ? Object.keys(modelData.models).map(m => `<option value="${m}">${m}</option>`).join('') : '');
       modelSel.disabled = !modelData;
-      document.getElementById('storageSelect').innerHTML = '<option value="">选择配置</option>';
+      document.getElementById('storageSelect').innerHTML = '<option value="">Selecione a configuração</option>';
       document.getElementById('storageSelect').disabled = true;
       updatePrice();
     }
@@ -317,7 +317,7 @@ function bindEvents() {
       state.laptopTier = null;
       const modelData = LAPTOP_DATA[state.laptopBrand]?.models[this.value];
       const storageSel = document.getElementById('storageSelect');
-      storageSel.innerHTML = '<option value="">选择配置</option>' +
+      storageSel.innerHTML = '<option value="">Selecione a configuração</option>' +
         (modelData ? Object.keys(modelData.tiers).map(t => `<option value="${t}">${t}（¥${modelData.tiers[t]}）</option>`).join('') : '');
       storageSel.disabled = !modelData;
       updatePrice();
@@ -466,7 +466,7 @@ function confirmRecycle() {
   localStorage.setItem('pcBuilder_recycleOrders', JSON.stringify(orders));
   saveDiscount(window._currentEstimate);
   document.getElementById('recycleModal').style.display = 'none';
-  alert('Agendamento realizado! A equipe irá buscar o equipamento em ' + date + ' 上门取件');
+  alert('Agendamento realizado! A equipe irá buscar o equipamento em ' + date + ' — retirada do equipamento no endereço informado');
 }
 
 function saveDiscount(amount) {
