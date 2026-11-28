@@ -1,9 +1,9 @@
 // ============================================================
-// 装机大师 - 旧机在线估价 (极简黑白风 · 电脑专用)
+// PC Builder - avaliação online de equipamentos usados (interface minimalista em preto e branco)
 // ============================================================
 const STORAGE_KEY = 'pcBuilder_tradeinDiscount';
 
-// ======== 笔记本估价数据 ========
+// ======== Dados de avaliação de notebooks ========
 const LAPTOP_DATA = {
   'Apple': {
     models: {
@@ -88,8 +88,8 @@ const LAPTOP_DATA = {
   },
 };
 
-// ======== 台式机逐配件估价 ========
-// 复用 pcComponents 中的配件数据（最低价格作为基准）
+// ======== Avaliação de desktops por componente ========
+// Reutiliza os dados de pcComponents, usando o menor preço como referência
 function getDesktopParts() {
   if (typeof pcComponents === 'undefined') return [];
   const keys = ['cpu','gpu','motherboard','ram','storage','psu','case','cooler'];
@@ -104,22 +104,22 @@ function getDesktopParts() {
   }).filter(Boolean);
 }
 
-// 成色系数
+// Fatores de conservação
 const DEPRECIATION = [
-  { id:'like-new', label:'几乎全新', desc:'仅拆封/使用少于3个月', factor:0.85 },
-  { id:'good',     label:'良好',     desc:'正常使用痕迹，1-2年', factor:0.65 },
-  { id:'fair',     label:'一般',     desc:'明显使用痕迹，2-4年', factor:0.45 },
-  { id:'old',      label:'老旧',     desc:'严重磨损，4年以上', factor:0.25 },
+  { id:'like-new', label:'Quase novo', desc:'Apenas aberto ou usado por menos de 3 meses', factor:0.85 },
+  { id:'good',     label:'Bom', desc:'Marcas normais de uso, de 1 a 2 anos', factor:0.65 },
+  { id:'fair',     label:'Regular', desc:'Marcas visíveis de uso, de 2 a 4 anos', factor:0.45 },
+  { id:'old',      label:'Antigo', desc:'Desgaste acentuado, mais de 4 anos de uso', factor:0.25 },
 ];
 
-// ======== 状态 ========
+// ======== Estado ========
 let state = {
   deviceType: null,
-  // 笔记本
+  // Notebook
   laptopBrand: null, laptopModel: null, laptopTier: null,
-  // 台式机
+  // Desktop
   desktopParts: {}, // { cpu: {name, price, condition}, gpu: {...}, ... }
-  // 通用
+  // Geral
   overallCondition: null,
   functionalPassed: {},
 };
@@ -134,8 +134,8 @@ function initTradeinPage() {
 
 function buildDeviceTypeOptions() {
   document.getElementById('deviceTypeGroup').innerHTML = `
-    <button class="til-opt" data-type="desktop" onclick="selectDeviceType('desktop')">🖥️ 台式机</button>
-    <button class="til-opt" data-type="laptop" onclick="selectDeviceType('laptop')">💻 笔记本</button>
+    <button class="til-opt" data-type="desktop" onclick="selectDeviceType('desktop')">🖥️ Desktop</button>
+    <button class="til-opt" data-type="laptop" onclick="selectDeviceType('laptop')">💻 Notebook</button>
   `;
 }
 
@@ -151,16 +151,16 @@ function buildConditionOptions() {
 function buildFunctionalOptions() {
   document.getElementById('functionalGroup').innerHTML = `
     <label class="til-func-item" id="funcItem-normal">
-      <input type="checkbox" onchange="toggleFunctional('normal', this.checked)"><span class="til-func-check"></span><span>可正常开机运行</span>
+      <input type="checkbox" onchange="toggleFunctional('normal', this.checked)"><span class="til-func-check"></span><span>Liga e funciona normalmente</span>
     </label>
     <label class="til-func-item" id="funcItem-screen">
-      <input type="checkbox" onchange="toggleFunctional('screen', this.checked)"><span class="til-func-check"></span><span>屏幕/显示器正常</span>
+      <input type="checkbox" onchange="toggleFunctional('screen', this.checked)"><span class="til-func-check"></span><span>Tela/monitor funcionando normalmente</span>
     </label>
     <label class="til-func-item" id="funcItem-noise">
-      <input type="checkbox" onchange="toggleFunctional('noise', this.checked)"><span class="til-func-check"></span><span>无异常噪音/过热</span>
+      <input type="checkbox" onchange="toggleFunctional('noise', this.checked)"><span class="til-func-check"></span><span>Sem ruídos anormais ou superaquecimento</span>
     </label>
     <label class="til-func-item" id="funcItem-ports">
-      <input type="checkbox" onchange="toggleFunctional('ports', this.checked)"><span class="til-func-check"></span><span>接口全部可用</span>
+      <input type="checkbox" onchange="toggleFunctional('ports', this.checked)"><span class="til-func-check"></span><span>Todas as portas e conexões funcionando</span>
     </label>
   `;
 }
@@ -185,31 +185,31 @@ function selectDeviceType(type) {
   updatePrice();
 }
 
-// ======== 笔记本步骤 ========
+// ======== Etapas para notebook ========
 function buildLaptopStep() {
-  document.getElementById('stepBrand').querySelector('.til-step-title').textContent = '选择品牌 / 型号 / 配置';
+  document.getElementById('stepBrand').querySelector('.til-step-title').textContent = 'Selecione marca / modelo / configuração';
   const brandSel = document.getElementById('brandSelect');
   const modelSel = document.getElementById('modelSelect');
   const storageSel = document.getElementById('storageSelect');
   brandSel.style.display = ''; modelSel.style.display = ''; storageSel.style.display = '';
-  brandSel.innerHTML = '<option value="">选择品牌</option>' +
+  brandSel.innerHTML = '<option value="">Selecione a marca</option>' +
     Object.keys(LAPTOP_DATA).map(b => `<option value="${b}">${b}</option>`).join('');
   brandSel.disabled = false;
-  document.getElementById('modelSelect').innerHTML = '<option value="">选择型号</option>';
+  document.getElementById('modelSelect').innerHTML = '<option value="">Selecione o modelo</option>';
   document.getElementById('modelSelect').disabled = true;
-  document.getElementById('storageSelect').innerHTML = '<option value="">选择配置</option>';
+  document.getElementById('storageSelect').innerHTML = '<option value="">Selecione a configuração</option>';
   document.getElementById('storageSelect').disabled = true;
-  // 移除台式机多余元素
+  // Remove elementos específicos do desktop
   const extra = document.getElementById('storageSelect2');
   if (extra) extra.remove();
   const partsDiv = document.getElementById('desktopPartsArea');
   if (partsDiv) partsDiv.remove();
 }
 
-// ======== 台式机步骤：逐配件选择 ========
+// ======== Etapas para desktop: seleção por componente ========
 function buildDesktopStep() {
-  document.getElementById('stepBrand').querySelector('.til-step-title').textContent = '选择配件并评估成色';
-  // 隐藏原有下拉
+  document.getElementById('stepBrand').querySelector('.til-step-title').textContent = 'Selecione os componentes e avalie o estado de conservação';
+  // Oculta os menus suspensos originais
   document.getElementById('brandSelect').style.display = 'none';
   document.getElementById('modelSelect').style.display = 'none';
   document.getElementById('storageSelect').style.display = 'none';
@@ -217,7 +217,7 @@ function buildDesktopStep() {
   document.getElementById('modelSelect').disabled = true;
   document.getElementById('storageSelect').disabled = true;
 
-  // 构建配件清单
+  // Monta a lista de componentes
   const parts = getDesktopParts();
   let html = '<div id="desktopPartsArea" class="til-parts-list">';
   parts.forEach(part => {
@@ -232,14 +232,14 @@ function buildDesktopStep() {
         <span class="til-part-icon"><i data-lucide="${part.icon}" style="width:18px;height:18px;"></i></span>
         <div class="til-part-info">
           <div class="til-part-name">${part.name}</div>
-          <div class="til-part-base">基准价 ￥${cheapest.price.toLocaleString()} 起</div>
+          <div class="til-part-base">A partir de ¥${cheapest.price.toLocaleString()}</div>
         </div>
         <select class="til-select til-part-model" id="partModel-${part.key}" data-key="${part.key}" onchange="updateDesktopPartModel('${part.key}')" disabled style="flex:1;max-width:260px;">
-          <option value="">型号</option>
+          <option value="">Modelo</option>
           ${part.options.map(o => `<option value="${o.name}" data-price="${o.price}">${o.name}（￥${o.price}）</option>`).join('')}
         </select>
         <select class="til-select til-part-cond" id="partCond-${part.key}" data-key="${part.key}" onchange="updateDesktopPartCond('${part.key}')" disabled style="max-width:140px;">
-          <option value="">整体成色</option>
+          <option value="">Estado de conservação</option>
           ${DEPRECIATION.map(d => `<option value="${d.id}">${d.label}（${(d.factor*100).toFixed(0)}%）</option>`).join('')}
         </select>
         <span class="til-part-est" id="partEst-${part.key}">-</span>
@@ -278,7 +278,7 @@ function updateDesktopPartModel(key) {
   if (!state.desktopParts[key]) state.desktopParts[key] = {};
   state.desktopParts[key].name = name;
   state.desktopParts[key].price = price;
-  // 自动显示成色选择
+  // Exibe automaticamente a seleção do estado de conservação
   if (name) document.getElementById('partCond-'+key).style.display = '';
   updatePrice();
 }
@@ -294,7 +294,7 @@ function updateDesktopPartCond(key) {
   updatePrice();
 }
 
-// ======== 笔记本事件 ========
+// ======== Eventos do notebook ========
 function bindEvents() {
   document.getElementById('brandSelect').addEventListener('change', function() {
     if (state.deviceType === 'laptop') {
@@ -384,7 +384,7 @@ function updatePrice() {
       }
     }
   } else if (state.deviceType === 'desktop') {
-    // 逐配件汇总
+    // Soma os valores de cada componente
     const parts = getDesktopParts();
     let hasAny = false;
     parts.forEach(part => {
@@ -398,7 +398,7 @@ function updatePrice() {
         const modelEl = document.getElementById('partModel-'+part.key);
         const shortName = modelEl?.selectedOptions[0]?.text?.substring(0,20) || part.name;
         detailHTML += `<div class="til-detail-row"><span>${shortName}</span><span>￥${partPrice.toLocaleString()}</span></div>`;
-        // 更新单配件估价显示
+        // Atualiza a estimativa individual do componente
         const estEl = document.getElementById('partEst-'+part.key);
         if (estEl) estEl.textContent = '￥'+partPrice.toLocaleString();
       } else {
@@ -411,22 +411,22 @@ function updatePrice() {
 
   if (price === 0) { priceNum.textContent = '0'; btnRecycle.disabled = true; priceDetail.innerHTML = ''; return; }
 
-  // 功能扣减
+  // Descontos por problemas de funcionamento
   const issues = [];
-  if (!state.functionalPassed['normal']) { price = Math.round(price * 0.78); issues.push('无法开机 -22%'); }
-  if (!state.functionalPassed['screen']) { price = Math.round(price * 0.88); issues.push('屏幕问题 -12%'); }
-  if (!state.functionalPassed['noise'])  { price = Math.round(price * 0.85); issues.push('噪音/过热 -15%'); }
-  if (!state.functionalPassed['ports'])  { price = Math.round(price * 0.94); issues.push('接口故障 -6%'); }
+  if (!state.functionalPassed['normal']) { price = Math.round(price * 0.78); issues.push('Não liga -22%'); }
+  if (!state.functionalPassed['screen']) { price = Math.round(price * 0.88); issues.push('Problema na tela -12%'); }
+  if (!state.functionalPassed['noise'])  { price = Math.round(price * 0.85); issues.push('Ruído/superaquecimento -15%'); }
+  if (!state.functionalPassed['ports'])  { price = Math.round(price * 0.94); issues.push('Falha nas portas/conexões -6%'); }
   issues.forEach(i => detailHTML += `<div class="til-detail-row penalty"><span>${i}</span></div>`);
 
-  detailHTML += `<div class="til-detail-row total"><span>最终估价</span><span>￥${price.toLocaleString()}</span></div>`;
+  detailHTML += `<div class="til-detail-row total"><span>Valor final estimado</span><span>￥${price.toLocaleString()}</span></div>`;
   priceDetail.innerHTML = detailHTML;
   priceNum.textContent = price.toLocaleString();
   btnRecycle.disabled = false;
   window._currentEstimate = price;
 }
 
-// ======== 弹窗逻辑 ========
+// ======== Lógica da janela modal ========
 function openRecycleModal() {
   if (!window._currentEstimate) return;
   let deviceDesc = '';
@@ -434,7 +434,7 @@ function openRecycleModal() {
     deviceDesc = `${state.laptopBrand} ${state.laptopModel} ${state.laptopTier}`;
   } else {
     const selParts = Object.values(state.desktopParts).filter(p => p.name);
-    deviceDesc = '台式机：' + selParts.map(p => p.name).join(' / ');
+    deviceDesc = 'Desktop: ' + selParts.map(p => p.name).join(' / ');
   }
   document.getElementById('rmDevice').textContent = deviceDesc;
   document.getElementById('rmPrice').textContent = window._currentEstimate.toLocaleString();
@@ -449,16 +449,16 @@ function confirmRecycle() {
   const address = document.getElementById('rmAddress').value.trim();
   const date = document.getElementById('rmDate').value;
   const timeSlot = document.getElementById('rmTimeSlot').value;
-  if (!name) { alert('请填写姓名'); return; }
-  if (!phone || !/^1\d{10}$/.test(phone)) { alert('请填写正确的手机号码'); return; }
-  if (!address) { alert('请填写取件地址'); return; }
-  if (!date) { alert('请选择上门日期'); return; }
-  if (!timeSlot) { alert('请选择上门时段'); return; }
+  if (!name) { alert('Informe seu nome'); return; }
+  if (!phone || !/^1\d{10}$/.test(phone)) { alert('Informe um número de telefone válido'); return; }
+  if (!address) { alert('Informe o endereço para retirada'); return; }
+  if (!date) { alert('Selecione a data da visita'); return; }
+  if (!timeSlot) { alert('Selecione o horário da visita'); return; }
   const order = {
     id: 'RC' + Date.now().toString(36).toUpperCase(),
     deviceType: state.deviceType, estimate: window._currentEstimate,
     name, phone, address, date, timeSlot,
-    status: '已预约', createdAt: new Date().toISOString()
+    status: 'Agendado', createdAt: new Date().toISOString()
   };
   let orders = [];
   try { orders = JSON.parse(localStorage.getItem('pcBuilder_recycleOrders') || '[]'); } catch(e) {}
@@ -466,7 +466,7 @@ function confirmRecycle() {
   localStorage.setItem('pcBuilder_recycleOrders', JSON.stringify(orders));
   saveDiscount(window._currentEstimate);
   document.getElementById('recycleModal').style.display = 'none';
-  alert('预约成功！回收员将在 ' + date + ' 上门取件');
+  alert('Agendamento realizado! A equipe irá buscar o equipamento em ' + date + ' 上门取件');
 }
 
 function saveDiscount(amount) {
