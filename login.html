@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>登录 - 装机大师</title>
+<title>Entrar - PC Builder</title>
 <link rel="stylesheet" href="styles.css">
 <style>
   .auth-page {
@@ -113,16 +113,16 @@
     <span class="logo-dot">AI</span>
   </a>
   <div class="nav-links">
-    <a href="index.html">互动装机</a>
-    <a href="recommend.html">一键推荐</a>
-    <a href="service.html">上门组装 / 快递</a>
+    <a href="index.html">Montagem interativa</a>
+    <a href="recommend.html">Recomendação automática</a>
+    <a href="service.html">Montagem em domicílio / Envio</a>
   </div>
   <div></div>
 
-  <a href="login.html?redirect=index.html" class="nav-user-btn" id="navLoginBtn">登录</a>
+  <a href="login.html?redirect=index.html" class="nav-user-btn" id="navLoginBtn">Entrar</a>
   <div class="nav-user-menu" id="navUserMenu" style="display:none;">
     <span class="nav-user-email" id="navUserEmail"></span>
-    <button class="nav-logout-btn" id="navLogoutBtn">退出</button>
+    <button class="nav-logout-btn" id="navLogoutBtn">Sair</button>
   </div>
 </nav>
 
@@ -133,85 +133,85 @@
     </div>
 
     <div class="auth-tabs">
-      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">登录</button>
-      <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">注册</button>
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Entrar</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Cadastrar-se</button>
     </div>
 
     <div class="auth-subtabs" id="subLogin" style="display:flex;gap:0;margin-bottom:24px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
-      <button class="auth-subtab active" data-sub="login-email" onclick="switchSubTab('login-email')" style="flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.4);font-family:inherit;transition:all 0.3s;">邮箱</button>
-      <button class="auth-subtab" data-sub="login-phone" onclick="switchSubTab('login-phone')" style="flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.4);font-family:inherit;transition:all 0.3s;">手机号</button>
+      <button class="auth-subtab active" data-sub="login-email" onclick="switchSubTab('login-email')" style="flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.4);font-family:inherit;transition:all 0.3s;">E-mail</button>
+      <button class="auth-subtab" data-sub="login-phone" onclick="switchSubTab('login-phone')" style="flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.4);font-family:inherit;transition:all 0.3s;">Celular</button>
     </div>
     <div class="auth-subtabs" id="subRegister" style="display:none;gap:0;margin-bottom:24px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
-      <button class="auth-subtab active" data-sub="reg-email" onclick="switchSubTab('reg-email')" style="flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.4);font-family:inherit;transition:all 0.3s;">邮箱</button>
-      <button class="auth-subtab" data-sub="reg-phone" onclick="switchSubTab('reg-phone')" style="flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.4);font-family:inherit;transition:all 0.3s;">手机号</button>
+      <button class="auth-subtab active" data-sub="reg-email" onclick="switchSubTab('reg-email')" style="flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.4);font-family:inherit;transition:all 0.3s;">E-mail</button>
+      <button class="auth-subtab" data-sub="reg-phone" onclick="switchSubTab('reg-phone')" style="flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.4);font-family:inherit;transition:all 0.3s;">Celular</button>
     </div>
 
     <!-- Login - Email -->
     <form class="auth-form active" id="formLoginEmail" onsubmit="handleLoginEmail(event)">
       <div class="auth-field">
-        <label>邮箱</label>
+        <label>E-mail</label>
         <input type="email" id="loginEmail" placeholder="your@email.com" required>
       </div>
       <div class="auth-field">
-        <label>密码</label>
-        <input type="password" id="loginPwd" placeholder="输入密码" required minlength="6">
+        <label>Senha</label>
+        <input type="password" id="loginPwd" placeholder="DigiteSenha" required minlength="6">
       </div>
       <div class="auth-msg" id="loginEmailMsg"></div>
-      <button type="submit" class="auth-btn">登录</button>
+      <button type="submit" class="auth-btn">Entrar</button>
     </form>
 
     <!-- Login - Phone -->
     <form class="auth-form" id="formLoginPhone" onsubmit="handleLoginPhone(event)">
       <div class="auth-field">
-        <label>手机号</label>
+        <label>Celular</label>
         <input type="tel" id="loginPhone" placeholder="13800138000" required>
       </div>
       <div class="auth-field">
-        <label>密码</label>
-        <input type="password" id="loginPhonePwd" placeholder="输入密码" required minlength="6">
+        <label>Senha</label>
+        <input type="password" id="loginPhonePwd" placeholder="DigiteSenha" required minlength="6">
       </div>
       <div class="auth-msg" id="loginPhoneMsg"></div>
-      <button type="submit" class="auth-btn">登录</button>
+      <button type="submit" class="auth-btn">Entrar</button>
     </form>
 
     <!-- Register - Email -->
     <form class="auth-form" id="formRegEmail" onsubmit="handleRegEmail(event)">
       <div class="auth-field">
-        <label>邮箱</label>
+        <label>E-mail</label>
         <input type="email" id="regEmail" placeholder="your@email.com" required>
       </div>
       <div class="auth-field">
-        <label>密码</label>
-        <input type="password" id="regPwd" placeholder="至少6位密码" required minlength="6">
+        <label>Senha</label>
+        <input type="password" id="regPwd" placeholder="至少6位Senha" required minlength="6">
       </div>
       <div class="auth-field">
-        <label>确认密码</label>
-        <input type="password" id="regPwd2" placeholder="再次输入密码" required minlength="6">
+        <label>确认Senha</label>
+        <input type="password" id="regPwd2" placeholder="再次DigiteSenha" required minlength="6">
       </div>
       <div class="auth-msg" id="regEmailMsg"></div>
-      <button type="submit" class="auth-btn">注册</button>
+      <button type="submit" class="auth-btn">Cadastrar-se</button>
     </form>
 
     <!-- Register - Phone -->
     <form class="auth-form" id="formRegPhone" onsubmit="handleRegPhone(event)">
       <div class="auth-field">
-        <label>手机号</label>
+        <label>Celular</label>
         <input type="tel" id="regPhone" placeholder="13800138000" required>
       </div>
       <div class="auth-field">
-        <label>密码</label>
-        <input type="password" id="regPhonePwd" placeholder="至少6位密码" required minlength="6">
+        <label>Senha</label>
+        <input type="password" id="regPhonePwd" placeholder="至少6位Senha" required minlength="6">
       </div>
       <div class="auth-field">
-        <label>确认密码</label>
-        <input type="password" id="regPhonePwd2" placeholder="再次输入密码" required minlength="6">
+        <label>确认Senha</label>
+        <input type="password" id="regPhonePwd2" placeholder="再次DigiteSenha" required minlength="6">
       </div>
       <div class="auth-msg" id="regPhoneMsg"></div>
-      <button type="submit" class="auth-btn">注册</button>
+      <button type="submit" class="auth-btn">Cadastrar-se</button>
     </form>
 
     <div class="auth-footer" id="authFooter">
-      <span id="footerText">注册即表示同意 <a href="#">服务条款</a> 和 <a href="#">隐私政策</a></span>
+      <span id="footerText">Cadastrar-se即表示同意 <a href="#">Serviços条款</a> e <a href="#">Política de privacidade</a></span>
     </div>
   </div>
 </div>
@@ -298,9 +298,9 @@ window.handleLoginEmail = async function(e) {
     password: document.getElementById('loginPwd').value,
   });
   if (error) {
-    setMsg('loginEmailMsg', error.message === 'Invalid login credentials' ? '邮箱或密码错误' : error.message, 'error');
+    setMsg('loginEmailMsg', error.message === 'Invalid login credentials' ? 'E-mail或Senha错误' : error.message, 'error');
   } else {
-    setMsg('loginEmailMsg', '登录成功，正在跳转...', 'success');
+    setMsg('loginEmailMsg', 'Entrar成功，正在跳转...', 'success');
     redirectAfterLogin();
   }
 };
@@ -313,7 +313,7 @@ window.handleLoginPhone = async function(e) {
   const phone = document.getElementById('loginPhone').value.trim();
   const email = phoneToEmail(phone);
   if (!email) {
-    setMsg('loginPhoneMsg', '请输入正确的11位手机号', 'error');
+    setMsg('loginPhoneMsg', '请Digite正确的11位Celular', 'error');
     return;
   }
   const { error } = await supabase.auth.signInWithPassword({
@@ -321,9 +321,9 @@ window.handleLoginPhone = async function(e) {
     password: document.getElementById('loginPhonePwd').value,
   });
   if (error) {
-    setMsg('loginPhoneMsg', error.message === 'Invalid login credentials' ? '手机号或密码错误' : error.message, 'error');
+    setMsg('loginPhoneMsg', error.message === 'Invalid login credentials' ? 'Celular或Senha错误' : error.message, 'error');
   } else {
-    setMsg('loginPhoneMsg', '登录成功，正在跳转...', 'success');
+    setMsg('loginPhoneMsg', 'Entrar成功，正在跳转...', 'success');
     redirectAfterLogin();
   }
 };
@@ -335,7 +335,7 @@ window.handleRegEmail = async function(e) {
   const pwd1 = document.getElementById('regPwd').value;
   const pwd2 = document.getElementById('regPwd2').value;
   if (pwd1 !== pwd2) {
-    setMsg('regEmailMsg', '两次密码不一致', 'error');
+    setMsg('regEmailMsg', '两次Senha不一致', 'error');
     return;
   }
   const { data, error } = await supabase.auth.signUp({
@@ -343,11 +343,11 @@ window.handleRegEmail = async function(e) {
     password: pwd1,
   });
   if (error) {
-    setMsg('regEmailMsg', error.message.includes('already registered') ? '该邮箱已注册' : error.message, 'error');
+    setMsg('regEmailMsg', error.message.includes('already registered') ? '该E-mail已Cadastrar-se' : error.message, 'error');
   } else if (data.user?.identities?.length === 0) {
-    setMsg('regEmailMsg', '该邮箱已注册，请直接登录', 'error');
+    setMsg('regEmailMsg', '该E-mail已Cadastrar-se，请直接Entrar', 'error');
   } else {
-    setMsg('regEmailMsg', '注册成功！正在跳转...', 'success');
+    setMsg('regEmailMsg', 'Cadastrar-se成功！正在跳转...', 'success');
     redirectAfterLogin();
   }
 };
@@ -359,13 +359,13 @@ window.handleRegPhone = async function(e) {
   const phone = document.getElementById('regPhone').value.trim();
   const email = phoneToEmail(phone);
   if (!email) {
-    setMsg('regPhoneMsg', '请输入正确的11位手机号', 'error');
+    setMsg('regPhoneMsg', '请Digite正确的11位Celular', 'error');
     return;
   }
   const pwd1 = document.getElementById('regPhonePwd').value;
   const pwd2 = document.getElementById('regPhonePwd2').value;
   if (pwd1 !== pwd2) {
-    setMsg('regPhoneMsg', '两次密码不一致', 'error');
+    setMsg('regPhoneMsg', '两次Senha不一致', 'error');
     return;
   }
   const { data, error } = await supabase.auth.signUp({
@@ -376,9 +376,9 @@ window.handleRegPhone = async function(e) {
     }
   });
   if (error) {
-    setMsg('regPhoneMsg', error.message.includes('already registered') ? '该手机号已注册' : error.message, 'error');
+    setMsg('regPhoneMsg', error.message.includes('already registered') ? '该Celular已Cadastrar-se' : error.message, 'error');
   } else if (data.user?.identities?.length === 0) {
-    setMsg('regPhoneMsg', '该手机号已注册，请直接登录', 'error');
+    setMsg('regPhoneMsg', '该Celular已Cadastrar-se，请直接Entrar', 'error');
   } else {
     // Save phone to profiles
     try {
@@ -389,7 +389,7 @@ window.handleRegPhone = async function(e) {
         preferences: { theme: 'dark', currency: 'CNY', platform: 'auto' }
       });
     } catch (_) {}
-    setMsg('regPhoneMsg', '注册成功！正在跳转...', 'success');
+    setMsg('regPhoneMsg', 'Cadastrar-se成功！正在跳转...', 'success');
     redirectAfterLogin();
   }
 };
