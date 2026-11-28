@@ -182,38 +182,38 @@ const pcComponents = {
     ]
   },
 
-  // ==================== 主板 ====================
+  // ==================== Placa-mãe ====================
   motherboard: {
     id: 'motherboard',
     name: 'Placa-mãe',
     icon: 'layout-template',
     shortName: 'Placa-mãe',
     position: { top: '25%', left: '25%', width: '48%', height: '50%' },
-    description: '主板是所有配件的"地基"，CPU、内存、显卡、硬盘都插在上面。主板决定了你能用什么CPU、能插多少内存、能接几个硬盘、扩展性如何。',
+    description: 'A placa-mãe é a "base" que conecta todos os componentes: CPU, memória, placa de vídeo e unidades de armazenamento. Ela determina quais processadores podem ser usados, quantos módulos de memória e unidades podem ser instalados e quais possibilidades de expansão estarão disponíveis.',
     specs: [
-      ['芯片组','决定了主板的功能和扩展能力，必须和CPU匹配'],
-      ['CPU插槽','Intel用LGA1700（12-14代），AMD用AM5（7000系）'],
-      ['内存插槽','一般2-4条，支持DDR4还是DDR5看具体型号'],
-      ['M.2接口','插NVMe固态硬盘的接口，数量越多能装的硬盘越多'],
-      ['PCIe插槽','插显卡和扩展卡的，PCIe 4.0/5.0是主流'],
-      ['尺寸规格','ATX（大板）/ M-ATX（中板）/ ITX（小板）'],
-      ['供电相数','影响CPU供电稳定性，高端CPU需要更多供电相数'],
+      ['Chipset','Define os recursos e as possibilidades de expansão da placa-mãe; precisa ser compatível com a CPU'],
+      ['Soquete da CPU','Intel usa LGA1700 (12ª a 14ª geração); AMD usa AM5 (série 7000)'],
+      ['Slots de memória','Geralmente de 2 a 4; o suporte a DDR4 ou DDR5 depende do modelo'],
+      ['Conectores M.2','Conectores para SSDs NVMe; quanto mais conectores, mais unidades podem ser instaladas'],
+      ['Slots PCIe','Usados para placas de vídeo e expansão; PCIe 4.0 e 5.0 são os padrões mais comuns'],
+      ['Formato','ATX (grande) / M-ATX (médio) / ITX (pequeno)'],
+      ['Fases de alimentação','Influenciam a estabilidade da alimentação da CPU; processadores avançados exigem um circuito de alimentação robusto'],
     ],
     knowledge: [
       {
-        title: '一、Intel主板芯片组怎么选？',
-        text: 'Intel 12-14代CPU配套的600/700系芯片组：\nH610：入门级，功能最少，适合i3/低配i5，不超频。\nB660/B760：主流级（推荐大多数用户），支持内存超频但不支持CPU超频，接口够用。\nZ690/Z790：高端级，支持CPU和内存超频，适合带K的i7/i9。',
-        example: '典型搭配：i5-14600KF + B760M主板（性价比首选）\ni7-14700KF + Z790主板（发挥超频潜力）\nH610主板配i9？虽然接口兼容，但供电跟不上会降频，千万别这么配！'
+        title: '1. Como escolher o chipset de uma placa-mãe Intel?',
+        text: 'Chipsets das séries 600/700 para CPUs Intel de 12ª a 14ª geração:\nH610: entrada, poucos recursos, indicado para i3 e alguns i5 básicos; não permite overclock.\nB660/B760: intermediário (recomendado para a maioria), permite overclock de memória, mas não de CPU; oferece conectividade suficiente.\nZ690/Z790: avançado, permite overclock de CPU e memória; indicado para modelos i7/i9 com sufixo K.',
+        example: 'Combinações comuns: i5-14600KF + placa B760M (ótimo custo-benefício).\ni7-14700KF + placa Z790 (para aproveitar o potencial de overclock).\nUma placa H610 com i9? Embora o soquete seja compatível, a alimentação pode ser insuficiente e causar redução de frequência. Evite essa combinação.'
       },
       {
-        title: '二、AMD主板芯片组怎么选？',
-        text: 'AMD 7000系CPU配套600系芯片组：\nA620：入门级，功能少，适合R5级别。\nB650/B650M：主流级（推荐），接口丰富，支持内存超频。\nX670/X670E：高端级，更多PCIe通道和M.2接口，适合R9。',
-        example: '典型搭配：R5 7600X + B650M主板\nR7 7800X3D + B650/B650M主板（游戏最强组合）\n注意：AMD AM5只支持DDR5内存，买内存时别买成DDR4！'
+        title: '2. Como escolher o chipset de uma placa-mãe AMD?',
+        text: 'Chipsets da série 600 para CPUs AMD Ryzen série 7000:\nA620: entrada, com menos recursos, indicado para modelos Ryzen 5.\nB650/B650M: intermediário (recomendado), boa conectividade e suporte a overclock de memória.\nX670/X670E: avançado, com mais pistas PCIe e conectores M.2; indicado para Ryzen 9.',
+        example: 'Combinações comuns: R5 7600X + B650M.\nR7 7800X3D + B650/B650M (combinação excelente para jogos).\nAtenção: a plataforma AMD AM5 aceita somente memória DDR5. Não compre módulos DDR4 para ela.'
       },
       {
-        title: '三、选购主板的注意事项',
-        text: '1. 先选CPU再选主板！CPU决定用什么接口和芯片组。\n2. M-ATX是最主流的选择，性价比最高。ATX大板接口更多但贵，ITX小板贵且扩展性差。\n3. 注意内存类型！DDR4和DDR5不兼容，买之前确认主板支持哪种。\n4. WiFi版本通常贵100-200元，如果你用有线网可以不买WiFi版省预算。\n5. 供电散热片很重要，尤其搭配i7/R7以上CPU时，供电过热会降频。',
-        example: '推荐：微星 MAG B760M MORTAR WIFI（¥1099）——Intel平台最热门的中端板，供电扎实，接口齐全，自带WiFi6。\n技嘉 B650M AORUS ELITE AX（¥1199）——AMD平台的标杆M-ATX板。'
+        title: '3. Cuidados ao comprar uma placa-mãe',
+        text: '1. Escolha primeiro a CPU e depois a placa-mãe: o processador determina o soquete e o chipset compatíveis.\n2. M-ATX é uma escolha muito comum e costuma oferecer bom custo-benefício. Placas ATX maiores têm mais conectores, mas custam mais; ITX é compacta, porém cara e com menos expansão.\n3. Confira o tipo de memória: DDR4 e DDR5 não são compatíveis entre si. Verifique o padrão aceito pela placa.\n4. Versões com Wi-Fi costumam custar ¥100 a ¥200 a mais. Se usar rede cabeada, uma versão sem Wi-Fi pode economizar dinheiro.\n5. Dissipadores do circuito de alimentação são importantes, especialmente com CPUs i7/R7 ou superiores. O superaquecimento pode reduzir o desempenho.',
+        example: 'Sugestões: MSI MAG B760M MORTAR WIFI (¥1.099) — placa intermediária popular para Intel, com alimentação robusta, conectividade completa e Wi-Fi 6.\nGigabyte B650M AORUS ELITE AX (¥1.199) — uma referência M-ATX para a plataforma AMD.'
       }
     ],
     options: [
@@ -240,36 +240,36 @@ const pcComponents = {
     ]
   },
 
-  // ==================== 内存 ====================
+  // ==================== Memória RAM ====================
   ram: {
     id: 'ram',
     name: 'Memória RAM',
     icon: 'memory-stick',
     shortName: 'Memória RAM',
     position: { top: '22%', left: '60%', width: '6%', height: '22%' },
-    description: '内存是CPU的"临时工作台"，所有正在运行的程序和数据都暂存在内存里。内存不够时电脑会变卡（因为要用硬盘做虚拟内存，速度差100倍）。2026年主流是DDR5，DDR4已逐步淘汰。',
+    description: 'A memória RAM funciona como a "mesa de trabalho" da CPU: programas e dados em uso ficam temporariamente armazenados nela. Quando a memória é insuficiente, o computador pode ficar lento porque passa a usar o armazenamento como memória virtual, que é muito mais lento. Em 2026, DDR5 é o padrão predominante, enquanto DDR4 vem sendo gradualmente substituída.',
     specs: [
-      ['容量','16GB日常够用，32GB游戏/设计无忧，64GB专业生产力'],
-      ['频率(MHz)','DDR5从4800MHz起步，常见5600-6400MHz，越高越快'],
-      ['时序(CL)','CL值越低延迟越小，DDR5常见CL30-CL36'],
-      ['代数','DDR4 vs DDR5，接口不同不兼容！取决于主板支持'],
-      ['通道数','双通道（插2条/4条）比单条性能提升显著'],
-      ['RGB灯效','发光内存条，纯外观需求，不影响性能'],
+      ['Capacidade','16 GB atendem ao uso cotidiano; 32 GB são confortáveis para jogos e design; 64 GB ou mais para produtividade profissional'],
+      ['Frequência (MHz)','DDR5 começa em 4.800 MHz; 5.600 a 6.400 MHz são frequências comuns. Em geral, frequências maiores oferecem mais largura de banda'],
+      ['Latência (CL)','Quanto menor o valor CL, menor a latência. DDR5 costuma usar CL30 a CL36'],
+      ['Geração','DDR4 e DDR5 têm encaixes diferentes e não são compatíveis; depende do suporte da placa-mãe'],
+      ['Canais','Dual-channel (dois ou quatro módulos, conforme a plataforma) pode aumentar significativamente o desempenho em relação a um único módulo'],
+      ['Iluminação RGB','Módulos com iluminação; recurso estético que não aumenta o desempenho'],
     ],
     knowledge: [
       {
-        title: '一、DDR4 vs DDR5 怎么选？',
-        text: 'DDR5是新一代内存标准，频率更高、带宽更大，但价格也贵一些。2026年新装机的话，除非预算极度紧张，否则建议直接DDR5。DDR4主板和DDR5主板不通用（接口物理不同），买之前一定确认主板支持哪种。',
-        example: 'DDR5 6000MHz CL30是目前最甜品的频率时序组合，性能好价格适中。\nDDR5频率不是越高越好——太高频率（7200+）可能不稳定，需要主板和CPU内存控制器支持。Intel的DDR5超频能力比AMD强。'
+        title: '1. DDR4 ou DDR5: qual escolher?',
+        text: 'DDR5 é o padrão mais recente, com frequências e largura de banda maiores, mas também pode custar mais. Em uma montagem nova em 2026, salvo quando o orçamento estiver muito limitado, vale considerar DDR5. Placas-mãe DDR4 e DDR5 não são intercambiáveis: confirme o padrão aceito antes de comprar.',
+        example: 'DDR5 6.000 MHz CL30 é uma combinação bastante equilibrada de frequência e latência.\nFrequência maior nem sempre significa melhor resultado: módulos acima de 7.200 MHz podem apresentar instabilidade e dependem do suporte da placa-mãe e do controlador de memória da CPU. O potencial de overclock de memória DDR5 varia entre plataformas Intel e AMD.'
       },
       {
-        title: '二、容量选多大？',
-        text: '8GB：2026年已经不够用了，开几个网页+办公软件就满。\n16GB（2×8GB）：日常办公+轻度游戏的标准配置。\n32GB（2×16GB）：游戏+多任务+轻度视频剪辑的甜点容量。\n64GB+：专业视频剪辑、3D建模、虚拟机多开。',
-        example: '重要：一定要插2条组成双通道！单条32GB性能不如2×16GB。如果你的主板有4个内存槽，优先插第2和第4槽（远离CPU的方向），这是大多数主板推荐的双通道插法。'
+        title: '2. Qual capacidade escolher?',
+        text: '8 GB: geralmente insuficientes em 2026; alguns navegadores e programas de escritório já podem consumir boa parte dessa capacidade.\n16 GB (2×8 GB): configuração padrão para escritório e jogos leves.\n32 GB (2×16 GB): boa capacidade para jogos, multitarefa e edição leve de vídeo.\n64 GB ou mais: indicado para edição profissional de vídeo, modelagem 3D e uso simultâneo de máquinas virtuais.',
+        example: 'Importante: quando possível, use dois módulos para habilitar dual-channel. Um único módulo de 32 GB pode oferecer menos largura de banda que dois módulos de 16 GB. Em placas com quatro slots, os encaixes A2 e B2 (geralmente o segundo e o quarto a partir da CPU) costumam ser os recomendados; consulte o manual da placa-mãe.'
       },
       {
-        title: '三、选购内存的注意事项',
-        text: '1. 先确定主板支持DDR4还是DDR5，买错了插不上！\n2. 高频率需要主板和CPU支持，买之前查一下CPU支持的最高内存频率。\n3. 品牌选择：金士顿（稳定）、芝奇（高频/RGB颜值高）、海盗船（品质好）、光威/金百达（国产品牌性价比高）。\n4. 内存终身质保是行业标准，坏了直接换新。\n5. RGB内存条比普通条贵100-200元，纯外观需求，自己取舍。'
+        title: '3. Cuidados ao comprar memória RAM',
+        text: '1. Confirme se a placa-mãe aceita DDR4 ou DDR5. Um módulo incompatível não encaixa corretamente.\n2. Frequências elevadas dependem do suporte da placa-mãe e da CPU. Consulte a frequência máxima oficialmente suportada pelo processador.\n3. Marcas conhecidas incluem Kingston (estabilidade), G.Skill (frequências elevadas e RGB), Corsair (acabamento e qualidade) e Gloway/KingBank (opções chinesas com foco em custo-benefício).\n4. Garantia vitalícia limitada é comum em módulos de memória de várias marcas; confira as condições do fabricante.\n5. Memórias RGB podem custar ¥100 a ¥200 a mais que modelos sem iluminação. É uma escolha estética e depende da preferência e do orçamento.'
       }
     ],
     options: [
@@ -296,36 +296,36 @@ const pcComponents = {
     ]
   },
 
-  // ==================== 硬盘 ====================
+  // ==================== Armazenamento ====================
   storage: {
     id: 'storage',
     name: 'Armazenamento',
     icon: 'hard-drive',
     shortName: 'Armazenamento',
     position: { top: '58%', left: '52%', width: '12%', height: '8%' },
-    description: '硬盘是电脑的"仓库"，你的所有文件、游戏、照片都在里面。2026年装机强烈建议全固态（SSD），机械硬盘只适合存电影/备份。NVMe M.2 SSD是最主流的选择，指甲盖大小，速度是机械硬盘的100倍以上。',
+    description: 'O armazenamento é o "depósito" do computador: guarda arquivos, jogos e fotos. Em uma montagem nova em 2026, SSDs são fortemente recomendados; discos rígidos mecânicos são mais adequados para arquivos grandes, mídia e backups. SSDs NVMe M.2 são a opção mais comum: ocupam pouco espaço e podem ser muito mais rápidos que HDs mecânicos.',
     specs: [
-      ['容量','1TB起步，游戏党建议2TB。系统盘+游戏盘分开更好'],
-      ['类型','NVMe M.2（最快）> SATA SSD > 机械硬盘HDD（最慢）'],
-      ['读取速度','顺序读取速度（MB/s），影响游戏加载和文件传输'],
-      ['写入速度','顺序写入速度（MB/s），影响文件保存和大文件拷贝'],
-      ['TBW','总写入寿命（TB），代表硬盘能用多久'],
-      ['有无缓存','独立缓存能提高随机读写性能，高端盘才有'],
+      ['Capacidade','1 TB é um bom ponto de partida; para quem instala muitos jogos, 2 TB são recomendáveis. Separar sistema e jogos pode facilitar a organização'],
+      ['Tipo','NVMe M.2 (mais rápido) > SSD SATA > HD mecânico (mais lento)'],
+      ['Velocidade de leitura','Leitura sequencial em MB/s; influencia carregamento de jogos e transferência de arquivos'],
+      ['Velocidade de gravação','Gravação sequencial em MB/s; influencia salvamento e cópia de arquivos grandes'],
+      ['TBW','Volume total de dados que pode ser gravado ao longo da vida útil, expresso em TB'],
+      ['Cache','Cache dedicado pode melhorar o desempenho de leitura e gravação aleatórias; aparece em alguns modelos avançados'],
     ],
     knowledge: [
       {
-        title: '一、SSD类型怎么选？',
-        text: 'NVMe M.2 SSD：目前主流，插在主板的M.2接口上，速度2500-7450MB/s。PCIe 4.0是甜点，PCIe 5.0虽快但发热大且贵。\nSATA SSD：老式接口，速度约550MB/s，适合老电脑升级。\n机械硬盘HDD：速度最慢（约150MB/s），但每TB价格最便宜，适合做仓库盘。',
-        example: '加载速度对比：从开机到桌面——NVMe SSD约8秒，SATA SSD约15秒，机械硬盘约40秒+\n游戏加载（如GTA5进游戏）：NVMe约20秒，机械硬盘要2分钟+'
+        title: '1. Qual tipo de SSD escolher?',
+        text: 'SSD NVMe M.2: padrão predominante, instalado no conector M.2 da placa-mãe; velocidades típicas variam bastante conforme o modelo. PCIe 4.0 oferece bom equilíbrio, enquanto PCIe 5.0 é mais rápido, mas tende a esquentar mais e custar mais.\nSSD SATA: interface mais antiga, com velocidade próxima de 550 MB/s; útil para atualizar computadores antigos.\nHD mecânico: mais lento (cerca de 150 MB/s), mas tem menor custo por TB e pode servir como unidade de armazenamento de grande capacidade.',
+        example: 'Comparação ilustrativa de inicialização até a área de trabalho: NVMe SSD, cerca de 8 segundos; SSD SATA, cerca de 15 segundos; HD mecânico, cerca de 40 segundos ou mais. Os resultados reais variam conforme o computador e o sistema.\nEm carregamentos de jogos, a diferença também depende do título, do sistema e do hardware.',
       },
       {
-        title: '二、容量选多大？',
-        text: '512GB：仅够系统和2-3个大型游戏，不推荐。\n1TB：主流选择，装系统+5-8个大型游戏+日常文件足够。\n2TB：一步到位，不用纠结删什么游戏。\n4TB+：内容创作者/影视工作者。',
-        example: '建议方案：1TB NVMe当系统盘+游戏盘（¥400-600），以后不够再加一块2TB。大多数主板有2个M.2接口，加硬盘很方便。'
+        title: '2. Qual capacidade escolher?',
+        text: '512 GB: pode atender ao sistema e a poucos jogos grandes, mas oferece pouco espaço; não é a opção mais indicada para quem instala muitos jogos.\n1 TB: escolha comum, suficiente para o sistema, vários jogos grandes e arquivos do dia a dia.\n2 TB: oferece mais folga e reduz a necessidade de desinstalar jogos.\n4 TB ou mais: indicado para criadores de conteúdo e profissionais que trabalham com arquivos grandes.',
+        example: 'Uma opção é começar com um SSD NVMe de 1 TB para sistema e jogos e adicionar outro de 2 TB quando necessário. Muitas placas-mãe oferecem dois conectores M.2, mas confirme a quantidade disponível no seu modelo.'
       },
       {
-        title: '三、选购SSD的注意事项',
-        text: '1. 认准TLC颗粒！QLC颗粒寿命短、缓外写入慢。三星、海力士、致态、Western Digital的中高端型号基本都是TLC。\n2. 国产致态（YMTC）TiPlus7100系列非常优秀，性能接近三星990 PRO，价格便宜不少。\n3. 不要买杂牌SSD！数据无价。品牌推荐：三星、Western Digital、海力士、致态、铠侠。\n4. 系统盘建议选有独立缓存的型号（如三星990 PRO），日常使用体验更好。\n5. M.2接口分SATA和NVMe协议，买NVMe的！SATA M.2速度慢很多。'
+        title: '3. Cuidados ao comprar um SSD',
+        text: '1. Verifique o tipo de memória NAND. TLC costuma oferecer maior resistência de gravação que QLC, embora a durabilidade real dependa do modelo, da capacidade e da garantia. SSDs QLC também podem ser adequados para jogos e uso cotidiano; observe o desempenho sustentado e o TBW.\n2. O ZhiTai (YMTC) TiPlus7100 é um exemplo de SSD PCIe 4.0 que recebeu boas avaliações; compare testes independentes e preços atuais antes de escolher.\n3. Evite modelos sem procedência e marcas desconhecidas quando for armazenar dados importantes. Marcas conhecidas incluem Samsung, Western Digital, SK hynix, ZhiTai e Kioxia.\n4. Um SSD com DRAM dedicada pode beneficiar certas cargas de trabalho, mas a ausência de DRAM não torna automaticamente um SSD inadequado. Considere o uso, o controlador, a memória NAND e os testes do modelo.\n5. M.2 é o formato físico, não o protocolo: há SSDs M.2 SATA e NVMe. Confira se a placa-mãe e o SSD usam o mesmo protocolo.'
       }
     ],
     options: [
