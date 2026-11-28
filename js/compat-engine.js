@@ -59,7 +59,7 @@ export class CompatEngine {
           if (ram.type !== mb.memoryType) {
             return {
               ruleId: 'memory-type', severity: SEVERITY.BLOCK,
-              message: `${ram.type} não pode ser instalada na placa-mãe ${mb.memoryType} 主板`,
+              message: `A memória ${ram.type} não pode ser instalada em uma placa-mãe ${mb.memoryType}`,
               conflictParts: ['ram', 'motherboard'],
               detail: `Tipo de memória ${ram.type} incompatível com o padrão ${mb.memoryType} da placa-mãe. DDR4 e DDR5 têm entalhes em posições diferentes e não são intercambiáveis`,
               fix: `Substitua por memória ${mb.memoryType}`,
@@ -154,7 +154,7 @@ export class CompatEngine {
       },
       // Rule 6: Motherboard Form Factor ↔ Case
       {
-        id: 'mb-formfactor', name: '主板板型兼容', severity: SEVERITY.WARN,
+        id: 'mb-formfactor', name: 'Compatibilidade do formato da placa-mãe', severity: SEVERITY.WARN,
         applies: parts => !!(parts.motherboard && parts.case),
         check(parts) {
           const mb = self._specOf(parts, 'motherboard');
@@ -163,10 +163,10 @@ export class CompatEngine {
           if (!c.supportedMB?.includes(mb.formFactor)) {
             return {
               ruleId: 'mb-formfactor', severity: SEVERITY.BLOCK,
-              message: `${mb.formFactor} 主板无法装入仅支持 ${c.supportedMB?.join('/')} 的机箱`,
+              message: `A placa-mãe ${mb.formFactor} não cabe em um gabinete compatível apenas com ${c.supportedMB?.join('/')}`,
               conflictParts: ['motherboard', 'case'],
-              detail: `主板板型 ${mb.formFactor} 不在机箱支持列表 [${c.supportedMB}] 中`,
-              fix: `更换为 ${c.supportedMB[0]} 主板，或更换支持 ${mb.formFactor} 的机箱`,
+              detail: `O formato ${mb.formFactor} da placa-mãe não está na lista de formatos aceitos pelo gabinete [${c.supportedMB}]`,
+              fix: `Escolha uma placa-mãe ${c.supportedMB[0]} ou um gabinete compatível com ${mb.formFactor}`,
             };
           }
           return null;
@@ -174,7 +174,7 @@ export class CompatEngine {
       },
       // Rule 7: CPU ↔ Chipset (INFO)
       {
-        id: 'cpu-chipset', name: 'CPU 芯片组搭配', severity: SEVERITY.INFO,
+        id: 'cpu-chipset', name: 'Compatibilidade entre processador e chipset', severity: SEVERITY.INFO,
         applies: parts => !!(parts.cpu && parts.motherboard),
         check(parts) {
           const cpu = self._specOf(parts, 'cpu');
@@ -187,10 +187,10 @@ export class CompatEngine {
             if (isKCpu && isBLow) {
               return {
                 ruleId: 'cpu-chipset', severity: SEVERITY.INFO,
-                message: `K系CPU搭配${mb.chipset}主板无法CPU超频，但不影响正常使用`,
+                message: `Processadores Intel da série K não permitem overclock da CPU em placas-mãe com chipset ${mb.chipset}, mas funcionam normalmente`,
                 conflictParts: ['cpu', 'motherboard'],
-                detail: 'K系列CPU支持超频，但B系芯片组不支持CPU超频功能（不影响内存超频）',
-                fix: '如需CPU超频，更换为Z系列主板（如 Z790）',
+                detail: 'Processadores da série K permitem overclock, mas chipsets da série B não oferecem overclock da CPU (o overclock da memória continua disponível)',
+                fix: 'Se quiser fazer overclock da CPU, escolha uma placa-mãe com chipset da série Z (como Z790)',
               };
             }
           }
@@ -199,7 +199,7 @@ export class CompatEngine {
       },
       // Rule 8: Radiator ↔ Case
       {
-        id: 'radiator-support', name: '水冷冷排兼容', severity: SEVERITY.INFO,
+        id: 'radiator-support', name: 'Compatibilidade do radiador do water cooler', severity: SEVERITY.INFO,
         applies: parts => !!(parts.cooler && parts.case),
         check(parts) {
           const cooler = self._specOf(parts, 'cooler');
@@ -208,10 +208,10 @@ export class CompatEngine {
           if (!c.radiatorSupport.includes(cooler.radiatorSize)) {
             return {
               ruleId: 'radiator-support', severity: SEVERITY.BLOCK,
-              message: `${cooler.radiatorSize}mm 水冷需要机箱支持该冷排位`,
+              message: `Um water cooler de ${cooler.radiatorSize} mm exige que o gabinete tenha suporte para esse tamanho de radiador`,
               conflictParts: ['cooler', 'case'],
-              detail: `机箱冷排支持: ${c.radiatorSupport.join('/')}，不支持 ${cooler.radiatorSize}`,
-              fix: `更换为 ${c.radiatorSupport[0]} 水冷，或换支持 ${cooler.radiatorSize} 冷排的机箱`,
+              detail: `Suporte de radiadores do gabinete: ${c.radiatorSupport.join('/')}. Não há suporte para ${cooler.radiatorSize} mm`,
+              fix: `Escolha um water cooler de ${c.radiatorSupport[0]} mm ou um gabinete compatível com radiadores de ${cooler.radiatorSize} mm`,
             };
           }
           return null;
@@ -219,7 +219,7 @@ export class CompatEngine {
       },
       // Rule 9: M.2 Slots
       {
-        id: 'm2-slots', name: 'M.2接口数量', severity: SEVERITY.INFO,
+        id: 'm2-slots', name: 'Quantidade de slots M.2', severity: SEVERITY.INFO,
         applies: parts => !!(parts.storage && parts.motherboard),
         check(parts) {
           const ssd = self._specOf(parts, 'storage');
@@ -228,10 +228,10 @@ export class CompatEngine {
           if (mb.m2Slots < 1) {
             return {
               ruleId: 'm2-slots', severity: SEVERITY.WARN,
-              message: '主板没有 M.2 接口，NVMe 固态无法安装',
+              message: 'A placa-mãe não possui slot M.2; não é possível instalar um SSD NVMe',
               conflictParts: ['storage', 'motherboard'],
-              detail: '需要 M.2 接口的主板才能安装 NVMe 固态',
-              fix: '更换带 M.2 接口的主板，或改用 SATA 固态',
+              detail: 'É necessária uma placa-mãe com slot M.2 para instalar um SSD NVMe',
+              fix: 'Escolha uma placa-mãe com slot M.2 ou use um SSD SATA',
             };
           }
           return null;
