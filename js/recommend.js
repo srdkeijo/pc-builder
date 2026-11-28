@@ -1,14 +1,14 @@
 // ============================================================
-// 一键推荐引擎 - 输入预算+用途 → 自动生成整机配置
+// Recomendação automática引擎 - Digite预算+用途 → 自动生成整机配置
 // ============================================================
 
 // 预算分配策略（百分比%）：[CPU, GPU, 主板, 内存, 硬盘, 电源, 机箱]
 const BUDGET_ALLOC = {
-  'office':     [28, 0,  14, 13, 18, 11, 6],  // 办公影音（核显）
-  'light-game': [20, 32, 12, 11, 13, 10, 2],  // 轻度游戏
-  'aaa-game':   [18, 40, 10, 10, 10, 10, 2],  // 3A大作
-  'video':      [28, 26, 12, 15, 10, 7,  2],  // 视频剪辑
-  'ai':         [22, 36, 10, 13, 7,  10, 2],  // AI/3D创作
+  'office':     [28, 0,  14, 13, 18, 11, 6],  // Escritório e multimídia（核显）
+  'light-game': [20, 32, 12, 11, 13, 10, 2],  // Jogos leves
+  'aaa-game':   [18, 40, 10, 10, 10, 10, 2],  // 3AJogos AAA
+  'video':      [28, 26, 12, 15, 10, 7,  2],  // Edição de vídeo
+  'ai':         [22, 36, 10, 13, 7,  10, 2],  // AI/3DCriação
 };
 
 // 兼容组：Intel平台
@@ -65,7 +65,7 @@ function generateRecommend(budget, usages, platformPref) {
   // 4. 微调：保证总价不超出预算5%
   const total = calcTotal(result);
   if (total > budget * 1.08) {
-    // 超预算，降级GPU和存储
+    // 超预算，降级GPUe存储
     downgradePart(result, 'gpu');
     downgradePart(result, 'storage');
   }
@@ -234,12 +234,12 @@ function renderResult(config, total, score, platform) {
     <div class="rec-parts-list">${rows}</div>
     <div class="rec-summary">${window._tradeinDiscount > 0 ? `<div class="rec-tradein-hint">💰 旧机抵扣：<strong>-¥${window._tradeinDiscount.toLocaleString()}</strong></div>` : ''}
       <div class="rec-total">总价：<strong>¥${total.toLocaleString()}</strong>${window._tradeinDiscount > 0 ? ` <small style="color:var(--text-muted);">（实付约 ¥${Math.max(0,total-window._tradeinDiscount).toLocaleString()}）</small>` : ''}</div>
-      <div class="rec-score">预估跑分：<strong>${score.totalWan}万分</strong> · ${score.level}</div>
+      <div class="rec-score">预估跑分：<strong>${score.totalWan}10 mil pontos</strong> · ${score.level}</div>
       <div class="rec-comment">${score.comment}</div>
     </div>
     <div class="rec-actions">
       <button class="btn-rebuild" onclick="initRecommendPage(); document.getElementById('btnGenerate').click();"><i data-lucide="refresh-cw" class="icon-sm"></i> 重新生成</button>
-      <button class="btn-cart-all" onclick="addAllToCart()"><i data-lucide="shopping-cart" class="icon-sm"></i> 加入购物车</button>
+      <button class="btn-cart-all" onclick="addAllToCart()"><i data-lucide="shopping-cart" class="icon-sm"></i> 加入Carrinho</button>
       <button class="btn-view3d" onclick="openIn3D()"><i data-lucide="monitor" class="icon-sm"></i> 在3D机箱中查看</button>
     </div>
   `;
@@ -249,7 +249,7 @@ function renderResult(config, total, score, platform) {
 }
 
 
-// 一键添加所有配件到购物车
+// 一键添加所有配件到Carrinho
 function addAllToCart() {
   if (!window._recommendConfig) return;
   var icons = { cpu:'cpu', gpu:'gamepad-2', motherboard:'layout-template', ram:'memory-stick', storage:'hard-drive', psu:'plug-zap', case:'monitor', cooler:'fan' };
