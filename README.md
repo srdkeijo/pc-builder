@@ -6,12 +6,9 @@ Basta informar o orçamento e as necessidades de uso para receber rapidamente um
 
 ---
 
-# Experimente online (Live Demo)
+# Créditos de Projeto Original
 
-Projeto:
-https://miao0-o.github.io/pc-builder/recommend.html
-
-Repositório no GitHub:
+Repositório Original:
 https://github.com/Miao0-o/pc-builder
 
 ---
@@ -142,7 +139,7 @@ Este projeto foi desenvolvido com um fluxo de trabalho de desenvolvimento assist
 Durante o desenvolvimento, foram utilizadas principalmente:
 
 - Claude Code.
-- Fluxo de trabalho de *vibe coding*.
+- Café
 
 Essas ferramentas auxiliaram na criação rápida de protótipos e na evolução das páginas.
 
