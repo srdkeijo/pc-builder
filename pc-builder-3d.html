@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PC Builder - 3D海景房机箱</title>
+<title>PC Builder - Gabinete panorâmico 3D</title>
 <style>
   /* ============================================================
      CSS 变量 - 改这里一键换主题色
@@ -108,7 +108,7 @@
 
 <div class="top-bar">
   <span class="title">🖥 PC Builder</span>
-  <span class="hint" id="hintText">🖱 拖拽旋转 · 滚轮缩放 · 右键平移</span>
+  <span class="hint" id="hintText">🖱 Arraste para girar · Use a roda para ampliar · Clique com o botão direito para mover</span>
 </div>
 
 <div class="parts-bar" id="partsBar"></div>
@@ -449,7 +449,7 @@ function buildInternals() {
   const mbGeo = new THREE.BoxGeometry(0.06, 3.5, 3.1);
   const mb = addPart('motherboard', mbGeo,
     [cw/2 - 0.13, ch * 0.56, 0],
-    matGhost(0x3a3a3a), '主板');
+    matGhost(0x3a3a3a), 'Placa-mãe');
 
   // VRM散热片
   const vrmGeo = new THREE.BoxGeometry(0.1, 0.28, 0.9);
@@ -473,7 +473,7 @@ function buildInternals() {
   const coolerGeo = new THREE.BoxGeometry(0.7, 1.35, 1.15);
   addPart('cooler', coolerGeo,
     [cw/2 - 0.52, ch * 0.78, 0.18],
-    matGhost(0x606060), '散热器');
+    matGhost(0x606060), 'Cooler');
 
   // 散热器风扇
   const coolerFanGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.08, 24);
@@ -499,7 +499,7 @@ function buildInternals() {
   const gpuGeo = new THREE.BoxGeometry(0.08, 0.52, 2.9);
   addPart('gpu', gpuGeo,
     [cw/2 - 0.22, ch * 0.44, -0.1],
-    matGhost(0x585858), '显卡');
+    matGhost(0x585858), 'Placa de vídeo');
 
   // 显卡风扇罩（三风扇）
   const shroudGeo = new THREE.BoxGeometry(0.12, 0.34, 2.0);
@@ -517,13 +517,13 @@ function buildInternals() {
   const ssdGeo = new THREE.BoxGeometry(0.03, 0.07, 0.82);
   addPart('storage', ssdGeo,
     [cw/2 - 0.18, ch * 0.34, 0.6],
-    matGhost(0x505050), '硬盘');
+    matGhost(0x505050), 'Armazenamento');
 
   // ══ 电源 PSU ══
   const psuGeo = new THREE.BoxGeometry(1.45, 0.88, 1.5);
   addPart('psu', psuGeo,
     [0, 0.65, -1.4],
-    matGhost(0x5a5a5a), '电源');
+    matGhost(0x5a5a5a), 'Fonte de alimentação');
 
   // ══ RGB风扇 - 前面板进风 x3 ══
   for (let j = 0; j < 3; j++) {
@@ -569,8 +569,8 @@ function addPart(key, geo, pos, ghostMat, labelText) {
 
 function createLabels() {
   const names = {
-    cpu: 'CPU处理器', gpu: '显卡', motherboard: '主板', ram: '内存',
-    storage: '硬盘', psu: '电源', cooler: '散热器'
+    cpu: 'Processador (CPU)', gpu: 'Placa de vídeo', motherboard: 'Placa-mãe', ram: 'Memória RAM',
+    storage: 'Armazenamento', psu: 'Fonte de alimentação', cooler: 'Cooler'
   };
 
   for (const [key, name] of Object.entries(names)) {
@@ -621,12 +621,12 @@ function updateLabels() {
 function buildPartChips() {
   const parts = [
     { key: 'cpu', icon: '🧠', name: 'CPU' },
-    { key: 'gpu', icon: '🎮', name: '显卡' },
-    { key: 'motherboard', icon: '📋', name: '主板' },
-    { key: 'ram', icon: '📏', name: '内存' },
-    { key: 'storage', icon: '💾', name: '硬盘' },
-    { key: 'psu', icon: '🔌', name: '电源' },
-    { key: 'cooler', icon: '❄️', name: '散热' },
+    { key: 'gpu', icon: '🎮', name: 'Placa de vídeo' },
+    { key: 'motherboard', icon: '📋', name: 'Placa-mãe' },
+    { key: 'ram', icon: '📏', name: 'Memória RAM' },
+    { key: 'storage', icon: '💾', name: 'Armazenamento' },
+    { key: 'psu', icon: '🔌', name: 'Fonte de alimentação' },
+    { key: 'cooler', icon: '❄️', name: 'Refrigeração' },
   ];
 
   partsBar.innerHTML = parts.map(p =>
@@ -706,7 +706,7 @@ function focusPart(key) {
   zoomToPart(key);
   updateChipHighlight();
 
-  hintText.textContent = '已选中: ' + (key === 'cpu' ? 'CPU' : key === 'gpu' ? '显卡' : key);
+  hintText.textContent = 'Selecionado: ' + (key === 'cpu' ? 'CPU' : key === 'gpu' ? 'Placa de vídeo' : key);
 }
 
 /** 缩放相机到部件 */
@@ -827,7 +827,7 @@ function onResize() {
 // ==================== ═══════════════════════════════ ====================
 
 init();
-console.log('🖥️ PC Builder 3D海景房机箱 已就绪');
+console.log('🖥️ Gabinete panorâmico 3D do PC Builder pronto');
 </script>
 </body>
 </html>
