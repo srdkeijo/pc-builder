@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -182,11 +182,11 @@
       </div>
       <div class="auth-field">
         <label>Senha</label>
-        <input type="password" id="regPwd" placeholder="至少6位Senha" required minlength="6">
+        <input type="password" id="regPwd" placeholder="A senha deve ter pelo menos 6 caracteres" required minlength="6">
       </div>
       <div class="auth-field">
-        <label>确认Senha</label>
-        <input type="password" id="regPwd2" placeholder="再次DigiteSenha" required minlength="6">
+        <label>Confirmar senha</label>
+        <input type="password" id="regPwd2" placeholder="Digite a senha novamente" required minlength="6">
       </div>
       <div class="auth-msg" id="regEmailMsg"></div>
       <button type="submit" class="auth-btn">Cadastrar-se</button>
@@ -200,18 +200,18 @@
       </div>
       <div class="auth-field">
         <label>Senha</label>
-        <input type="password" id="regPhonePwd" placeholder="至少6位Senha" required minlength="6">
+        <input type="password" id="regPhonePwd" placeholder="A senha deve ter pelo menos 6 caracteres" required minlength="6">
       </div>
       <div class="auth-field">
-        <label>确认Senha</label>
-        <input type="password" id="regPhonePwd2" placeholder="再次DigiteSenha" required minlength="6">
+        <label>Confirmar senha</label>
+        <input type="password" id="regPhonePwd2" placeholder="Digite a senha novamente" required minlength="6">
       </div>
       <div class="auth-msg" id="regPhoneMsg"></div>
       <button type="submit" class="auth-btn">Cadastrar-se</button>
     </form>
 
     <div class="auth-footer" id="authFooter">
-      <span id="footerText">Cadastrar-se即表示同意 <a href="#">Serviços条款</a> e <a href="#">Política de privacidade</a></span>
+      <span id="footerText">Ao se cadastrar, você concorda com os <a href="#">Termos de serviço</a> e <a href="#">Política de privacidade</a></span>
     </div>
   </div>
 </div>
@@ -298,9 +298,9 @@ window.handleLoginEmail = async function(e) {
     password: document.getElementById('loginPwd').value,
   });
   if (error) {
-    setMsg('loginEmailMsg', error.message === 'Invalid login credentials' ? 'E-mail或Senha错误' : error.message, 'error');
+    setMsg('loginEmailMsg', error.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos' : error.message, 'error');
   } else {
-    setMsg('loginEmailMsg', 'Entrar成功，正在跳转...', 'success');
+    setMsg('loginEmailMsg', 'Login realizado com sucesso. Redirecionando...', 'success');
     redirectAfterLogin();
   }
 };
@@ -313,7 +313,7 @@ window.handleLoginPhone = async function(e) {
   const phone = document.getElementById('loginPhone').value.trim();
   const email = phoneToEmail(phone);
   if (!email) {
-    setMsg('loginPhoneMsg', '请Digite正确的11位Celular', 'error');
+    setMsg('loginPhoneMsg', 'Digite um número de celular válido com 11 dígitos', 'error');
     return;
   }
   const { error } = await supabase.auth.signInWithPassword({
@@ -321,9 +321,9 @@ window.handleLoginPhone = async function(e) {
     password: document.getElementById('loginPhonePwd').value,
   });
   if (error) {
-    setMsg('loginPhoneMsg', error.message === 'Invalid login credentials' ? 'Celular或Senha错误' : error.message, 'error');
+    setMsg('loginPhoneMsg', error.message === 'Invalid login credentials' ? 'Celular ou senha incorretos' : error.message, 'error');
   } else {
-    setMsg('loginPhoneMsg', 'Entrar成功，正在跳转...', 'success');
+    setMsg('loginPhoneMsg', 'Login realizado com sucesso. Redirecionando...', 'success');
     redirectAfterLogin();
   }
 };
@@ -335,7 +335,7 @@ window.handleRegEmail = async function(e) {
   const pwd1 = document.getElementById('regPwd').value;
   const pwd2 = document.getElementById('regPwd2').value;
   if (pwd1 !== pwd2) {
-    setMsg('regEmailMsg', '两次Senha不一致', 'error');
+    setMsg('regEmailMsg', 'As senhas não coincidem', 'error');
     return;
   }
   const { data, error } = await supabase.auth.signUp({
@@ -343,11 +343,11 @@ window.handleRegEmail = async function(e) {
     password: pwd1,
   });
   if (error) {
-    setMsg('regEmailMsg', error.message.includes('already registered') ? '该E-mail已Cadastrar-se' : error.message, 'error');
+    setMsg('regEmailMsg', error.message.includes('already registered') ? 'Este e-mail já está cadastrado' : error.message, 'error');
   } else if (data.user?.identities?.length === 0) {
-    setMsg('regEmailMsg', '该E-mail已Cadastrar-se，请直接Entrar', 'error');
+    setMsg('regEmailMsg', 'Este e-mail já está cadastrado，请直接Entrar', 'error');
   } else {
-    setMsg('regEmailMsg', 'Cadastrar-se成功！正在跳转...', 'success');
+    setMsg('regEmailMsg', 'Cadastro realizado com sucesso! Redirecionando...', 'success');
     redirectAfterLogin();
   }
 };
@@ -359,13 +359,13 @@ window.handleRegPhone = async function(e) {
   const phone = document.getElementById('regPhone').value.trim();
   const email = phoneToEmail(phone);
   if (!email) {
-    setMsg('regPhoneMsg', '请Digite正确的11位Celular', 'error');
+    setMsg('regPhoneMsg', 'Digite um número de celular válido com 11 dígitos', 'error');
     return;
   }
   const pwd1 = document.getElementById('regPhonePwd').value;
   const pwd2 = document.getElementById('regPhonePwd2').value;
   if (pwd1 !== pwd2) {
-    setMsg('regPhoneMsg', '两次Senha不一致', 'error');
+    setMsg('regPhoneMsg', 'As senhas não coincidem', 'error');
     return;
   }
   const { data, error } = await supabase.auth.signUp({
@@ -376,9 +376,9 @@ window.handleRegPhone = async function(e) {
     }
   });
   if (error) {
-    setMsg('regPhoneMsg', error.message.includes('already registered') ? '该Celular已Cadastrar-se' : error.message, 'error');
+    setMsg('regPhoneMsg', error.message.includes('already registered') ? 'Este celular já está cadastrado' : error.message, 'error');
   } else if (data.user?.identities?.length === 0) {
-    setMsg('regPhoneMsg', '该Celular已Cadastrar-se，请直接Entrar', 'error');
+    setMsg('regPhoneMsg', 'Este celular já está cadastrado，请直接Entrar', 'error');
   } else {
     // Save phone to profiles
     try {
@@ -389,7 +389,7 @@ window.handleRegPhone = async function(e) {
         preferences: { theme: 'dark', currency: 'CNY', platform: 'auto' }
       });
     } catch (_) {}
-    setMsg('regPhoneMsg', 'Cadastrar-se成功！正在跳转...', 'success');
+    setMsg('regPhoneMsg', 'Cadastro realizado com sucesso! Redirecionando...', 'success');
     redirectAfterLogin();
   }
 };
