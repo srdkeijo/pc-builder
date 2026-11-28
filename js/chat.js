@@ -10,7 +10,7 @@
   const fab = document.createElement('button');
   fab.className = 'chat-fab';
   fab.innerHTML = '<i data-lucide="headset" style="width:24px;height:24px;color:#d4af37;"></i>';
-  fab.title = '咨询问题点我试试';
+  fab.title = 'Clique aqui para tirar suas dúvidas';
   document.body.appendChild(fab);
   // ========== Arraste功能 ==========
   (function makeDraggable(el, storageKey) {
@@ -71,7 +71,7 @@
   // tooltip 气泡
   const tooltip = document.createElement('span');
   tooltip.className = 'chat-tooltip';
-  tooltip.textContent = '咨询问题点我试试';
+  tooltip.textContent = 'Clique aqui para tirar suas dúvidas';
   fab.appendChild(tooltip);
 
   const panel = document.createElement('div');
@@ -83,7 +83,7 @@
     </div>
     <div class="chat-messages" id="chatMessages">
       <div class="chat-bubble chat-bubble-bot">
-        <div class="chat-bubble-text">Olá! O atendimento do PC Builder está à sua disposição.<br>Posso ajudar você a:<br>· Estimar o orçamento para montar um PC<br>· Recomendar combinações de componentes<br>· Responder dúvidas sobre hardware<br>· Avaliar seu equipamento usado<br><br>输入<strong>「Falar com atendente」</strong>可转接真人客服<br>上传装机效果图可预估配置价格</div>
+        <div class="chat-bubble-text">Olá! O atendimento do PC Builder está à sua disposição.<br>Posso ajudar você a:<br>· Estimar o orçamento para montar um PC<br>· Recomendar combinações de componentes<br>· Responder dúvidas sobre hardware<br>· Avaliar seu equipamento usado<br><br>Digite <strong>"Falar com atendente"</strong> para falar com uma pessoa da equipe.<br>Envie uma imagem da montagem para receber uma estimativa de preço.</div>
       </div>
     </div>
     <div class="chat-preview" id="chatPreview" style="display:none;">
@@ -148,7 +148,7 @@
     if (imgSrc && !imgLost) {
       inner += `<img class="chat-img-thumb" src="${imgSrc}" alt="Enviar imagem">`;
     } else if (imgLost) {
-      inner += `<div class="chat-img-lost">📷 图片已过期（超过大小限制）</div>`;
+      inner += `<div class="chat-img-lost">📷 A imagem expirou (limite de tamanho excedido)</div>`;
     }
     div.innerHTML = inner;
     messagesEl.appendChild(div);
@@ -211,9 +211,9 @@
       return '正在为您转接人工客服...\n\n👤 <strong>客服小林</strong> 已接入对话\n\n您好！我是装机大师的客服专员，请问有什么可以帮您的？\n\n· 如需预约上门装机，请提供您的城市和联系方式\n· 如需售后维修，请描述具体故障现象\n· 如需咨询配置，请告诉我预算和用途\n\n客服在线时间：9:00 - 21:00';
     }
     if (msg.includes('旧机') || msg.includes('回收') || msg.includes('折价') || msg.includes('以旧换新') || msg.includes('trade')) {
-      return '我们有旧机回收估价服务！<br><br>勾选你的旧机配件和成色，立即计算出回收价格。回收金可以直接抵扣新机费用。<br><br>去 <a href="trade-in.html" style="color:#fff;">旧机估价</a> 看看吧！';
+      return '我们有Avaliar seu PC usado服务！<br><br>勾选你的旧机配件和成色，立即计算出回收价格。回收金可以直接抵扣新机费用。<br><br>去 <a href="trade-in.html" style="color:#fff;">旧机估价</a> 看看吧！';
     }
-    return '感谢咨询！我是装机小助手，Posso ajudar você a:<br><br>· 💰 Estimar o orçamento para montar um PC<br>· 🎮 推荐游戏/办公配置<br>· 🔧 解答硬件选购问题<br>· ♻️ 旧机回收估价<br><br>输入<strong>「Falar com atendente」</strong>转接真人客服<br>或上传装机效果图预估价格';
+    return '感谢咨询！我是装机小助手，Posso ajudar você a:<br><br>· 💰 Estimar o orçamento para montar um PC<br>· 🎮 Recomendar configurações para jogos e escritório<br>· 🔧 Tirar dúvidas sobre componentes<br>· ♻️ Avaliar seu PC usado<br><br>Digite <strong>"Falar com atendente"</strong> para falar com uma pessoa da equipe<br>ou envie uma imagem da montagem para estimar o preço';
   }
 
   // ========== Enviar消息 ==========
@@ -221,7 +221,7 @@
     const text = inputEl.value.trim();
     if (!text && !pendingImage) return;
 
-    const displayText = text || '（图片）';
+    const displayText = text || '(imagem)';
     const imgSrc = pendingImage;
 
     addUserBubble(displayText, imgSrc);
