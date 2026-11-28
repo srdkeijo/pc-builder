@@ -352,36 +352,36 @@ const pcComponents = {
     ]
   },
 
-  // ==================== 电源 ====================
+  // ==================== Fonte de alimentação ====================
   psu: {
     id: 'psu',
     name: 'Fonte de alimentação',
     icon: 'plug-zap',
     shortName: 'Fonte',
     position: { top: '62%', left: '20%', width: '18%', height: '14%' },
-    description: '电源是整台电脑的"心脏"，把220V市电转换成各配件需要的低压直流电。电源是装机中最不能省钱的配件——劣质电源轻则死机重启，重则一波带走主板显卡，甚至起火。',
+    description: 'A fonte de alimentação é o "coração" do computador: converte a energia da tomada em tensões contínuas adequadas aos componentes. É uma peça na qual não vale a pena economizar de forma irresponsável. Uma fonte de baixa qualidade pode causar travamentos, reinicializações e danos aos componentes; em casos extremos, pode até oferecer risco de incêndio.',
     specs: [
-      ['额定功率','电源能持续输出的最大功率，单位瓦(W)。不是峰值功率！'],
-      ['80PLUS认证','转换效率认证：白牌<铜牌<金牌<白金<钛金。金牌是甜点'],
-      ['模组类型','非模组（线全固定）/ 半模组 / 全模组（线可全拆）'],
-      ['+12V输出','最重要的参数，CPU和显卡都用+12V供电'],
-      ['电容类型','日系电容>台系电容>国产电容，影响寿命和稳定性'],
-      ['质保年限','5年起步，好电源10年保。质保期短=厂家自己都没信心'],
+      ['Potência nominal','Potência máxima que a fonte consegue fornecer continuamente, expressa em watts (W). Não confunda com potência de pico'],
+      ['Certificação 80 PLUS','Certificação de eficiência energética: Standard, Bronze, Gold, Platinum e Titanium. Gold costuma oferecer bom equilíbrio'],
+      ['Modularidade','Não modular (todos os cabos fixos) / semimodular / totalmente modular (cabos removíveis)'],
+      ['Saída de +12 V','Parâmetro importante, pois CPU e placa de vídeo recebem energia principalmente pela linha de +12 V'],
+      ['Tipo de capacitores','A qualidade dos capacitores influencia a durabilidade e a estabilidade; avalie testes e componentes do modelo'],
+      ['Prazo de garantia','Cinco anos é um ponto de partida razoável; alguns modelos de qualidade oferecem dez anos ou mais'],
     ],
     knowledge: [
       {
-        title: '一、功率选多大？',
-        text: '公式：CPU满载功耗 + 显卡满载功耗 + 150W余量 = 建议最低功率\n\n常见配置参考：\ni5+4060 → 550W-650W\ni5+4070 Super → 650W-750W\ni7+4070 Ti Super → 750W-850W\ni9+4080/4090 → 850W-1000W+',
-        example: '举个栗子：i5-14600KF（满载约180W）+ RTX 4070 Super（满载约220W）+ 其他配件约80W + 余量150W = 约630W，建议选650W或750W电源。\n电源不是越大越好——电源在50%-70%负载时转换效率最高。买太大浪费钱，买太小会过载保护。'
+        title: '1. Qual potência escolher?',
+        text: 'Referência de dimensionamento: consumo máximo da CPU + consumo máximo da GPU + cerca de 150 W de margem = potência mínima sugerida.\n\nExemplos aproximados de configurações:\ni5 + RTX 4060 → 550 a 650 W\ni5 + RTX 4070 Super → 650 a 750 W\ni7 + RTX 4070 Ti Super → 750 a 850 W\ni9 + RTX 4080/4090 → 850 a 1.000 W ou mais',
+        example: 'Exemplo: i5-14600KF (cerca de 180 W sob carga) + RTX 4070 Super (cerca de 220 W) + outros componentes (cerca de 80 W) + margem de 150 W = aproximadamente 630 W. Uma fonte de 650 W ou 750 W seria uma opção a considerar.\nUma fonte mais potente nem sempre é necessária. A eficiência varia conforme a carga; consulte os testes do modelo. Potência insuficiente pode acionar as proteções da fonte.',
       },
       {
-        title: '二、80PLUS认证是什么？',
-        text: '80PLUS是电源转换效率的认证标准，代表电源把交流电转成直流电时的损耗率：\n白牌：80%效率（20%电能变成热浪费了）\n铜牌：82-85%效率\n金牌：87-90%效率（推荐，性价平衡）\n白金：90-92%效率\n钛金：92-94%效率（顶级，贵）',
-        example: '金牌和白金牌的差价大约200-500元，按电费0.6元/度算，需要很多年才能回本。所以金牌是甜点选择，白金/钛金适合预算充足或24小时开机的用户。'
+        title: '2. O que é a certificação 80 PLUS?',
+        text: '80 PLUS é uma certificação de eficiência que indica quanto da energia recebida é convertida em energia útil, em vez de ser dissipada como calor. As faixas variam conforme a categoria e a tensão de entrada:\nStandard: eficiência a partir de 80% em condições de teste.\nBronze: eficiência superior à Standard.\nGold: eficiência superior à Bronze e frequentemente um bom equilíbrio entre custo e eficiência.\nPlatinum: eficiência superior à Gold.\nTitanium: categoria de eficiência mais elevada entre essas certificações.',
+        example: 'A diferença de preço entre fontes Gold e Platinum varia conforme o modelo e o mercado. Considere o custo inicial, a eficiência em diferentes níveis de carga, a garantia e a qualidade da plataforma. Platinum e Titanium podem fazer sentido em sistemas de uso intenso ou contínuo, mas não são automaticamente a melhor compra para todos.',
       },
       {
-        title: '三、选购电源的注意事项',
-        text: '1. 只买大品牌！推荐：海韵（品质标杆）、振华、长城、海盗船、安钛克。不要买杂牌/山寨电源！\n2. 全模组vs非模组：全模组贵100-200元但理线方便很多，机箱整洁。非模组线全固定，多余线材不好藏。\n3. 认准日系/台系主电容。劣质电容2-3年后鼓包漏液，电源就废了。\n4. 质保7年以上的电源基本闭眼买，厂家敢保这么久说明品质过硬。海韵部分型号10年保。\n5. ATX 3.0/3.1标准的新电源有原生12VHPWR接口，直连RTX 40系显卡，不用转接线更安全。'
+        title: '3. Cuidados ao comprar uma fonte',
+        text: '1. Prefira fabricantes e modelos com análises técnicas confiáveis. Entre as marcas conhecidas estão Seasonic, Super Flower, Great Wall, Corsair e Antec; a qualidade varia entre linhas e modelos.\n2. Fontes totalmente modulares facilitam a organização dos cabos, mas custam mais. Nas não modulares, todos os cabos ficam permanentemente conectados.\n3. Verifique a qualidade dos capacitores e os testes de regulação de tensão, ripple, temperatura e proteções elétricas.\n4. Uma garantia longa pode ser um bom sinal, mas não substitui avaliações técnicas independentes. Confira as condições e a cobertura no Brasil.\n5. Padrões ATX 3.0/3.1 e conectores nativos 12VHPWR ou 12V-2x6 podem facilitar a alimentação de placas de vídeo modernas. Confirme a compatibilidade exata com a GPU.',
       }
     ],
     options: [
@@ -408,37 +408,37 @@ const pcComponents = {
     ]
   },
 
-  // ==================== CPU散热器 ====================
+  // ==================== Cooler do processador ====================
   cooler: {
     id: 'cooler',
     name: 'Cooler do processador',
     icon: 'fan',
     shortName: 'Cooler',
     position: { top: '14%', left: '40%', width: '16%', height: '10%' },
-    description: 'CPU散热器负责给CPU降温。CPU在高负载时会产生大量热量，如果散热不够，CPU会自动降频保护（俗称"撞温度墙"），电脑就会变卡。散热器分风冷和水冷两大类。',
+    description: 'O cooler da CPU remove o calor produzido pelo processador. Sob carga elevada, a CPU pode gerar bastante calor; se a refrigeração for insuficiente, ela reduz automaticamente a frequência para se proteger, o que pode diminuir o desempenho. Os coolers são divididos principalmente em modelos a ar e líquidos.',
     specs: [
-      ['类型','风冷（塔式/下压式）vs 水冷（一体式/分体式）'],
-      ['解热功耗(TDP)','散热器最大能压住的CPU功耗，单位W'],
-      ['风扇尺寸','12cm是主流，14cm更大风量，9cm是小机箱专用'],
-      ['冷排尺寸','仅水冷：120/240/280/360mm，越大散热越强'],
-      ['噪音(dB)','满载时风扇声音大小，≤30dB安静'],
-      ['高度','风冷散热器总高度，必须小于机箱散热器限高'],
+      ['Tipo','Refrigeração a ar (torre ou perfil baixo) versus refrigeração líquida (AIO ou customizada)'],
+      ['Capacidade de dissipação (TDP)','Referência de potência térmica que o cooler consegue dissipar, expressa em watts'],
+      ['Tamanho das ventoinhas','120 mm é comum; 140 mm pode oferecer maior fluxo de ar com menor rotação; 80/92 mm são usados em gabinetes compactos'],
+      ['Tamanho do radiador','Somente em water coolers: 120/240/280/360 mm ou outros formatos; radiadores maiores podem dissipar mais calor'],
+      ['Ruído (dB)','Nível de ruído das ventoinhas sob carga; valores de até 30 dB costumam ser considerados baixos'],
+      ['Altura','Altura total do air cooler; precisa ser menor que o limite informado pelo gabinete'],
     ],
     knowledge: [
       {
-        title: '一、风冷 vs 水冷 怎么选？',
-        text: '风冷：通过金属鳍片+热管传导热量，风扇吹走热量。优点是便宜、耐用（基本不会坏）、安装简单。缺点是体积大，高端风冷可能挡内存。\n水冷（一体式/AIO）：通过液体循环带走热量，冷排+风扇散热。优点是散热强、颜值高、不挡内存。缺点是贵、有极低概率漏液（虽然现在很少见）、水泵有寿命（约5-6年）。',
-        example: 'i3/i5/R5：百元级风冷完全够了（如利民PA120 SE ¥149）\ni7/R7：推荐双塔风冷或240水冷（¥200-500）\ni9/R9：建议280/360水冷（¥500-1000），高端CPU发热大户\n新手推荐风冷——不用担心漏液，安装也更简单。'
+        title: '1. Air cooler ou water cooler: qual escolher?',
+        text: 'Air cooler: transfere o calor por meio de heatpipes e aletas metálicas, enquanto a ventoinha remove o calor. Costuma ser mais barato, simples de instalar e não possui bomba ou circuito líquido. Como desvantagens, pode ocupar bastante espaço e alguns modelos grandes podem interferir nos módulos de memória.\nWater cooler AIO: usa líquido circulando entre o bloco da CPU e o radiador. Pode oferecer boa capacidade de refrigeração e liberar espaço ao redor do soquete, mas custa mais, inclui uma bomba sujeita a desgaste e apresenta um pequeno risco de vazamento.',
+        example: 'i3/i5/Ryzen 5: um air cooler de entrada costuma ser suficiente, dependendo do modelo e dos limites de potência.\ni7/Ryzen 7: considere um air cooler de torre dupla ou um AIO de 240 mm, conforme o consumo do processador.\ni9/Ryzen 9: pode exigir refrigeração mais robusta, como AIO de 280/360 mm, dependendo da carga e dos limites de potência.\nPara iniciantes, air coolers costumam ser mais simples de instalar e manter.',
       },
       {
-        title: '二、风冷散热器怎么选？',
-        text: '看三个参数：热管数量（4-7根，越多越好）、鳍片面积（越大散热越好）、风扇质量和数量。\n单塔：一个散热塔+一个风扇，体积小，适合i5/R5级别。\n双塔：两个散热塔+两个风扇（或一个夹在中间），体积大但散热强，适合i7/i9。\n下压式：风扇水平吹向CPU，高度低，ITX小机箱专用。',
-        example: '利民 PA120 SE（¥149）：双塔双风扇6热管，解热265W，百元价位能压i7。\n九州风神 阿萨辛4（¥499）：旗舰双塔风冷，解热300W+，性能和240水冷相当。\n注意：买风冷一定查机箱"散热器限高"参数！很多双塔风冷高度超过155mm，小机箱放不下。'
+        title: '2. Como escolher um air cooler?',
+        text: 'Observe três aspectos: quantidade e qualidade dos heatpipes, área das aletas e qualidade e quantidade das ventoinhas.\nTorre única: um bloco de aletas e geralmente uma ventoinha; ocupa menos espaço e pode atender CPUs intermediárias.\nTorre dupla: dois blocos de aletas, normalmente com uma ou duas ventoinhas; é maior e pode oferecer maior capacidade de dissipação.\nPerfil baixo (top-flow): a ventoinha sopra em direção à placa-mãe; tem pouca altura e pode ser útil em gabinetes ITX.',
+        example: 'Thermalright PA120 SE (¥149): torre dupla, duas ventoinhas e seis heatpipes; o desempenho real depende do processador e da potência configurada.\nDeepCool Assassin IV (¥499): air cooler avançado de torre dupla.\nAtenção: confira sempre a altura máxima de cooler suportada pelo gabinete. Muitos modelos de torre dupla ultrapassam 155 mm e não cabem em gabinetes compactos.',
       },
       {
-        title: '三、水冷散热器怎么选？',
-        text: '120mm水冷：单风扇，散热能力约等于百元风冷，基本不推荐。\n240mm水冷（双风扇）：解热250-350W，适合i7/R7。\n360mm水冷（三风扇）：解热350W+，适合i9/R9超频。\n买水冷一定要确认机箱有相应的冷排安装位！',
-        example: '水冷推荐：九州风神 冰堡垒 240（¥469）是入门水冷首选，ARGB颜值高，性能稳定。\n恩杰 Kraken系列（¥799起）带LCD屏幕，可以显示温度或自定义图案，颜值超高但不影响性能。\n水冷质保一般3-6年。过保后建议更换，水泵寿命到了可能导致散热失效。'
+        title: '3. Como escolher um water cooler?',
+        text: '120 mm: radiador com uma ventoinha; a capacidade pode ser semelhante à de air coolers de entrada, por isso costuma ter custo-benefício limitado.\n240 mm: radiador com duas ventoinhas; pode atender CPUs intermediárias e avançadas, conforme o consumo.\n360 mm: radiador com três ventoinhas; indicado para sistemas que exigem maior capacidade de refrigeração.\nAntes da compra, confirme se o gabinete oferece espaço e suporte para o radiador no local desejado.',
+        example: 'DeepCool LS 240 (¥469): exemplo de AIO de entrada com iluminação ARGB.\nA linha NZXT Kraken (a partir de ¥799) inclui modelos com tela LCD para exibir informações ou imagens personalizadas; a tela é um recurso visual e não aumenta o desempenho térmico.\nA garantia de water coolers varia por fabricante e modelo. Consulte as condições e considere a vida útil da bomba.',
       }
     ],
     options: [
@@ -465,49 +465,49 @@ const pcComponents = {
     ]
   },
 
-  // ==================== 散热风扇 ====================
+  // ==================== Ventoinhas do gabinete ====================
   fan: {
     id: 'fan',
     name: 'Ventoinhas do gabinete',
     icon: 'wind',
     shortName: 'Ventoinha',
     position: { top: '50%', left: '5%', width: '90%', height: '10%' },
-    description: '机箱散热风扇负责机箱内部的空气流通。合理的风道设计（前进后出、下进上出）能把CPU和显卡产生的热量快速排出机箱，让整机温度降低5-15°C。风扇是装机成本最低但效果最显著的散热升级手段。',
+    description: 'As ventoinhas do gabinete movimentam o ar em seu interior. Um fluxo bem planejado — entrada pela frente e pela parte inferior, exaustão pela traseira e pelo topo — ajuda a remover o calor produzido pela CPU e pela placa de vídeo. A instalação ou substituição de ventoinhas pode ser uma forma acessível de melhorar a refrigeração.',
     specs: [
-      ['尺寸','12cm是绝对主流，14cm风量更大更安静，9cm/8cm是ITX小机箱专用'],
-      ['转速(RPM)','每分钟转数，800-2000RPM是主流范围，越高风量越大但噪音也大'],
-      ['风量(CFM)','每分钟吹出多少立方英尺空气，≥50CFM算合格，≥70CFM算优秀'],
-      ['风压(mmH₂O)','气流穿透力，冷排/密集防尘网需要高风压扇'],
-      ['噪音(dB/A)','≤25dB几乎无声，25-30dB正常可接受，≥35dB吵'],
-      ['轴承类型','油封便宜寿命短 / FDB/滚珠轴承安静长寿 / 磁悬浮顶级'],
-      ['接口','3pin=电压调速 / 4pin=PWM精准调速 / ARGB=5V3针灯效控制'],
-      ['灯效','无光 / 单色LED / ARGB可寻址（主板软件同步变色）'],
+      ['Tamanho','120 mm é o padrão mais comum; 140 mm pode mover mais ar com menos ruído; 80/92 mm são usados em gabinetes ITX compactos'],
+      ['Rotação (RPM)','Número de rotações por minuto. De 800 a 2.000 RPM é uma faixa comum; rotações maiores podem aumentar o fluxo de ar e o ruído'],
+      ['Fluxo de ar (CFM)','Volume de ar movimentado por minuto, em pés cúbicos. 50 CFM ou mais é uma boa referência; 70 CFM ou mais é elevado'],
+      ['Pressão estática (mmH₂O)','Capacidade de empurrar o ar através de obstáculos; radiadores e filtros densos podem exigir maior pressão estática'],
+      ['Ruído (dB/A)','Até 25 dB tende a ser silencioso; 25 a 30 dB costuma ser aceitável; a partir de 35 dB pode ser perceptível'],
+      ['Tipo de rolamento','Mancal sleeve é econômico; FDB e rolamentos de esferas podem oferecer boa durabilidade; soluções magnéticas são usadas em modelos específicos'],
+      ['Conectores','3 pinos: controle por tensão / 4 pinos: controle PWM / ARGB: iluminação endereçável de 5 V e 3 pinos'],
+      ['Iluminação','Sem iluminação / LED de cor fixa / ARGB endereçável, sincronizado pelo software da placa-mãe'],
     ],
     knowledge: [
       {
-        title: '一、进气 VS 排风 —— 风道怎么搭？',
-        text: '机箱风道的基本原则：前进风、后出风、下进风、上出风（热空气自然上升）。\n进气扇（前/下）：负责把冷空气吸入机箱，装在防尘网后面。\n排气扇（后/上）：负责把机箱内热空气排出，装在机箱后方和顶部。\n进风量应略大于排风量（正压差），可以减少灰尘从缝隙进入。',
-        example: '最经典的风道：前面3个进风扇 + 后面1个排风扇 + 顶部2个排风扇。\n举个栗子：你的机箱前面自带3个ARGB进风扇，后面没有风扇。此时只需要花几十块买1个12cm风扇装在后面排风，整机温度就能降5-8°C，性价比最高的散热升级。'
+        title: '1. Entrada de ar e exaustão: como montar o fluxo?',
+        text: 'Princípio básico: entrada de ar pela frente e pela parte inferior; exaustão pela traseira e pelo topo, pois o ar quente tende a subir.\nVentoinhas de entrada (frente/baixo): puxam ar frio para dentro do gabinete e normalmente ficam atrás dos filtros de poeira.\nVentoinhas de exaustão (traseira/topo): removem o ar aquecido do gabinete.\nUm fluxo de entrada ligeiramente maior que o de saída pode criar pressão positiva e ajudar a reduzir a entrada de poeira por frestas.',
+        example: 'Uma configuração comum é usar três ventoinhas frontais de entrada, uma traseira de exaustão e duas superiores de exaustão.\nExemplo: se o gabinete já vem com três ventoinhas ARGB frontais e não tem uma traseira, adicionar uma ventoinha de 120 mm na parte de trás para exaustão pode melhorar o fluxo de ar. O resultado de temperatura depende do gabinete e dos demais componentes.',
       },
       {
-        title: '二、12cm VS 14cm —— 选多大？',
-        text: '12cm是绝对主流，市售95%的风扇都是这个尺寸，兼容性最好，几乎所有机箱都支持。\n14cm风扇在同样转速下风量更大、噪音更低，但需要机箱有对应的安装位（大机箱才有）。\n9cm/8cm风扇用于ITX小机箱或特殊位置（如部分机箱的底部进风）。',
-        example: '12cm推荐：ARCTIC P12 PWM（¥59）是海外公认的性价比之王，风量大噪音低。\n14cm推荐：ARCTIC P14 PWM（¥69）装在支持14cm位的前面，比12cm多30%风量。\n买之前一定要确认你的机箱风扇位支持什么尺寸！'
+        title: '2. Ventoinhas de 120 mm ou 140 mm: qual tamanho escolher?',
+        text: '120 mm é o tamanho mais comum e oferece ampla compatibilidade com gabinetes.\nVentoinhas de 140 mm podem mover mais ar com a mesma rotação e, em alguns casos, gerar menos ruído; porém, o gabinete precisa ter posições de montagem compatíveis.\nVentoinhas de 80/92 mm são usadas em gabinetes ITX compactos ou em posições específicas.',
+        example: '120 mm: ARCTIC P12 PWM (¥59) é uma opção conhecida, com bom equilíbrio entre fluxo de ar e ruído.\n140 mm: ARCTIC P14 PWM (¥69) pode oferecer maior fluxo de ar em gabinetes compatíveis.\nAntes da compra, confirme o tamanho e a quantidade de posições de ventoinha disponíveis no gabinete.',
       },
       {
-        title: '三、风量扇 VS 风压扇 —— 有什么区别？',
-        text: '风量扇（Airflow）：扇叶宽大，转速不高但风量大，适合作为机箱的进风和排风扇（没有阻挡）。\n风压扇（Static Pressure）：扇叶窄多，转速高，气流穿透力强，适合吹冷排、吹硬盘笼等有阻碍的位置。\n大多数人只需要买风量扇就够了——进风和排风都用风量扇。只有装水冷冷排时才需要风压扇。',
-        example: '举个栗子：你买了240水冷，冷排上的原装风扇就是风压扇。如果你想换个更好的，猫头鹰NF-A12x25（¥199）是顶级风压扇。\n但如果你只是往机箱后面加一个排风扇，不需要风压扇，利民TL-C12C（¥39）就完全够了。'
+        title: '3. Ventoinhas de alto fluxo ou de pressão estática: qual a diferença?',
+        text: 'Alto fluxo de ar (Airflow): pás projetadas para movimentar bastante ar; são adequadas para entrada e exaustão em posições sem grandes obstáculos.\nPressão estática (Static Pressure): projetadas para vencer a resistência de radiadores, filtros densos e outras obstruções.\nPara a maioria dos gabinetes, ventoinhas de fluxo de ar são suficientes. Modelos de maior pressão estática são úteis em radiadores e locais com restrição ao fluxo.',
+        example: 'Em um water cooler de 240 mm, as ventoinhas fornecidas com o radiador geralmente são escolhidas para trabalhar contra a resistência das aletas. Para substituir essas ventoinhas, considere modelos com boa pressão estática, como a Noctua NF-A12x25.\nPara adicionar uma ventoinha traseira de exaustão sem obstruções, um modelo de fluxo de ar como a Thermalright TL-C12C pode ser suficiente.',
       },
       {
-        title: '四、轴承 & 寿命 —— 便宜扇和贵扇差在哪？',
-        text: '油封轴承（Sleeve）：最便宜（¥30以内），寿命1-2年，时间长了会嗡嗡响。\n来福轴承（Rifle）：油封的升级版，寿命3-5年，¥30-50价位常见。\nFDB液压轴承：安静长寿（5-10年），¥50-150价位主力。\n双滚珠轴承：轴承寿命最长（10年+），但噪音略大，工业扇和服务器扇常用。\n磁悬浮/SSO轴承：猫头鹰独家，安静+长寿，但贵（¥150+）。',
-        example: 'ARCTIC P12（¥59）用的是FDB轴承，安静长寿，能用5年以上不吵。\n利民TL-C12C（¥39）用的是来福轴承，性价比高但2-3年后可能噪音变大。\n猫头鹰NF-A12x25（¥199）是磁悬浮轴承，保6年，基本用到你换电脑它还是静音的。'
+        title: '4. Rolamentos e vida útil: o que muda entre modelos?',
+        text: 'Mancal sleeve (deslizante): costuma ser econômico, mas a durabilidade pode ser menor e o ruído pode aumentar com o desgaste.\nRifle: evolução do mancal sleeve, com geometria que pode melhorar a lubrificação e a durabilidade.\nFDB (Fluid Dynamic Bearing): rolamento hidrodinâmico que pode oferecer baixo ruído e boa vida útil.\nDuplo rolamento de esferas: costuma suportar bem altas temperaturas e longos períodos de uso, mas pode produzir mais ruído.\nRolamentos magnéticos e tecnologias proprietárias, como SSO, aparecem em modelos específicos; desempenho e durabilidade variam conforme o projeto.',
+        example: 'ARCTIC P12 (¥59): utiliza rolamento FDB; consulte avaliações do modelo para comparar ruído e durabilidade.\nThermalright TL-C12C (¥39): usa rolamento Rifle e é uma opção econômica.\nNoctua NF-A12x25 (¥199): utiliza tecnologia SSO2; confira as condições de garantia do fabricante.',
       },
       {
-        title: '五、RGB / ARGB —— 灯效怎么选？',
-        text: '无光风扇：纯性能取向，不发光，最便宜也最安静（因为没有灯珠产生的微小噪音）。\n单色LED：发光但颜色固定，用3pin或大4D供电，不能调色。\nARGB（可寻址RGB）：5V 3针接口，接主板ARGB口，可以用华硕AURA/微星Mystic Light等软件控制颜色和动态效果。每个LED灯珠可以独立变色，能做出彩虹流光效果。\n注意：不要买12V 4针的普通RGB风扇（和ARGB不通用），现在基本淘汰了。',
-        example: 'ARGB推荐：联力积木SL120（¥199）是RGB风扇天花板——可以磁吸拼接，一根线带3个风扇，灯效最美。\n性价比ARGB：酷冷至尊MF120 Halo（¥69）双面光环颜值高。\n无光推荐：ARCTIC P12 PST（¥59）纯黑无光性能扇。'
+        title: '5. RGB ou ARGB: como escolher a iluminação?',
+        text: 'Ventoinhas sem iluminação: priorizam funcionalidade e geralmente custam menos.\nLED de cor fixa: iluminação simples, sem controle individual de cores.\nARGB (RGB endereçável): normalmente usa conector de 5 V e 3 pinos na placa-mãe, permitindo controlar cores e efeitos por softwares como ASUS Aura Sync e MSI Mystic Light. LEDs endereçáveis podem exibir cores diferentes e criar efeitos dinâmicos.\nAtenção: RGB convencional de 12 V e 4 pinos não é compatível com ARGB de 5 V e 3 pinos. Não conecte um ao outro.',
+        example: 'ARGB: Lian Li UNI FAN SL120 (¥199) permite conexão magnética entre ventoinhas e organização simplificada dos cabos.\nARGB com bom custo-benefício: Cooler Master MF120 Halo (¥69), com iluminação nos dois lados.\nSem iluminação: ARCTIC P12 PST (¥59), opção preta voltada ao desempenho.',
       }
     ],
     options: [
