@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>装机大师 - 3D海景房机箱</title>
+<title>PC Builder - 3D海景房机箱</title>
 <style>
   /* ============================================================
      CSS 变量 - 改这里一键换主题色
@@ -103,11 +103,11 @@
 <body>
 
 <div id="canvas-container">
-  <div class="loading" id="loading">加载中...</div>
+  <div class="loading" id="loading">Carregando...</div>
 </div>
 
 <div class="top-bar">
-  <span class="title">🖥 装机大师</span>
+  <span class="title">🖥 PC Builder</span>
   <span class="hint" id="hintText">🖱 拖拽旋转 · 滚轮缩放 · 右键平移</span>
 </div>
 
@@ -126,7 +126,7 @@
 
 <script type="module">
 // ============================================================
-// 装机大师 - 3D海景房机箱
+// PC Builder - 3D海景房机箱
 // 单文件完整版，详细注释，方便后期修改
 // ============================================================
 
@@ -226,7 +226,7 @@ function init() {
   // --- 相机 ---
   const aspect = container.clientWidth / container.clientHeight;
   camera = new THREE.PerspectiveCamera(
-    38,     // FOV - 视野角度（越小越接近长焦/产品摄影）
+    38,     // FOV - 视野角度（越小越接近长焦/Produto摄影）
     aspect,
     0.1,    // 近裁面
     100     // 远裁面
@@ -240,7 +240,7 @@ function init() {
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // 限制像素比，保证性能
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;  // 柔和阴影
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;  // 柔e阴影
   renderer.toneMapping = THREE.ACESFilmicToneMapping; // 电影级色调映射
   renderer.toneMappingExposure = 1.25;                // 曝光度
   renderer.outputColorSpace = THREE.SRGBColorSpace;   // sRGB色彩空间
@@ -260,7 +260,7 @@ function init() {
   controls.minPolarAngle = Math.PI * 0.15; // 最小俯角
   controls.update();
 
-  // 保存默认视角（用于"返回全景"）
+  // Salvar默认视角（用于"Voltar à visão geral"）
   defaultCamPos = camera.position.clone();
   defaultTarget = controls.target.clone();
 
@@ -402,7 +402,7 @@ function buildCase() {
   beam(ft, ch, ft, -cw/2, ch/2,  cd/2);  // 后左
   beam(ft, ch, ft,  cw/2, ch/2,  cd/2);  // 后右
 
-  // --- 顶部和底部横梁 ---
+  // --- 顶部e底部横梁 ---
   [ch, 0].forEach(y => {
     beam(cw, ft, ft, 0, y, -cd/2);           // 前横梁
     beam(cw, ft, ft, 0, y,  cd/2);           // 后横梁
@@ -410,7 +410,7 @@ function buildCase() {
     beam(ft, ft, cd,  cw/2, y, 0);           // 右横梁
   });
 
-  // --- 电源仓隔板（底部区域分隔） ---
+  // --- 电源仓隔板（底部Bairro域分隔） ---
   beam(cw - 0.1, 0.02, cd - 0.1, 0, 1.15, 0);
 
   // --- 后面板（主板托盘）- 枪灰色金属 ---
@@ -827,7 +827,7 @@ function onResize() {
 // ==================== ═══════════════════════════════ ====================
 
 init();
-console.log('🖥️ 装机大师 3D海景房机箱 已就绪');
+console.log('🖥️ PC Builder 3D海景房机箱 已就绪');
 </script>
 </body>
 </html>
